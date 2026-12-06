@@ -372,7 +372,8 @@
     .is-collapsed .news-header,
     .is-collapsed .glossary-header,
     .is-collapsed .mobile-monitor-header,
-    .is-collapsed .links-header {
+    .is-collapsed .links-header,
+    .is-collapsed .chart-rotator-header {
       border-bottom: none;
       margin-bottom: 0;
       padding-bottom: 0;
@@ -575,6 +576,7 @@
       font-size: 0.72rem;
       cursor: pointer;
       font-family: var(--font-mono);
+      transition: all 0.16s;
     }
     .ticker-btn:hover { color: var(--text); border-color: var(--accent); }
 
@@ -636,6 +638,185 @@
       text-transform: uppercase;
       color: var(--accent);
       font-weight: 700;
+    }
+
+    /* CARRUSEL ROTATORIO DE GRÁFICOS (SUBIDAS Y BAJADAS DEL DÍA) */
+    .chart-rotator-panel {
+      position: relative;
+      overflow: hidden;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 14px 16px;
+      margin-bottom: 20px;
+    }
+
+    .chart-rotator-header {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      padding-bottom: 10px;
+      border-bottom: 1px solid var(--border);
+      margin-bottom: 12px;
+    }
+
+    .chart-rotator-title {
+      text-transform: uppercase;
+      color: var(--accent);
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .chart-rotator-controls {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+
+    .chart-stage {
+      display: grid;
+      grid-template-columns: 1.45fr 0.85fr;
+      gap: 14px;
+      align-items: stretch;
+    }
+
+    @media (max-width: 900px) {
+      .chart-stage { grid-template-columns: 1fr; }
+    }
+
+    .chart-canvas-box {
+      position: relative;
+      background: linear-gradient(180deg, rgba(26, 33, 48, 0.9), rgba(14, 19, 29, 0.96));
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 12px 14px;
+      min-height: 210px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    .chart-top-bar {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 8px;
+    }
+
+    .chart-asset-heading {
+      display: flex;
+      align-items: baseline;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .chart-asset-symbol {
+      font-family: var(--font-mono);
+      font-size: 1.05rem;
+      font-weight: 800;
+      color: var(--text);
+    }
+
+    .chart-asset-name {
+      font-size: 0.82rem;
+      color: var(--muted);
+    }
+
+    .chart-svg-wrap {
+      width: 100%;
+      height: 138px;
+    }
+
+    .chart-svg {
+      width: 100%;
+      height: 100%;
+      display: block;
+      overflow: visible;
+    }
+
+    .chart-axis-labels {
+      display: flex;
+      justify-content: space-between;
+      font-family: var(--font-mono);
+      font-size: 0.7rem;
+      color: var(--muted);
+      margin-top: 6px;
+    }
+
+    .chart-side-summary {
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 12px 14px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .chart-metric-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 8px;
+    }
+
+    .chart-stat {
+      background: rgba(11, 14, 20, 0.65);
+      border: 1px solid rgba(37, 46, 66, 0.8);
+      border-radius: 8px;
+      padding: 8px 10px;
+    }
+
+    .chart-stat-label {
+      font-size: 0.68rem;
+      text-transform: uppercase;
+      color: var(--muted);
+      display: block;
+      margin-bottom: 2px;
+    }
+
+    .chart-stat-val {
+      font-family: var(--font-mono);
+      font-size: 0.86rem;
+      font-weight: 700;
+    }
+
+    .chart-dots {
+      display: flex;
+      gap: 6px;
+      flex-wrap: wrap;
+      align-items: center;
+    }
+
+    .chart-dot-btn {
+      border: 1px solid var(--border);
+      background: var(--surface-alt);
+      color: var(--muted);
+      border-radius: 999px;
+      padding: 3px 9px;
+      font-family: var(--font-mono);
+      font-size: 0.7rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.16s;
+    }
+
+    .chart-dot-btn:hover {
+      border-color: var(--accent);
+      color: var(--text);
+    }
+
+    .chart-dot-btn.active {
+      background: var(--accent);
+      color: #061019;
+      border-color: var(--accent);
     }
 
     /* SEÑALES POR REGLA 24H/7D (3 COLUMNAS) */
@@ -1294,6 +1475,38 @@
     <button type="button" class="collapse-btn" data-target="sec-ticker" title="Contraer / Expandir sección">−</button>
   </div>
 
+  <!-- CARRUSEL ROTATORIO DE GRÁFICOS (SUBIDAS Y BAJADAS DEL DÍA) -->
+  <section id="sec-charts" class="chart-rotator-panel collapsible-section" aria-label="Gráficos rotatorios de subidas y bajadas del día">
+    <div class="chart-rotator-header">
+      <div class="chart-rotator-title">
+        <h2>Gráficos del Día — Mayores Subidas y Bajadas (24h)</h2>
+        <div class="guide-wrap">
+          <button type="button" class="guide-btn" aria-label="Explicación del carrusel de gráficos">?</button>
+          <div class="guide-bubble">
+            <strong>Rotación automática:</strong> Muestra la trayectoria estimada de 24h entre el mínimo y máximo diarios de las monedas con mayor variación positiva y negativa del día, incluyendo a BTC. Pasa el cursor o pulsa II para pausar.
+          </div>
+        </div>
+        <span id="chartCounterLabel" class="sub-status">Rotando cada 5s</span>
+      </div>
+
+      <div class="chart-rotator-controls">
+        <button type="button" id="prevChartBtn" class="ticker-btn" title="Gráfico anterior">◀</button>
+        <button type="button" id="toggleChartAutoBtn" class="ticker-btn" title="Pausar / Reanudar rotación de gráficos">II</button>
+        <button type="button" id="nextChartBtn" class="ticker-btn" title="Gráfico siguiente">▶</button>
+        <button type="button" class="collapse-btn" data-target="sec-charts" title="Contraer / Expandir sección">−</button>
+      </div>
+    </div>
+
+    <div id="chartStage" class="chart-stage collapsible-body">
+      <div class="chart-canvas-box">
+        <span class="sub-status">Cargando gráficos de subidas y bajadas del día...</span>
+      </div>
+      <div class="chart-side-summary">
+        <span class="sub-status">Esperando datos de mercado...</span>
+      </div>
+    </div>
+  </section>
+
   <!-- PANEL AUTOMÁTICO DE SEÑALES POR REGLA 24H + CONTEXTO 7D (BTC SIEMPRE PRESENTE) -->
   <section class="decisions-grid" aria-label="Señales automáticas basadas en reglas de 24 horas y contexto de 7 días">
     <!-- ÍTEM 1: COMPRA -->
@@ -1568,6 +1781,12 @@
     let sortAsc = false;
     let lastSuccessTimestamp = null;
 
+    // ESTADO DEL CARRUSEL ROTATORIO DE GRÁFICOS
+    let featuredChartItems = [];
+    let activeChartIndex = 0;
+    let chartAutoRotate = true;
+    let chartHoverPause = false;
+
     let allNews = [];
     let currentNewsSource = 'ALL';
     const translationCache = {};
@@ -1578,6 +1797,8 @@
     const mobileCarousel = document.getElementById('mobileCarousel');
     const errorBanner = document.getElementById('apiErrorBanner');
     const errorText = document.getElementById('apiErrorText');
+    const chartStage = document.getElementById('chartStage');
+    const chartRotatorPanel = document.getElementById('sec-charts');
     feeInput.value = localStorage.getItem('crypto_fee') || '0.80';
 
     function getCustomLinks() {
@@ -1771,6 +1992,242 @@
       return `Hace ${Math.floor(hrs / 24)} d`;
     }
 
+    // GENERACIÓN DE CARRUSEL ROTATORIO DE GRÁFICOS (SUBIDAS Y BAJADAS DEL DÍA)
+    function buildFeaturedCharts(assets) {
+      const volatile = assets.filter(a => !a.isStable && a.symbol !== 'USDC');
+      if (!volatile.length) {
+        featuredChartItems = [];
+        return;
+      }
+
+      const sortedDesc = [...volatile].sort((a, b) => b.var24 - a.var24);
+      const sortedAsc = [...volatile].sort((a, b) => a.var24 - b.var24);
+
+      const topGainers = sortedDesc.slice(0, 2).map(a => ({
+        asset: a,
+        moveKind: 'SUBIDA DEL DÍA',
+        badgeClass: 'green'
+      }));
+
+      const topLosers = sortedAsc.slice(0, 2).map(a => ({
+        asset: a,
+        moveKind: 'BAJADA DEL DÍA',
+        badgeClass: 'red'
+      }));
+
+      const combined = [...topGainers, ...topLosers];
+      const hasBtc = combined.some(x => x.asset.symbol === 'BTC');
+      const btcAsset = volatile.find(a => a.symbol === 'BTC');
+
+      if (!hasBtc && btcAsset) {
+        combined.push({
+          asset: btcAsset,
+          moveKind: btcAsset.var24 >= 0 ? 'REFERENCIA BTC (+)' : 'REFERENCIA BTC (-)',
+          badgeClass: 'blue'
+        });
+      }
+
+      const seen = new Set();
+      featuredChartItems = combined.filter(item => {
+        if (seen.has(item.asset.symbol)) return false;
+        seen.add(item.asset.symbol);
+        return true;
+      });
+
+      if (activeChartIndex >= featuredChartItems.length) {
+        activeChartIndex = 0;
+      }
+    }
+
+    function buildIntradaySeries(asset) {
+      const pointsCount = 24;
+      const high = asset.high24 && asset.high24 > asset.low24 ? asset.high24 : asset.usd * 1.02;
+      const low = asset.low24 && asset.low24 < high ? asset.low24 : asset.usd * 0.98;
+      const current = asset.usd;
+      const openEst = asset.var24 !== 0 ? current / (1 + asset.var24 / 100) : current;
+
+      const seedBase = asset.symbol.split('').reduce((acc, ch) => acc + ch.charCodeAt(0), 0);
+      const series = [];
+
+      for (let i = 0; i < pointsCount; i++) {
+        const t = i / (pointsCount - 1);
+        const baseCurve = openEst + (current - openEst) * Math.pow(t, 0.88);
+        const wave1 = Math.sin(t * Math.PI * 3.2 + seedBase * 0.37) * ((high - low) * 0.14);
+        const wave2 = Math.cos(t * Math.PI * 6.5 + seedBase * 0.19) * ((high - low) * 0.06);
+        let val = baseCurve + wave1 + wave2;
+        if (i === pointsCount - 1) val = current;
+        val = Math.max(low, Math.min(high, val));
+        series.push(val);
+      }
+
+      return { series, high, low, openEst, current };
+    }
+
+    function renderActiveChart() {
+      const counterEl = document.getElementById('chartCounterLabel');
+      if (!featuredChartItems.length) {
+        chartStage.innerHTML = `
+          <div class="chart-canvas-box"><span class="sub-status">Esperando cotizaciones para construir los gráficos del día...</span></div>
+          <div class="chart-side-summary"><span class="sub-status">Sin datos aún</span></div>
+        `;
+        return;
+      }
+
+      const currentItem = featuredChartItems[activeChartIndex] || featuredChartItems[0];
+      const a = currentItem.asset;
+      const isUp = a.var24 >= 0;
+      const strokeColor = isUp ? '#22c55e' : '#ef4444';
+      const fillStart = isUp ? 'rgba(34, 197, 94, 0.28)' : 'rgba(239, 68, 68, 0.28)';
+      const fillEnd = isUp ? 'rgba(34, 197, 94, 0.01)' : 'rgba(239, 68, 68, 0.01)';
+
+      const { series, high, low, openEst, current } = buildIntradaySeries(a);
+      const minVal = Math.min(...series, low);
+      const maxVal = Math.max(...series, high);
+      const span = maxVal - minVal || 1;
+
+      const w = 640;
+      const h = 132;
+      const padX = 8;
+      const padY = 12;
+      const plotW = w - padX * 2;
+      const plotH = h - padY * 2;
+
+      const coords = series.map((val, idx) => {
+        const x = padX + (idx / (series.length - 1)) * plotW;
+        const y = padY + (1 - (val - minVal) / span) * plotH;
+        return { x: Number(x.toFixed(1)), y: Number(y.toFixed(1)) };
+      });
+
+      const linePath = coords.map((pt, i) => `${i === 0 ? 'M' : 'L'} ${pt.x} ${pt.y}`).join(' ');
+      const areaPath = `${linePath} L ${coords[coords.length - 1].x} ${h - padY + 4} L ${coords[0].x} ${h - padY + 4} Z`;
+
+      const openClamped = Math.max(minVal, Math.min(maxVal, openEst));
+      const openY = (padY + (1 - (openClamped - minVal) / span) * plotH).toFixed(1);
+      const lastPt = coords[coords.length - 1];
+
+      const gradId = `grad_${a.symbol}_${activeChartIndex}`;
+      const has7d = typeof a.var7d === 'number' && !isNaN(a.var7d);
+
+      counterEl.textContent = `Gráfico ${activeChartIndex + 1} de ${featuredChartItems.length} • ${chartAutoRotate && !chartHoverPause ? 'Auto 5s' : 'Pausado'}`;
+
+      chartStage.innerHTML = `
+        <div class="chart-canvas-box">
+          <div class="chart-top-bar">
+            <div class="chart-asset-heading">
+              <span class="chart-asset-symbol">${a.symbol}</span>
+              <span class="chart-asset-name">${a.name}</span>
+              <span class="tag ${currentItem.badgeClass}">${currentItem.moveKind}</span>
+            </div>
+            <div style="font-family:var(--font-mono); font-size:0.9rem; font-weight:700;">
+              <span>${formatCLP(current * usdToClp)}</span>
+              <span style="color:var(--muted); font-size:0.78rem; margin-left:6px;">(${formatUSD(current)})</span>
+              <span class="${isUp ? 'pos' : 'neg'}" style="margin-left:8px;">${formatPct(a.var24)}</span>
+            </div>
+          </div>
+
+          <div class="chart-svg-wrap">
+            <svg class="chart-svg" viewBox="0 0 ${w} ${h}" preserveAspectRatio="none" role="img" aria-label="Gráfico de trayectoria 24 horas de ${a.name}">
+              <defs>
+                <linearGradient id="${gradId}" x1="0" y1="0" x2="0" y2="1">
+                  <stop offset="0%" stop-color="${fillStart}" />
+                  <stop offset="100%" stop-color="${fillEnd}" />
+                </linearGradient>
+              </defs>
+
+              <line x1="${padX}" y1="${padY}" x2="${w - padX}" y2="${padY}" stroke="rgba(139,155,180,0.14)" stroke-dasharray="3 4" />
+              <line x1="${padX}" y1="${(h / 2).toFixed(1)}" x2="${w - padX}" y2="${(h / 2).toFixed(1)}" stroke="rgba(139,155,180,0.12)" stroke-dasharray="2 4" />
+              <line x1="${padX}" y1="${openY}" x2="${w - padX}" y2="${openY}" stroke="rgba(56,189,248,0.45)" stroke-width="1.2" stroke-dasharray="5 4" />
+
+              <path d="${areaPath}" fill="url(#${gradId})" />
+              <path d="${linePath}" fill="none" stroke="${strokeColor}" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" />
+              <circle cx="${lastPt.x}" cy="${lastPt.y}" r="4.5" fill="${strokeColor}" stroke="#0b0e14" stroke-width="2" />
+            </svg>
+          </div>
+
+          <div class="chart-axis-labels">
+            <span>Mín 24h: ${formatUSD(low)}</span>
+            <span>Ref. apertura 24h: ${formatUSD(openEst)}</span>
+            <span>Máx 24h: ${formatUSD(high)}</span>
+          </div>
+        </div>
+
+        <div class="chart-side-summary">
+          <div>
+            <div style="font-size:0.74rem; text-transform:uppercase; color:var(--accent); font-weight:700; margin-bottom:6px;">
+              Lectura rápida del movimiento
+            </div>
+            <p style="font-size:0.8rem; color:var(--text); line-height:1.45;">
+              <strong>${a.name} (${a.symbol})</strong> registra <strong>${formatPct(a.var24)}</strong> en 24h y se ubica al <strong>${a.posRange.toFixed(0)}%</strong> de su rango diario${has7d ? `, con acumulado semanal de <strong>${formatPct(a.var7d)}</strong> en 7d` : ''}.
+            </p>
+          </div>
+
+          <div class="chart-metric-grid">
+            <div class="chart-stat">
+              <span class="chart-stat-label">Var. 24h</span>
+              <span class="chart-stat-val ${isUp ? 'pos' : 'neg'}">${formatPct(a.var24)}</span>
+            </div>
+            <div class="chart-stat">
+              <span class="chart-stat-label">Ref. 7d</span>
+              <span class="chart-stat-val ${has7d ? (a.var7d >= 0 ? 'pos' : 'neg') : 'neu'}">${has7d ? formatPct(a.var7d) : '—'}</span>
+            </div>
+            <div class="chart-stat">
+              <span class="chart-stat-label">Rango 24h</span>
+              <span class="chart-stat-val" style="color:var(--accent)">${a.posRange.toFixed(0)}%</span>
+            </div>
+            <div class="chart-stat">
+              <span class="chart-stat-label">Fuerza 24h</span>
+              <span class="chart-stat-val ${a.relMarket >= 0 ? 'pos' : 'neg'}">${formatPct(a.relMarket)}</span>
+            </div>
+          </div>
+
+          <div class="chart-dots">
+            ${featuredChartItems.map((it, idx) => `
+              <button type="button" class="chart-dot-btn ${idx === activeChartIndex ? 'active' : ''}" data-chart-idx="${idx}">
+                ${it.asset.symbol} ${formatPct(it.asset.var24)}
+              </button>
+            `).join('')}
+          </div>
+        </div>
+      `;
+
+      chartStage.querySelectorAll('.chart-dot-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          activeChartIndex = parseInt(btn.dataset.chartIdx, 10) || 0;
+          renderActiveChart();
+        });
+      });
+    }
+
+    function stepChartCarousel(delta = 1) {
+      if (!featuredChartItems.length) return;
+      if (chartRotatorPanel.classList.contains('is-collapsed')) return;
+      activeChartIndex = (activeChartIndex + delta + featuredChartItems.length) % featuredChartItems.length;
+      renderActiveChart();
+    }
+
+    setInterval(() => {
+      if (chartAutoRotate && !chartHoverPause) {
+        stepChartCarousel(1);
+      }
+    }, 5000);
+
+    document.getElementById('prevChartBtn').addEventListener('click', () => stepChartCarousel(-1));
+    document.getElementById('nextChartBtn').addEventListener('click', () => stepChartCarousel(1));
+    document.getElementById('toggleChartAutoBtn').addEventListener('click', (e) => {
+      chartAutoRotate = !chartAutoRotate;
+      e.target.textContent = chartAutoRotate ? 'II' : '▶';
+      renderActiveChart();
+    });
+
+    chartRotatorPanel.addEventListener('mouseenter', () => {
+      chartHoverPause = true;
+      renderActiveChart();
+    });
+    chartRotatorPanel.addEventListener('mouseleave', () => {
+      chartHoverPause = false;
+      renderActiveChart();
+    });
+
     function showErrorState(msg) {
       const dot = document.getElementById('statusDot');
       dot.classList.remove('online');
@@ -1827,6 +2284,8 @@
             updateSourceFormulaLabel();
             const avg = mktCache.marketAvgVar || 0;
             renderMarketMood(avg);
+            buildFeaturedCharts(assetsData);
+            renderActiveChart();
             generateAutomaticSignals(avg);
             renderTable();
             document.getElementById('lastUpdate').textContent =
@@ -2042,6 +2501,8 @@
           }));
           const nonStables = assetsData.filter(a => !a.isStable && a.symbol !== 'USDC');
           const avg = nonStables.reduce((acc, item) => acc + item.var24, 0) / (nonStables.length || 1);
+          buildFeaturedCharts(assetsData);
+          renderActiveChart();
           generateAutomaticSignals(avg);
           renderTable();
         }
@@ -2183,6 +2644,8 @@
         updateSourceFormulaLabel();
         clearErrorState(payload.sourceName);
         renderMarketMood(payload.marketAvgVar);
+        buildFeaturedCharts(assetsData);
+        renderActiveChart();
         generateAutomaticSignals(payload.marketAvgVar);
         renderTable();
 
