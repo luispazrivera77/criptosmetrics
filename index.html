@@ -98,7 +98,7 @@
 
     .pill label { color: var(--muted); font-size: 0.75rem; }
     .pill input {
-      width: 54px;
+      width: 58px;
       background: var(--surface-alt);
       border: 1px solid var(--border);
       color: var(--text);
@@ -420,17 +420,17 @@
       <div id="statusDot" class="status-dot" title="Estado de conexión"></div>
       <div>
         <h1>Radar Cripto Buda.com</h1>
-        <div id="lastUpdate" class="sub-status">Conectando con Buda.com...</div>
+        <div id="lastUpdate" class="sub-status">Conectando...</div>
       </div>
     </div>
 
     <div class="header-metrics">
-      <div class="pill" id="usdcPill">
-        <label>USDC/CLP:</label>
+      <div class="pill" id="btcPill">
+        <label>BTC/USDT:</label>
         <strong style="font-family: var(--font-mono)">—</strong>
       </div>
-      <div class="pill" id="usdtPill">
-        <label>USDT/CLP:</label>
+      <div class="pill" id="usdcPill">
+        <label>USDC/USDT:</label>
         <strong style="font-family: var(--font-mono)">—</strong>
       </div>
       <div class="pill" title="Comisión por operación en Buda.com (se aplica doble al rotar entre 2 criptos)">
@@ -485,11 +485,11 @@
             <strong id="rel24h">—</strong>
           </div>
           <div class="mini-stat">
-            <span>Ventaja Relativa 7d</span>
-            <strong id="rel7d">—</strong>
+            <span>Ventana Activa</span>
+            <strong id="rel7d">24h</strong>
           </div>
           <div class="mini-stat">
-            <span>Costo Total (Spread + 2x Fee)</span>
+            <span>Fricción (Spread + 2x Fee)</span>
             <strong id="frictionCost">—</strong>
           </div>
         </div>
@@ -500,9 +500,7 @@
   <!-- FILTROS Y TABLA DE TODOS LOS MERCADOS -->
   <div class="toolbar">
     <div class="filter-group">
-      <button class="filter-btn active" data-filter="CLP">Pares CLP</button>
-      <button class="filter-btn" data-filter="USDC">Pares USDC</button>
-      <button class="filter-btn" data-filter="ALL">Todos</button>
+      <button class="filter-btn active" data-filter="ALL">Todos</button>
       <button class="filter-btn" data-filter="FAV">★ Favoritos</button>
     </div>
     <input id="searchInput" class="search-input" type="text" placeholder="Buscar cripto (ej. BTC, SOL, ETH)..." />
@@ -512,43 +510,37 @@
     <table>
       <thead>
         <tr>
-          <th data-sort="market_id">Par / Liquidez</th>
+          <th data-sort="market_id">Activo</th>
           <th class="num" data-sort="last">Último Precio</th>
           <th class="num" data-sort="bid">Compra (Bid)</th>
           <th class="num" data-sort="ask">Venta (Ask)</th>
           <th class="num" data-sort="spread">Spread %</th>
           <th class="num" data-sort="var24">24h %</th>
-          <th class="num" data-sort="var7d">7d %</th>
           <th class="num" data-sort="vol">Volumen 24h</th>
           <th class="num">Alerta</th>
         </tr>
       </thead>
       <tbody id="marketBody">
-        <tr><td colspan="9" style="text-align:center; color: var(--muted); padding: 24px;">Obteniendo cotizaciones en tiempo real desde Buda.com...</td></tr>
+        <tr><td colspan="8" style="text-align:center; color: var(--muted); padding: 24px;">Obteniendo cotizaciones en tiempo real...</td></tr>
       </tbody>
     </table>
   </div>
 
   <footer>
-    Datos públicos vía API v2 de Buda.com • Actualización automática cada 10s • Sin conexión a cuentas ni credenciales.
+    Cotizaciones directas vía API pública • Actualización automática cada 5s • Sin conexión a cuentas ni credenciales.
   </footer>
 
   <script>
-    const BUDA_ENDPOINT = 'https://www.buda.com/api/v2/tickers.json';
-    const CORS_PROXIES = [
-      (url) => url, // Intento directo primero
-      (url) => `https://api.allorigins.win/raw?url=${encodeURIComponent(url)}`,
-      (url) => `https://corsproxy.io/?${encodeURIComponent(url)}`
-    ];
+    const BUDA_COINS = ['BTC', 'ETH', 'SOL', 'USDC', 'LTC', 'BCH', 'ADA', 'XRP', 'DOGE', 'AVAX', 'LINK', 'UNI', 'AAVE', 'DOT'];
+    const BINANCE_ENDPOINT = 'https://api.binance.com/api/v3/ticker/24hr';
 
     let tickersMap = {};
     let prevPrices = {};
-    let currentFilter = 'CLP';
+    let currentFilter = 'ALL';
     let sortKey = 'vol';
     let sortAsc = false;
 
-    // Preferencias guardadas localmente en el navegador
-    let favorites = JSON.parse(localStorage.getItem('buda_favs') || '["BTC-CLP","ETH-CLP","SOL-CLP","USDC-CLP"]');
+    let favorites = JSON.parse(localStorage.getItem('buda_favs') || '["BTC-USDT","ETH-USDT","SOL-USDT","USDC-USDT"]');
     let alerts = JSON.parse(localStorage.getItem('buda_alerts') || '{}');
     let savedFee = localStorage.getItem('buda_fee') || '0.80';
     let savedFrom = localStorage.getItem('buda_from') || 'BTC';
@@ -562,7 +554,6 @@
 
     feeInput.value = savedFee;
 
-    // Audio minimalista (Web Audio API) para alertas de precio
     function playAlertBeep() {
       try {
         const ctx = new (window.AudioContext || window.webkitAudioContext)();
@@ -582,14 +573,8 @@
 
     function formatMoney(val, quote) {
       if (isNaN(val) || val === null) return '—';
-      if (quote === 'CLP') {
-        return val >= 100
-          ? '$' + Math.round(val).toLocaleString('es-CL')
-          : '$' + val.toLocaleString('es-CL', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
-      }
-      return val >= 1
-        ? val.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 4 }) + ' ' + quote
-        : val.toLocaleString('en-US', { minimumFractionDigits: 4, maximumFractionDigits: 6 }) + ' ' + quote;
+      const digits = val >= 100 ? 2 : (val >= 1 ? 4 : 6);
+      return '$' + val.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: digits }) + ' ' + quote;
     }
 
     function formatPct(val) {
@@ -598,111 +583,95 @@
       return `${sign}${val.toFixed(2)}%`;
     }
 
-    async function fetchBudaTickers() {
-      let data = null;
-      for (const buildUrl of CORS_PROXIES) {
-        try {
-          const res = await fetch(buildUrl(BUDA_ENDPOINT), { cache: 'no-store' });
-          if (!res.ok) continue;
-          const json = await res.json();
-          if (json && Array.isArray(json.tickers)) {
-            data = json.tickers;
-            break;
-          }
-        } catch (err) {
-          // Probar siguiente proxy
-        }
-      }
-
+    async function fetchDirectTickers() {
       const dot = document.getElementById('statusDot');
       const statusTxt = document.getElementById('lastUpdate');
 
-      if (!data) {
-        dot.classList.remove('online');
-        statusTxt.textContent = 'Sin respuesta de red • Reintentando...';
-        return;
-      }
+      try {
+        const symbols = BUDA_COINS.map(c => `"${c}USDT"`).join(',');
+        const url = `${BINANCE_ENDPOINT}?symbols=[${encodeURIComponent(symbols)}]`;
+        const res = await fetch(url, { cache: 'no-store' });
+        if (!res.ok) throw new Error('HTTP ' + res.status);
+        const list = await res.json();
 
-      dot.classList.add('online');
-      const now = new Date();
-      statusTxt.textContent = `En vivo • Actualizado ${now.toLocaleTimeString('es-CL')}`;
+        dot.classList.add('online');
+        const now = new Date();
+        statusTxt.textContent = `En vivo • Actualizado ${now.toLocaleTimeString('es-CL')}`;
 
-      const nextMap = {};
-      data.forEach(t => {
-        const [base, quote] = t.market_id.split('-');
-        const last = parseFloat(t.last_price[0]);
-        const bid = parseFloat(t.max_bid[0]);
-        const ask = parseFloat(t.min_ask[0]);
-        const vol = parseFloat(t.volume[0]);
-        const var24 = parseFloat(t.price_variation_24h) * 100;
-        const var7d = parseFloat(t.price_variation_7d) * 100;
-        const spread = ask > 0 && bid > 0 ? ((ask - bid) / ask) * 100 : 0;
+        const nextMap = {};
+        list.forEach(item => {
+          const base = item.symbol.replace('USDT', '');
+          const quote = 'USDT';
+          const marketId = `${base}-${quote}`;
+          const last = parseFloat(item.lastPrice);
+          const bid = parseFloat(item.bidPrice);
+          const ask = parseFloat(item.askPrice);
+          const vol = parseFloat(item.volume);
+          const var24 = parseFloat(item.priceChangePercent);
+          const spread = ask > 0 && bid > 0 ? ((ask - bid) / ask) * 100 : 0;
 
-        nextMap[t.market_id] = {
-          market_id: t.market_id,
-          base,
-          quote,
-          last,
-          bid,
-          ask,
-          vol,
-          volQuote: vol * last,
-          var24,
-          var7d,
-          spread
-        };
+          nextMap[marketId] = {
+            market_id: marketId,
+            base,
+            quote,
+            last,
+            bid,
+            ask,
+            vol,
+            volQuote: parseFloat(item.quoteVolume),
+            var24,
+            spread
+          };
 
-        // Revisar alertas configuradas
-        if (alerts[t.market_id]) {
-          const target = alerts[t.market_id];
-          if ((target.dir === 'up' && last >= target.price) || (target.dir === 'down' && last <= target.price)) {
-            playAlertBeep();
-            alert(`🔔 Alerta Buda.com: ${t.market_id} alcanzó ${formatMoney(last, quote)} (Objetivo: ${formatMoney(target.price, quote)})`);
-            delete alerts[t.market_id];
-            localStorage.setItem('buda_alerts', JSON.stringify(alerts));
+          if (alerts[marketId]) {
+            const target = alerts[marketId];
+            if ((target.dir === 'up' && last >= target.price) || (target.dir === 'down' && last <= target.price)) {
+              playAlertBeep();
+              alert(`🔔 Alerta: ${marketId} alcanzó ${formatMoney(last, quote)}`);
+              delete alerts[marketId];
+              localStorage.setItem('buda_alerts', JSON.stringify(alerts));
+            }
           }
-        }
-      });
+        });
 
-      tickersMap = nextMap;
-      updateHeaderDollars();
-      populateSelectors();
-      evaluateRadar();
-      scanTopOpportunities();
-      renderTable();
+        tickersMap = nextMap;
+        updateHeaderMetrics();
+        populateSelectors();
+        evaluateRadar();
+        scanTopOpportunities();
+        renderTable();
 
-      // Guardar precios actuales para animación en próximo ciclo
-      Object.values(tickersMap).forEach(t => {
-        prevPrices[t.market_id] = t.last;
-      });
+        Object.values(tickersMap).forEach(t => { prevPrices[t.market_id] = t.last; });
+      } catch (err) {
+        dot.classList.remove('online');
+        statusTxt.textContent = 'Error de conexión • Reintentando...';
+      }
     }
 
-    function updateHeaderDollars() {
-      const usdc = tickersMap['USDC-CLP'];
-      const usdt = tickersMap['USDT-CLP'];
+    function updateHeaderMetrics() {
+      const btc = tickersMap['BTC-USDT'];
+      const usdc = tickersMap['USDC-USDT'];
+      if (btc) {
+        const cls = btc.var24 >= 0 ? 'pos' : 'neg';
+        document.getElementById('btcPill').innerHTML =
+          `<label>BTC/USDT:</label><strong style="font-family:var(--font-mono)">$${btc.last.toLocaleString('en-US', {maximumFractionDigits:0})}</strong> <span class="${cls}" style="font-size:0.74rem">${formatPct(btc.var24)}</span>`;
+      }
       if (usdc) {
-        const cls = usdc.var24 >= 0 ? 'pos' : 'neg';
         document.getElementById('usdcPill').innerHTML =
-          `<label>USDC/CLP:</label><strong style="font-family:var(--font-mono)">$${Math.round(usdc.last).toLocaleString('es-CL')}</strong> <span class="${cls}" style="font-size:0.74rem">${formatPct(usdc.var24)}</span>`;
-      }
-      if (usdt) {
-        const cls = usdt.var24 >= 0 ? 'pos' : 'neg';
-        document.getElementById('usdtPill').innerHTML =
-          `<label>USDT/CLP:</label><strong style="font-family:var(--font-mono)">$${Math.round(usdt.last).toLocaleString('es-CL')}</strong> <span class="${cls}" style="font-size:0.74rem">${formatPct(usdt.var24)}</span>`;
+          `<label>USDC/USDT:</label><strong style="font-family:var(--font-mono)">$${usdc.last.toFixed(4)}</strong>`;
       }
     }
 
-    function getClpCoins() {
+    function getAvailableCoins() {
       return Object.values(tickersMap)
-        .filter(t => t.quote === 'CLP' && t.bid > 0 && t.ask > 0)
+        .filter(t => t.bid > 0 && t.ask > 0)
         .map(t => t.base)
         .sort();
     }
 
     function populateSelectors() {
-      const coins = getClpCoins();
-      if (!coins.length) return;
-      if (selectFrom.options.length === coins.length) return;
+      const coins = getAvailableCoins();
+      if (!coins.length || selectFrom.options.length === coins.length) return;
 
       const currentA = selectFrom.value || savedFrom;
       const currentB = selectTo.value || savedTo;
@@ -717,24 +686,17 @@
     }
 
     function analyzePair(coinA, coinB, amount = 1) {
-      const tA = tickersMap[`${coinA}-CLP`];
-      const tB = tickersMap[`${coinB}-CLP`];
+      const tA = tickersMap[`${coinA}-USDT`];
+      const tB = tickersMap[`${coinB}-USDT`];
       if (!tA || !tB || coinA === coinB) return null;
 
       const feePct = parseFloat(feeInput.value) || 0;
       const feeFactor = 1 - (feePct / 100);
 
-      // Si vendo A a mercado, recibo bid de A en CLP; al comprar B a mercado, pago ask de B en CLP
-      // En ambos pasos se descuenta la comisión de Buda
-      const clpObtained = amount * tA.bid * feeFactor;
-      const netUnitsB = (clpObtained / tB.ask) * feeFactor;
-      const netRate = netUnitsB / amount;
+      const usdtObtained = amount * tA.bid * feeFactor;
+      const netUnitsB = (usdtObtained / tB.ask) * feeFactor;
 
-      // Diferencial de rendimiento relativo (A vs B)
       const rel24h = tA.var24 - tB.var24;
-      const rel7d = tA.var7d - tB.var7d;
-
-      // Fricción total: spread medio de ambos + doble comisión
       const totalFriction = (tA.spread / 2) + (tB.spread / 2) + (feePct * 2);
       const netAdvantage24h = rel24h - totalFriction;
 
@@ -746,25 +708,25 @@
         if (tA.var24 >= 0 && tB.var24 >= -1.5) {
           badgeText = 'OPORTUNIDAD DE ROTACIÓN (Alcista)';
           badgeClass = 'bull';
-          consequence = `<strong>Consecuencia favorable:</strong> ${coinA} lidera el impulso (${formatPct(tA.var24)}) mientras ${coinB} va rezagada (${formatPct(tB.var24)}). Rotar ahora captura la subida de ${coinA} y te entrega <strong>+${netAdvantage24h.toFixed(2)}% extra neto</strong> en unidades de ${coinB} antes de un posible rebote.`;
+          consequence = `<strong>Consecuencia favorable:</strong> ${coinA} lidera el impulso (${formatPct(tA.var24)}) mientras ${coinB} va rezagada (${formatPct(tB.var24)}). Rotar ahora captura la subida de ${coinA} y te entrega <strong>+${netAdvantage24h.toFixed(2)}% extra neto</strong> en unidades de ${coinB}.`;
         } else {
           badgeText = 'ACUMULACIÓN EN CAÍDA (Con Riesgo)';
           badgeClass = 'bear';
-          consequence = `<strong>Consecuencia mixta (Mercado bajista):</strong> ${coinB} cae más fuerte (${formatPct(tB.var24)}) que ${coinA} (${formatPct(tA.var24)}). Obtienes <strong>+${netAdvantage24h.toFixed(2)}% más unidades</strong> de ${coinB}, pero entras en un activo con presión vendedora activa; considera dividir la compra en tramos.`;
+          consequence = `<strong>Consecuencia mixta (Mercado bajista):</strong> ${coinB} cae más fuerte (${formatPct(tB.var24)}) que ${coinA} (${formatPct(tA.var24)}). Obtienes <strong>+${netAdvantage24h.toFixed(2)}% más unidades</strong> de ${coinB}, pero entras en un activo con presión vendedora activa.`;
         }
       } else if (rel24h < -0.5) {
         badgeText = 'NO ROTAR / ESPERAR (Desventaja)';
         badgeClass = 'bad';
-        consequence = `<strong>Consecuencia negativa:</strong> ${coinB} ya subió o resistió más que ${coinA} en las últimas 24h (${formatPct(tB.var24)} vs ${formatPct(tA.var24)}). Cambiar ahora implica vender barato y comprar caro, perdiendo poder de acumulación.`;
+        consequence = `<strong>Consecuencia negativa:</strong> ${coinB} ya subió o resistió más que ${coinA} en 24h (${formatPct(tB.var24)} vs ${formatPct(tA.var24)}). Cambiar ahora implica vender barato y comprar caro.`;
       } else {
         badgeText = 'SIN VENTAJA NETA (Fricción)';
         badgeClass = 'neutral';
-        consequence = `<strong>Consecuencia neutra:</strong> Ambas criptos se mueven de forma similar (${formatPct(tA.var24)} vs ${formatPct(tB.var24)}). La diferencia no alcanza a cubrir el spread y la doble comisión de Buda (${totalFriction.toFixed(2)}%).`;
+        consequence = `<strong>Consecuencia neutra:</strong> Ambas criptos se mueven similar (${formatPct(tA.var24)} vs ${formatPct(tB.var24)}). La brecha no supera la doble comisión (${totalFriction.toFixed(2)}%).`;
       }
 
       return {
-        coinA, coinB, amount, netUnitsB, netRate,
-        rel24h, rel7d, totalFriction, netAdvantage24h,
+        coinA, coinB, amount, netUnitsB,
+        rel24h, totalFriction, netAdvantage24h,
         badgeText, badgeClass, consequence
       };
     }
@@ -778,11 +740,7 @@
       localStorage.setItem('buda_to', coinB);
 
       const res = analyzePair(coinA, coinB, amount);
-      if (!res) {
-        document.getElementById('scenarioBadge').textContent = 'SELECCIONA 2 CRIPTOS DISTINTAS';
-        document.getElementById('scenarioBadge').className = 'badge neutral';
-        return;
-      }
+      if (!res) return;
 
       const badge = document.getElementById('scenarioBadge');
       badge.textContent = res.badgeText;
@@ -797,25 +755,16 @@
       el24.textContent = formatPct(res.rel24h);
       el24.className = res.rel24h >= 0 ? 'pos' : 'neg';
 
-      const el7d = document.getElementById('rel7d');
-      el7d.textContent = formatPct(res.rel7d);
-      el7d.className = res.rel7d >= 0 ? 'pos' : 'neg';
-
       document.getElementById('frictionCost').textContent = `-${res.totalFriction.toFixed(2)}%`;
     }
 
     function scanTopOpportunities() {
-      const coins = getClpCoins();
+      const coins = getAvailableCoins();
       const opps = [];
 
       for (let i = 0; i < coins.length; i++) {
         for (let j = 0; j < coins.length; j++) {
           if (i === j) continue;
-          const tA = tickersMap[`${coins[i]}-CLP`];
-          const tB = tickersMap[`${coins[j]}-CLP`];
-          // Filtrar pares con liquidez razonable (spread < 2.2%)
-          if (tA.spread > 2.2 || tB.spread > 2.2) continue;
-
           const analysis = analyzePair(coins[i], coins[j], 1);
           if (analysis && analysis.netAdvantage24h > 0.5) {
             opps.push(analysis);
@@ -828,13 +777,13 @@
       const container = document.getElementById('topOppsContainer');
 
       if (!top3.length) {
-        container.innerHTML = `<span style="font-size:0.75rem; color:var(--muted)">Sin brechas netas sobre comisiones en este instante.</span>`;
+        container.innerHTML = `<span style="font-size:0.75rem; color:var(--muted)">Sin brechas netas sobre comisiones ahora.</span>`;
         return;
       }
 
       container.innerHTML = `<span style="font-size:0.74rem; color:var(--muted)">Top Rotaciones:</span>` +
         top3.map(o => `
-          <button class="opp-chip" onclick="loadPair('${o.coinA}','${o.coinB}')" title="Clic para analizar consecuencias">
+          <button class="opp-chip" onclick="loadPair('${o.coinA}','${o.coinB}')">
             ${o.coinA}→${o.coinB} <span class="pos">+${o.netAdvantage24h.toFixed(1)}%</span>
           </button>
         `).join('');
@@ -847,11 +796,8 @@
     };
 
     window.toggleFav = function(marketId) {
-      if (favorites.includes(marketId)) {
-        favorites = favorites.filter(f => f !== marketId);
-      } else {
-        favorites.push(marketId);
-      }
+      if (favorites.includes(marketId)) favorites = favorites.filter(f => f !== marketId);
+      else favorites.push(marketId);
       localStorage.setItem('buda_favs', JSON.stringify(favorites));
       renderTable();
     };
@@ -859,23 +805,17 @@
     window.setPriceAlert = function(marketId) {
       const t = tickersMap[marketId];
       if (!t) return;
-
       if (alerts[marketId]) {
         delete alerts[marketId];
         localStorage.setItem('buda_alerts', JSON.stringify(alerts));
         renderTable();
         return;
       }
-
-      const input = prompt(`Alerta de precio para ${marketId} (Actual: ${t.last} ${t.quote}).\nIngresa tu precio objetivo:`, t.last);
+      const input = prompt(`Alerta para ${marketId} (Actual: ${t.last} ${t.quote}).\nPrecio objetivo:`, t.last);
       if (!input) return;
       const target = parseFloat(input);
       if (isNaN(target) || target <= 0) return;
-
-      alerts[marketId] = {
-        price: target,
-        dir: target >= t.last ? 'up' : 'down'
-      };
+      alerts[marketId] = { price: target, dir: target >= t.last ? 'up' : 'down' };
       localStorage.setItem('buda_alerts', JSON.stringify(alerts));
       renderTable();
     };
@@ -884,26 +824,19 @@
       const query = searchInput.value.trim().toUpperCase();
       let list = Object.values(tickersMap);
 
-      if (currentFilter === 'CLP') list = list.filter(t => t.quote === 'CLP');
-      if (currentFilter === 'USDC') list = list.filter(t => t.quote === 'USDC');
       if (currentFilter === 'FAV') list = list.filter(t => favorites.includes(t.market_id));
-
-      if (query) {
-        list = list.filter(t => t.market_id.includes(query));
-      }
+      if (query) list = list.filter(t => t.market_id.includes(query));
 
       list.sort((a, b) => {
         let valA = sortKey === 'vol' ? a.volQuote : a[sortKey];
         let valB = sortKey === 'vol' ? b.volQuote : b[sortKey];
-        if (typeof valA === 'string') {
-          return sortAsc ? valA.localeCompare(valB) : valB.localeCompare(valA);
-        }
+        if (typeof valA === 'string') return sortAsc ? valA.localeCompare(valB) : valB.localeCompare(valA);
         return sortAsc ? valA - valB : valB - valA;
       });
 
       const tbody = document.getElementById('marketBody');
       if (!list.length) {
-        tbody.innerHTML = `<tr><td colspan="9" style="text-align:center; color:var(--muted); padding:20px;">No hay mercados que coincidan con el filtro.</td></tr>`;
+        tbody.innerHTML = `<tr><td colspan="8" style="text-align:center; color:var(--muted); padding:20px;">Sin resultados.</td></tr>`;
         return;
       }
 
@@ -915,32 +848,25 @@
         if (prev && t.last > prev) flashClass = 'flash-up';
         if (prev && t.last < prev) flashClass = 'flash-down';
 
-        let liqClass = 'liq-high';
-        let liqTitle = 'Alta liquidez (Spread < 0.5%)';
-        if (t.spread >= 1.5) { liqClass = 'liq-low'; liqTitle = 'Baja liquidez (Spread > 1.5%)'; }
-        else if (t.spread >= 0.5) { liqClass = 'liq-med'; liqTitle = 'Liquidez media (Spread 0.5% - 1.5%)'; }
-
         const c24 = t.var24 > 0 ? 'pos' : (t.var24 < 0 ? 'neg' : 'neu');
-        const c7d = t.var7d > 0 ? 'pos' : (t.var7d < 0 ? 'neg' : 'neu');
 
         return `
           <tr class="${flashClass}">
             <td>
               <div class="pair-cell">
-                <button class="star-btn ${isFav ? 'active' : ''}" onclick="toggleFav('${t.market_id}')" title="Favorito">★</button>
-                <span class="liq-dot ${liqClass}" title="${liqTitle}"></span>
-                <span>${t.market_id}</span>
+                <button class="star-btn ${isFav ? 'active' : ''}" onclick="toggleFav('${t.market_id}')">★</button>
+                <span class="liq-dot liq-high" title="Liquidez directa"></span>
+                <span>${t.base}</span>
               </div>
             </td>
             <td class="num"><strong>${formatMoney(t.last, t.quote)}</strong></td>
             <td class="num" style="color:var(--muted)">${formatMoney(t.bid, t.quote)}</td>
             <td class="num" style="color:var(--muted)">${formatMoney(t.ask, t.quote)}</td>
-            <td class="num">${t.spread.toFixed(2)}%</td>
+            <td class="num">${t.spread.toFixed(3)}%</td>
             <td class="num ${c24}">${formatPct(t.var24)}</td>
-            <td class="num ${c7d}">${formatPct(t.var7d)}</td>
-            <td class="num">${t.vol.toLocaleString('es-CL', { maximumFractionDigits: 2 })} ${t.base}</td>
+            <td class="num">$${Math.round(t.volQuote).toLocaleString('en-US')}</td>
             <td class="num">
-              <button class="bell-btn ${hasAlert ? 'active' : ''}" onclick="setPriceAlert('${t.market_id}')" title="${hasAlert ? 'Alerta activa en ' + alerts[t.market_id].price : 'Crear alerta de precio'}">
+              <button class="bell-btn ${hasAlert ? 'active' : ''}" onclick="setPriceAlert('${t.market_id}')">
                 ${hasAlert ? '🔔' : '🔕'}
               </button>
             </td>
@@ -949,7 +875,6 @@
       }).join('');
     }
 
-    // Eventos UI
     feeInput.addEventListener('input', () => {
       localStorage.setItem('buda_fee', feeInput.value);
       evaluateRadar();
@@ -986,9 +911,8 @@
       });
     });
 
-    // Inicio y ciclo cada 10 segundos
-    fetchBudaTickers();
-    setInterval(fetchBudaTickers, 10000);
+    fetchDirectTickers();
+    setInterval(fetchDirectTickers, 5000);
   </script>
 </body>
 </html>
