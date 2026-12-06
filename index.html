@@ -44,7 +44,144 @@
       gap: 12px;
       padding-bottom: 12px;
       border-bottom: 1px solid var(--border);
-      margin-bottom: 10px;
+      margin-bottom: 12px;
+    }
+
+    /* BANNER DE BIENVENIDA MODERNO CON LUZ DE FONDO */
+    .welcome-hero {
+      position: relative;
+      overflow: hidden;
+      background: linear-gradient(135deg, rgba(19, 24, 34, 0.94), rgba(26, 33, 48, 0.9));
+      border: 1px solid rgba(56, 189, 248, 0.3);
+      border-radius: 14px;
+      padding: 18px 22px;
+      margin-bottom: 14px;
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.35), inset 0 1px 0 rgba(255, 255, 255, 0.05);
+      animation: heroFadeIn 0.7s ease-out both;
+    }
+
+    .welcome-hero::before {
+      content: "";
+      position: absolute;
+      top: -60%;
+      left: -15%;
+      width: 340px;
+      height: 340px;
+      background: radial-gradient(circle, rgba(56, 189, 248, 0.24) 0%, rgba(34, 197, 94, 0.08) 45%, transparent 70%);
+      filter: blur(18px);
+      pointer-events: none;
+      animation: ambientFloat 8s ease-in-out infinite alternate;
+    }
+
+    .welcome-hero::after {
+      content: "";
+      position: absolute;
+      bottom: -70%;
+      right: -10%;
+      width: 300px;
+      height: 300px;
+      background: radial-gradient(circle, rgba(56, 189, 248, 0.18) 0%, transparent 70%);
+      filter: blur(22px);
+      pointer-events: none;
+      animation: ambientFloatReverse 10s ease-in-out infinite alternate;
+    }
+
+    @keyframes ambientFloat {
+      0% { transform: translate(0, 0) scale(1); opacity: 0.75; }
+      100% { transform: translate(45%, 20%) scale(1.18); opacity: 1; }
+    }
+
+    @keyframes ambientFloatReverse {
+      0% { transform: translate(0, 0) scale(1.1); opacity: 0.6; }
+      100% { transform: translate(-35%, -15%) scale(0.95); opacity: 0.95; }
+    }
+
+    @keyframes heroFadeIn {
+      from { opacity: 0; transform: translateY(-6px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .welcome-content {
+      position: relative;
+      z-index: 1;
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 14px;
+    }
+
+    .welcome-title {
+      font-size: 1.16rem;
+      font-weight: 800;
+      letter-spacing: -0.01em;
+      margin-bottom: 6px;
+      background: linear-gradient(
+        105deg,
+        #e6edf7 15%,
+        #38bdf8 42%,
+        #ffffff 50%,
+        #7dd3fc 58%,
+        #e6edf7 85%
+      );
+      background-size: 250% auto;
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+      animation: welcomeShimmer 4.5s linear infinite;
+    }
+
+    @keyframes welcomeShimmer {
+      0% { background-position: 200% center; }
+      100% { background-position: -200% center; }
+    }
+
+    .welcome-subtitle {
+      font-size: 0.88rem;
+      color: #cbd5e1;
+      line-height: 1.5;
+      max-width: 880px;
+      animation: subtitleSlide 0.9s ease-out 0.15s both;
+    }
+
+    .welcome-highlight {
+      color: #7dd3fc;
+      font-weight: 600;
+      text-shadow: 0 0 12px rgba(56, 189, 248, 0.35);
+    }
+
+    @keyframes subtitleSlide {
+      from { opacity: 0; transform: translateX(-8px); }
+      to { opacity: 1; transform: translateX(0); }
+    }
+
+    .welcome-close {
+      position: relative;
+      z-index: 2;
+      background: rgba(255, 255, 255, 0.04);
+      border: 1px solid var(--border);
+      color: var(--muted);
+      border-radius: 8px;
+      width: 26px;
+      height: 26px;
+      cursor: pointer;
+      font-size: 0.9rem;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      transition: all 0.2s;
+      flex-shrink: 0;
+    }
+
+    .welcome-close:hover {
+      border-color: var(--accent);
+      color: var(--text);
+      background: rgba(56, 189, 248, 0.12);
+    }
+
+    @media (max-width: 640px) {
+      .welcome-hero { padding: 14px 16px; }
+      .welcome-title { font-size: 1.02rem; }
+      .welcome-subtitle { font-size: 0.82rem; }
     }
 
     .brand {
@@ -1085,6 +1222,18 @@
     </div>
   </header>
 
+  <section id="welcomeHero" class="welcome-hero" aria-label="Bienvenida">
+    <div class="welcome-content">
+      <div>
+        <div class="welcome-title">Bienvenido a Radar de Oportunidades Cripto</div>
+        <p class="welcome-subtitle">
+          Un lugar para entusiastas, curiosos, traders y fanáticos… y, sobre todo, para quienes <span class="welcome-highlight">quieren empezar a aprender</span>.
+        </p>
+      </div>
+      <button type="button" class="welcome-close" title="Ocultar bienvenida" aria-label="Ocultar bienvenida" onclick="document.getElementById('welcomeHero').style.display='none'">×</button>
+    </div>
+  </section>
+
   <div class="disclaimer-banner" role="note">
     <div>
       <strong>Aviso informativo (no es asesoría financiera):</strong> Las señales se calculan mediante <strong>reglas simples sobre datos de 24 horas y referencia semanal de 7 días</strong>, con seguimiento garantizado de <strong>Bitcoin (BTC)</strong> en el panel superior. Una caída o subida reciente puede continuar; evalúa siempre tu propio horizonte y tolerancia al riesgo.
@@ -1431,7 +1580,6 @@
     const errorText = document.getElementById('apiErrorText');
     feeInput.value = localStorage.getItem('crypto_fee') || '0.80';
 
-    // PÁGINAS AMIGAS PERSONALIZABLES
     function getCustomLinks() {
       try {
         const parsed = JSON.parse(localStorage.getItem(CUSTOM_LINKS_KEY) || '[]');
@@ -1513,7 +1661,6 @@
       }
     });
 
-    // EXPANDIR / CONTRAER POR SECCIÓN Y BOTÓN MAESTRO
     let collapsedState = {};
     try {
       collapsedState = JSON.parse(localStorage.getItem('radar_collapsed_sections') || '{}');
@@ -1558,7 +1705,6 @@
 
     updateMasterToggleLabel();
 
-    // GLOBOS DE MENSAJE (?)
     document.querySelectorAll('.guide-btn').forEach(btn => {
       btn.addEventListener('click', (e) => {
         e.stopPropagation();
@@ -2142,17 +2288,14 @@
 
       const btcAsset = nonStables.find(a => a.symbol === 'BTC');
 
-      // 1. SEÑALES DE ENTRADA (24H + CONTEXTO 7D)
       const buyCandidates = [...nonStables]
         .sort((a, b) => (a.relMarket + (a.posRange - 50) * 0.05) - (b.relMarket + (b.posRange - 50) * 0.05))
         .slice(0, 3);
 
-      // 2. SEÑALES DE SALIDA (24H + CONTEXTO 7D)
       const sellCandidates = [...nonStables]
         .sort((a, b) => (b.relMarket + (b.posRange - 50) * 0.05) - (a.relMarket + (a.posRange - 50) * 0.05))
         .slice(0, 3);
 
-      // 3. BRECHA DE ROTACIÓN (REGLA 24H + REFERENCIA 7D)
       const swaps = [];
       for (let i = 0; i < nonStables.length; i++) {
         for (let j = 0; j < nonStables.length; j++) {
@@ -2170,7 +2313,6 @@
       swaps.sort((x, y) => y.netGain - x.netGain);
       const topSwaps = swaps.slice(0, 3);
 
-      // VERIFICAR SI BTC YA APARECE EN LOS PUNTOS 1, 2 O 3
       const btcInBuy = buyCandidates.some(c => c.symbol === 'BTC');
       const btcInSell = sellCandidates.some(c => c.symbol === 'BTC');
       const btcInSwap = topSwaps.some(s => s.a.symbol === 'BTC' || s.b.symbol === 'BTC');
@@ -2379,7 +2521,6 @@
       }).join('');
     }
 
-    // AUTO-DESLIZAMIENTO HORIZONTAL DEL RESUMEN MÓVIL
     let mobileAutoSlide = true;
     let mobileTouchPauseTimer = null;
 
@@ -2489,3 +2630,4 @@
   </script>
 </body>
 </html>
+```[cite: 1]
