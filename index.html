@@ -62,12 +62,47 @@
     .status-dot.online {
       background: var(--green);
       box-shadow: 0 0 8px var(--green);
+      animation: dotPulse 2.4s ease-in-out infinite;
     }
 
+    @keyframes dotPulse {
+      0%, 100% { box-shadow: 0 0 6px var(--green); transform: scale(1); }
+      50% { box-shadow: 0 0 14px var(--green), 0 0 22px rgba(34, 197, 94, 0.45); transform: scale(1.15); }
+    }
+
+    /* TÍTULO CON PULSO DE LUZ */
     h1 {
-      font-size: 1.15rem;
-      font-weight: 600;
+      font-size: 1.18rem;
+      font-weight: 700;
       letter-spacing: -0.02em;
+      background: linear-gradient(
+        110deg,
+        #e6edf7 20%,
+        #38bdf8 45%,
+        #ffffff 50%,
+        #38bdf8 55%,
+        #e6edf7 80%
+      );
+      background-size: 240% auto;
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+      animation: titleLightPulse 3.6s ease-in-out infinite;
+    }
+
+    @keyframes titleLightPulse {
+      0% {
+        background-position: 200% center;
+        filter: drop-shadow(0 0 2px rgba(56, 189, 248, 0.15));
+      }
+      50% {
+        background-position: 0% center;
+        filter: drop-shadow(0 0 10px rgba(56, 189, 248, 0.55));
+      }
+      100% {
+        background-position: -200% center;
+        filter: drop-shadow(0 0 2px rgba(56, 189, 248, 0.15));
+      }
     }
 
     .sub-status {
@@ -107,6 +142,63 @@
       text-align: right;
     }
 
+    /* GLOBOS DE MENSAJE DE ORIENTACIÓN (?) */
+    .guide-wrap {
+      position: relative;
+      display: inline-flex;
+      align-items: center;
+    }
+
+    .guide-btn {
+      width: 20px;
+      height: 20px;
+      border-radius: 50%;
+      border: 1px solid var(--border);
+      background: var(--surface-alt);
+      color: var(--accent);
+      font-size: 0.72rem;
+      font-weight: 700;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      transition: all 0.2s;
+    }
+    .guide-btn:hover, .guide-btn.active {
+      background: var(--accent);
+      color: #061019;
+      border-color: var(--accent);
+    }
+
+    .guide-bubble {
+      display: none;
+      position: absolute;
+      top: 28px;
+      left: 0;
+      z-index: 40;
+      width: 290px;
+      background: #182030;
+      border: 1px solid var(--accent);
+      border-radius: 10px;
+      padding: 10px 12px;
+      font-size: 0.78rem;
+      font-weight: 400;
+      font-family: var(--font-sans);
+      color: var(--text);
+      box-shadow: 0 10px 25px rgba(0, 0, 0, 0.55);
+      line-height: 1.42;
+      text-transform: none;
+      letter-spacing: normal;
+    }
+    .guide-bubble.right-align {
+      left: auto;
+      right: 0;
+    }
+    .guide-wrap:hover .guide-bubble,
+    .guide-bubble.open {
+      display: block;
+    }
+
     /* CUADRO ROTATORIO DE INDICADORES ECONÓMICOS */
     .ticker-box {
       background: var(--surface);
@@ -117,13 +209,15 @@
       display: flex;
       align-items: center;
       gap: 10px;
-      overflow: hidden;
+      overflow: visible;
+      position: relative;
     }
 
     .ticker-controls {
       display: flex;
       gap: 6px;
       flex-shrink: 0;
+      align-items: center;
     }
 
     .ticker-btn {
@@ -213,7 +307,8 @@
     .col-header {
       display: flex;
       justify-content: space-between;
-      align-items: center;
+      align-items: flex-start;
+      gap: 8px;
       padding-bottom: 8px;
       border-bottom: 1px solid var(--border);
     }
@@ -232,6 +327,35 @@
       font-size: 0.72rem;
       color: var(--muted);
     }
+
+    .plain-alert {
+      background: rgba(56, 189, 248, 0.08);
+      border: 1px solid rgba(56, 189, 248, 0.35);
+      border-radius: 8px;
+      padding: 9px 11px;
+      font-size: 0.79rem;
+      color: var(--text);
+      line-height: 1.42;
+    }
+    .plain-alert.buy-alert {
+      background: rgba(34, 197, 94, 0.09);
+      border-color: rgba(34, 197, 94, 0.35);
+    }
+    .plain-alert.sell-alert {
+      background: rgba(239, 68, 68, 0.09);
+      border-color: rgba(239, 68, 68, 0.35);
+    }
+    .plain-alert-label {
+      display: block;
+      font-size: 0.7rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.03em;
+      margin-bottom: 3px;
+      color: var(--accent);
+    }
+    .plain-alert.buy-alert .plain-alert-label { color: var(--green); }
+    .plain-alert.sell-alert .plain-alert-label { color: var(--red); }
 
     .opp-card {
       background: var(--surface-alt);
@@ -305,6 +429,7 @@
       display: flex;
       align-items: center;
       gap: 8px;
+      flex-wrap: wrap;
     }
 
     .news-title {
@@ -399,6 +524,63 @@
       text-align: right;
     }
 
+    /* GLOSARIO EN PALABRAS SIMPLES */
+    .glossary-panel {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 14px;
+      margin-bottom: 20px;
+    }
+
+    .glossary-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      padding-bottom: 10px;
+      border-bottom: 1px solid var(--border);
+      margin-bottom: 12px;
+    }
+
+    .glossary-title {
+      font-size: 0.88rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: var(--amber);
+    }
+
+    .glossary-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 10px;
+    }
+
+    @media (max-width: 980px) {
+      .glossary-grid { grid-template-columns: 1fr; }
+    }
+
+    .gloss-item {
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 10px 12px;
+    }
+
+    .gloss-term {
+      font-size: 0.82rem;
+      font-weight: 700;
+      color: var(--text);
+      margin-bottom: 4px;
+    }
+
+    .gloss-desc {
+      font-size: 0.78rem;
+      color: var(--muted);
+      line-height: 1.4;
+    }
+
     /* TABLA COMPLETA DE CRIPTOS */
     .section-bar {
       display: flex;
@@ -413,6 +595,9 @@
       font-size: 0.9rem;
       font-weight: 600;
       color: var(--text);
+      display: flex;
+      align-items: center;
+      gap: 8px;
     }
 
     .search-input {
@@ -514,7 +699,16 @@
     <div class="brand">
       <div id="statusDot" class="status-dot"></div>
       <div>
-        <h1>Radar de Oportunidades Cripto</h1>
+        <div style="display:flex; align-items:center; gap:8px;">
+          <h1>Radar de Oportunidades Cripto</h1>
+          <div class="guide-wrap">
+            <button type="button" class="guide-btn" aria-label="¿Qué es esta página?">?</button>
+            <div class="guide-bubble">
+              <strong>¿Qué estás viendo aquí?</strong><br/>
+              Es una pantalla de consulta rápida que revisa los precios del día, el entorno económico y las noticias para mostrarte dónde conviene comprar, vender o cambiar una moneda por otra.
+            </div>
+          </div>
+        </div>
         <div id="lastUpdate" class="sub-status">Iniciando motor de análisis...</div>
       </div>
     </div>
@@ -540,6 +734,12 @@
     <div class="ticker-controls">
       <button id="togglePauseBtn" class="ticker-btn" title="Pausar / Reanudar rotación">II</button>
       <button id="toggleDirBtn" class="ticker-btn" title="Cambiar sentido de rotación">⇄</button>
+      <div class="guide-wrap">
+        <button type="button" class="guide-btn" aria-label="Explicación de indicadores económicos">?</button>
+        <div class="guide-bubble">
+          <strong>Indicadores económicos:</strong> Muestran cómo está el valor de la UF, el dólar, otras monedas y las grandes bolsas mundiales. Si las bolsas o monedas se mueven fuerte, las criptos suelen reaccionar.
+        </div>
+      </div>
     </div>
     <div class="ticker-viewport">
       <div id="econTrack" class="ticker-track"></div>
@@ -554,7 +754,14 @@
           <div class="col-title buy">1. Oportunidades de Compra</div>
           <div class="col-sub">Activos rezagados o con descuento frente al mercado</div>
         </div>
+        <div class="guide-wrap">
+          <button type="button" class="guide-btn" aria-label="Explicación de oportunidades de compra">?</button>
+          <div class="guide-bubble right-align">
+            <strong>¿Qué significa comprar aquí?</strong> Busca monedas que hoy están más baratas o atrasadas respecto al resto. Como comprar algo en oferta, pero con riesgo de que siga bajando si el día viene malo.
+          </div>
+        </div>
       </div>
+      <div id="buyPlainAlert"></div>
       <div id="buyList" style="display:flex; flex-direction:column; gap:10px;">
         <div class="opp-card"><span class="opp-reason">Analizando precios de entrada...</span></div>
       </div>
@@ -566,7 +773,14 @@
           <div class="col-title sell">2. Oportunidades de Venta</div>
           <div class="col-sub">Activos con impulso fuerte o sobreextensión 24h</div>
         </div>
+        <div class="guide-wrap">
+          <button type="button" class="guide-btn" aria-label="Explicación de oportunidades de venta">?</button>
+          <div class="guide-bubble right-align">
+            <strong>¿Qué significa vender aquí?</strong> Muestra monedas que ya subieron bastante en las últimas 24 horas. Vender o pasar a resguardo ayuda a asegurar ganancias antes de que el precio se devuelva.
+          </div>
+        </div>
       </div>
+      <div id="sellPlainAlert"></div>
       <div id="sellList" style="display:flex; flex-direction:column; gap:10px;">
         <div class="opp-card"><span class="opp-reason">Analizando zonas de salida...</span></div>
       </div>
@@ -578,18 +792,31 @@
           <div class="col-title swap">3. Rotación (Maximizar Criptos)</div>
           <div class="col-sub">Vender A → Comprar B superando doble comisión</div>
         </div>
+        <div class="guide-wrap">
+          <button type="button" class="guide-btn" aria-label="Explicación de rotación">?</button>
+          <div class="guide-bubble right-align">
+            <strong>¿Qué significa rotar?</strong> Es cambiar una moneda que subió por otra que está más baja para quedarte con más unidades de esta última, descontando las comisiones de ida y vuelta.
+          </div>
+        </div>
       </div>
+      <div id="swapPlainAlert"></div>
       <div id="swapList" style="display:flex; flex-direction:column; gap:10px;">
         <div class="opp-card"><span class="opp-reason">Calculando brechas netas entre pares...</span></div>
       </div>
     </div>
   </section>
 
-  <!-- CUADRO DE NOTICIAS CRIPTO DIARIAS MULTI-FUENTE -->
-  <section class="news-panel" aria-label="Noticias cripto diarias">
+  <!-- CUADRO DE NOTICIAS CRIPTO DIARIAS EN ESPAÑOL -->
+  <section class="news-panel" aria-label="Noticias cripto diarias en español">
     <div class="news-header">
       <div class="news-title-group">
-        <span class="news-title">Pulso Informativo Cripto (Titulares del Día)</span>
+        <span class="news-title">Pulso Informativo Cripto (ES)</span>
+        <div class="guide-wrap">
+          <button type="button" class="guide-btn" aria-label="Explicación de noticias">?</button>
+          <div class="guide-bubble">
+            <strong>Noticias del día:</strong> Titulares recientes traducidos al español. Sirven para entender si una subida o caída repentina tiene un motivo real (como regulaciones, anuncios o movimientos grandes).
+          </div>
+        </div>
         <span id="newsStatus" class="sub-status">Cargando fuentes...</span>
       </div>
       <div class="news-filters">
@@ -601,13 +828,55 @@
       </div>
     </div>
     <div id="newsGrid" class="news-grid">
-      <div class="news-card"><span class="news-headline">Obteniendo titulares recientes desde medios especializados...</span></div>
+      <div class="news-card"><span class="news-headline">Obteniendo titulares recientes en español...</span></div>
+    </div>
+  </section>
+
+  <!-- GLOSARIO EN PALABRAS SIMPLES -->
+  <section class="glossary-panel" aria-label="Glosario de términos en palabras simples">
+    <div class="glossary-header">
+      <span class="glossary-title">Glosario en Palabras Simples (Sin Tecnicismos)</span>
+      <span class="sub-status">Guía rápida para entender las señales</span>
+    </div>
+    <div class="glossary-grid">
+      <div class="gloss-item">
+        <div class="gloss-term">Sobreventa / Escalonar</div>
+        <div class="gloss-desc"><strong>Sobreventa</strong> es cuando una moneda bajó mucho y rápido y parece "barata" por la caída. <strong>Escalonar</strong> significa comprar en partes (por ejemplo, en 2 o 3 compras pequeñas) en vez de meter todo tu dinero de una sola vez, por si sigue bajando.</div>
+      </div>
+      <div class="gloss-item">
+        <div class="gloss-term">Rebote probable / Rezagada</div>
+        <div class="gloss-desc"><strong>Rezagada</strong> es una moneda que aún no sube tanto como el resto. <strong>Rebote probable</strong> significa que, como el mercado va subiendo, esta podría recuperarse después y ponerse al día.</div>
+      </div>
+      <div class="gloss-item">
+        <div class="gloss-term">Toma de ganancias / Sobreextensión</div>
+        <div class="gloss-desc"><strong>Sobreextensión</strong> es cuando un precio subió demasiado rápido en poco tiempo. <strong>Toma de ganancias</strong> significa vender una parte para asegurar lo ganado antes de que el precio baje a descansar.</div>
+      </div>
+      <div class="gloss-item">
+        <div class="gloss-term">Posición Rango 24h (%)</div>
+        <div class="gloss-desc">Indica dónde está el precio hoy entre el valor más bajo y el más alto de las últimas 24 horas. Un <strong>0%</strong> significa que está pegado al piso del día; un <strong>100%</strong>, pegado al techo del día.</div>
+      </div>
+      <div class="gloss-item">
+        <div class="gloss-term">Fuerza vs Mercado</div>
+        <div class="gloss-desc">Compara cómo rindió una moneda frente al promedio de las demás en el día. Si dice <strong>+3%</strong>, subió 3 puntos más que el promedio; si dice <strong>-4%</strong>, quedó 4 puntos atrás.</div>
+      </div>
+      <div class="gloss-item">
+        <div class="gloss-term">Rotación y Doble Comisión</div>
+        <div class="gloss-desc"><strong>Rotar</strong> es vender una moneda para comprar otra y sumar más unidades. Como haces dos movimientos (vender y comprar), la página descuenta <strong>dos veces la comisión</strong> para mostrarte solo lo que ganas de verdad.</div>
+      </div>
     </div>
   </section>
 
   <!-- TABLA DE CONSULTA RÁPIDA -->
   <div class="section-bar">
-    <div class="section-title">Monitor Completo de Criptomonedas</div>
+    <div class="section-title">
+      <span>Monitor Completo de Criptomonedas</span>
+      <div class="guide-wrap">
+        <button type="button" class="guide-btn" aria-label="Explicación de la tabla de criptomonedas">?</button>
+        <div class="guide-bubble">
+          <strong>Tabla general:</strong> Revisa cada moneda en pesos chilenos y dólares, cuánto cambió en el día, qué tan cerca está de su máximo o mínimo diario y qué sugerencia automática tiene.
+        </div>
+      </div>
+    </div>
     <input id="searchInput" class="search-input" type="text" placeholder="Filtrar cripto (ej. BTC, ETH, SOL)..." />
   </div>
 
@@ -631,7 +900,7 @@
   </div>
 
   <footer>
-    Evaluación automática de compra, venta y rotación cada 5s • Titulares diarios de medios cripto e indicadores económicos globales.
+    Evaluación automática de compra, venta y rotación cada 5s • Titulares en español, glosario simple e indicadores económicos globales.
   </footer>
 
   <script>
@@ -654,9 +923,9 @@
     ];
 
     const NEWS_SOURCES = [
-      { name: 'Cointelegraph ES', rss: 'https://es.cointelegraph.com/rss' },
-      { name: 'CoinDesk',         rss: 'https://www.coindesk.com/arc/outboundfeeds/rss/' },
-      { name: 'Decrypt',          rss: 'https://decrypt.co/feed' }
+      { name: 'Cointelegraph ES', rss: 'https://es.cointelegraph.com/rss', needsEs: false },
+      { name: 'CoinDesk',         rss: 'https://www.coindesk.com/arc/outboundfeeds/rss/', needsEs: true },
+      { name: 'Decrypt',          rss: 'https://decrypt.co/feed', needsEs: true }
     ];
 
     const BINANCE_URL = 'https://api.binance.com/api/v3/ticker/24hr';
@@ -687,11 +956,25 @@
 
     let allNews = [];
     let currentNewsSource = 'ALL';
+    const translationCache = {};
 
     const feeInput = document.getElementById('feeInput');
     const searchInput = document.getElementById('searchInput');
     const econTrack = document.getElementById('econTrack');
     feeInput.value = localStorage.getItem('crypto_fee') || '0.80';
+
+    document.querySelectorAll('.guide-btn').forEach(btn => {
+      btn.addEventListener('click', (e) => {
+        e.stopPropagation();
+        const bubble = btn.nextElementSibling;
+        const wasOpen = bubble.classList.contains('open');
+        document.querySelectorAll('.guide-bubble').forEach(b => b.classList.remove('open'));
+        if (!wasOpen) bubble.classList.add('open');
+      });
+    });
+    document.addEventListener('click', () => {
+      document.querySelectorAll('.guide-bubble').forEach(b => b.classList.remove('open'));
+    });
 
     function renderEconTicker() {
       const itemsHtml = econIndicators.map(item => {
@@ -737,8 +1020,42 @@
       return `Hace ${Math.floor(hrs / 24)} d`;
     }
 
+    async function translateToSpanish(text) {
+      if (!text) return text;
+      if (translationCache[text]) return translationCache[text];
+
+      try {
+        const url1 = `https://translate.googleapis.com/translate_a/single?client=gtx&sl=en&tl=es&dt=t&q=${encodeURIComponent(text)}`;
+        const r1 = await fetch(url1);
+        if (r1.ok) {
+          const j1 = await r1.json();
+          if (Array.isArray(j1) && Array.isArray(j1[0])) {
+            const translated = j1[0].map(part => part[0]).join('').trim();
+            if (translated) {
+              translationCache[text] = translated;
+              return translated;
+            }
+          }
+        }
+      } catch (e) {}
+
+      try {
+        const url2 = `https://api.mymemory.translated.net/get?q=${encodeURIComponent(text)}&langpair=en|es`;
+        const r2 = await fetch(url2);
+        if (r2.ok) {
+          const j2 = await r2.json();
+          const translated = j2?.responseData?.translatedText?.trim();
+          if (translated && !translated.toUpperCase().includes('MYMEMORY WARNING')) {
+            translationCache[text] = translated;
+            return translated;
+          }
+        }
+      } catch (e) {}
+
+      return text;
+    }
+
     async function fetchSourceFeed(source) {
-      // Intento 1: rss2json (devuelve JSON directo sin CORS)
       try {
         const api1 = `https://api.rss2json.com/v1/api.json?rss_url=${encodeURIComponent(source.rss)}`;
         const r1 = await fetch(api1);
@@ -749,13 +1066,13 @@
               source: source.name,
               title: it.title,
               link: it.link,
-              pubDate: it.pubDate
+              pubDate: it.pubDate,
+              needsEs: source.needsEs
             }));
           }
         }
       } catch (e) {}
 
-      // Intento 2: AllOrigins + parseo XML nativo del navegador
       try {
         const api2 = `https://api.allorigins.win/raw?url=${encodeURIComponent(source.rss)}`;
         const r2 = await fetch(api2);
@@ -767,7 +1084,8 @@
             source: source.name,
             title: el.querySelector('title')?.textContent?.trim() || '',
             link: el.querySelector('link')?.textContent?.trim() || '#',
-            pubDate: el.querySelector('pubDate')?.textContent?.trim() || new Date().toISOString()
+            pubDate: el.querySelector('pubDate')?.textContent?.trim() || new Date().toISOString(),
+            needsEs: source.needsEs
           })).filter(x => x.title && x.link !== '#');
         }
       } catch (e) {}
@@ -777,14 +1095,27 @@
 
     async function loadCryptoNews() {
       const statusEl = document.getElementById('newsStatus');
-      statusEl.textContent = 'Actualizando titulares...';
+      statusEl.textContent = 'Actualizando y traduciendo al español...';
 
       const results = await Promise.all(NEWS_SOURCES.map(fetchSourceFeed));
       const merged = results.flat().sort((a, b) => new Date(b.pubDate) - new Date(a.pubDate));
 
       if (merged.length) {
-        allNews = merged;
-        statusEl.textContent = `${merged.length} titulares • ${new Date().toLocaleTimeString('es-CL')}`;
+        const topBatch = merged.slice(0, 12);
+        const translatedBatch = await Promise.all(
+          topBatch.map(async item => ({
+            ...item,
+            titleEs: item.needsEs ? await translateToSpanish(item.title) : item.title
+          }))
+        );
+
+        const restBatch = merged.slice(12).map(item => ({
+          ...item,
+          titleEs: translationCache[item.title] || item.title
+        }));
+
+        allNews = [...translatedBatch, ...restBatch];
+        statusEl.textContent = `${allNews.length} titulares en ES • ${new Date().toLocaleTimeString('es-CL')}`;
         renderNews();
       } else {
         statusEl.textContent = 'Fuentes temporalmente ocupadas';
@@ -815,7 +1146,7 @@
               <span class="news-source">${n.source}</span>
               <span>${timeAgo(n.pubDate)}</span>
             </div>
-            <div class="news-headline" style="margin-top:6px;">${n.title}</div>
+            <div class="news-headline" style="margin-top:6px;">${n.titleEs || n.title}</div>
           </div>
           <div class="news-link-hint">Leer nota completa ↗</div>
         </a>
@@ -932,6 +1263,19 @@
         .sort((a, b) => (a.relMarket + (a.posRange - 50) * 0.05) - (b.relMarket + (b.posRange - 50) * 0.05))
         .slice(0, 3);
 
+      const topBuy = buyCandidates[0];
+      const buyAlertBox = document.getElementById('buyPlainAlert');
+      if (topBuy && (topBuy.var24 <= -3 || topBuy.relMarket <= -2.5)) {
+        buyAlertBox.innerHTML = `
+          <div class="plain-alert buy-alert">
+            <span class="plain-alert-label">En palabras simples — ${topBuy.name} (${topBuy.symbol})</span>
+            Hoy <strong>${topBuy.name}</strong> bajó más que la mayoría (${formatPct(topBuy.var24)}) y está cerca de su precio más bajo del día. Es como ver un producto rebajado: puede ser buen momento para comprar de a poco, pero sin poner todo de golpe por si sigue bajando.
+          </div>
+        `;
+      } else {
+        buyAlertBox.innerHTML = '';
+      }
+
       document.getElementById('buyList').innerHTML = buyCandidates.map(c => {
         const isDipInBull = marketAvgVar > 0 && c.var24 < 0;
         const tag = isDipInBull
@@ -957,6 +1301,19 @@
       const sellCandidates = [...nonStables]
         .sort((a, b) => (b.relMarket + (b.posRange - 50) * 0.05) - (a.relMarket + (a.posRange - 50) * 0.05))
         .slice(0, 3);
+
+      const topSell = sellCandidates[0];
+      const sellAlertBox = document.getElementById('sellPlainAlert');
+      if (topSell && (topSell.var24 >= 3 || topSell.relMarket >= 2.5)) {
+        sellAlertBox.innerHTML = `
+          <div class="plain-alert sell-alert">
+            <span class="plain-alert-label">En palabras simples — ${topSell.name} (${topSell.symbol})</span>
+            <strong>${topSell.name}</strong> tuvo una subida destacada (${formatPct(topSell.var24)}) y está cerca de lo más alto del día. Cuando algo sube rápido, suele tomar un respiro: vender una parte ayuda a guardar ganancias sin quedarse fuera del todo.
+          </div>
+        `;
+      } else {
+        sellAlertBox.innerHTML = '';
+      }
 
       document.getElementById('sellList').innerHTML = sellCandidates.map(c => {
         const isOverextended = c.var24 > 3 && c.posRange > 80;
@@ -996,8 +1353,15 @@
 
       swaps.sort((x, y) => y.netGain - x.netGain);
       const topSwaps = swaps.slice(0, 3);
+      const swapAlertBox = document.getElementById('swapPlainAlert');
 
       if (!topSwaps.length) {
+        swapAlertBox.innerHTML = `
+          <div class="plain-alert">
+            <span class="plain-alert-label">En palabras simples — Sin cambio conveniente</span>
+            Hoy las diferencias entre monedas son chicas y las comisiones se comerían casi todo el beneficio. Lo más sano es quedarse quieto y no mover monedas solo por moverlas.
+          </div>
+        `;
         document.getElementById('swapList').innerHTML = `
           <div class="opp-card swap-border">
             <div class="opp-top"><span>SIN ROTACIÓN RENTABLE</span><span class="tag amber">Esperar</span></div>
@@ -1005,6 +1369,14 @@
           </div>
         `;
       } else {
+        const bestSwap = topSwaps[0];
+        swapAlertBox.innerHTML = `
+          <div class="plain-alert">
+            <span class="plain-alert-label">En palabras simples — Cambiar ${bestSwap.a.symbol} por ${bestSwap.b.symbol}</span>
+            Hoy <strong>${bestSwap.a.symbol}</strong> rindió mejor que <strong>${bestSwap.b.symbol}</strong>. Si cambias una por otra, terminas con cerca de un <strong>+${bestSwap.netGain.toFixed(1)}% más de unidades de ${bestSwap.b.symbol}</strong> después de pagar las comisiones del cambio.
+          </div>
+        `;
+
         document.getElementById('swapList').innerHTML = topSwaps.map(s => {
           const isBullMove = s.a.var24 >= 0;
           const consequence = isBullMove
@@ -1086,7 +1458,6 @@
       }).join('');
     }
 
-    // Controles de la cinta rotatoria
     let isPaused = false;
     let isReverse = false;
     document.getElementById('togglePauseBtn').addEventListener('click', (e) => {
@@ -1099,7 +1470,6 @@
       econTrack.classList.toggle('reverse', isReverse);
     });
 
-    // Controles de noticias
     document.querySelectorAll('.news-filter-btn').forEach(btn => {
       btn.addEventListener('click', () => {
         document.querySelectorAll('.news-filter-btn').forEach(b => b.classList.remove('active'));
