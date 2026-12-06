@@ -234,7 +234,8 @@
     .is-collapsed .col-header,
     .is-collapsed .news-header,
     .is-collapsed .glossary-header,
-    .is-collapsed .mobile-monitor-header {
+    .is-collapsed .mobile-monitor-header,
+    .is-collapsed .links-header {
       border-bottom: none;
       margin-bottom: 0;
       padding-bottom: 0;
@@ -294,6 +295,116 @@
     .guide-wrap:hover .guide-bubble,
     .guide-bubble.open {
       display: block;
+    }
+
+    /* PÁGINAS AMIGAS */
+    .links-panel {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 12px 14px;
+      margin-bottom: 14px;
+    }
+
+    .links-header {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      padding-bottom: 8px;
+      border-bottom: 1px solid var(--border);
+      margin-bottom: 10px;
+    }
+
+    .links-title {
+      text-transform: uppercase;
+      color: var(--accent);
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .links-actions {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+
+    .friend-links-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      align-items: center;
+    }
+
+    .friend-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+      color: var(--text);
+      text-decoration: none;
+      border-radius: 8px;
+      padding: 6px 11px;
+      font-size: 0.78rem;
+      font-weight: 600;
+      transition: all 0.16s;
+    }
+    .friend-chip:hover {
+      border-color: var(--accent);
+      color: var(--accent);
+      transform: translateY(-1px);
+    }
+
+    .friend-badge {
+      font-family: var(--font-mono);
+      font-size: 0.66rem;
+      padding: 1px 5px;
+      border-radius: 4px;
+      background: rgba(56, 189, 248, 0.14);
+      color: var(--accent);
+    }
+
+    .friend-del-btn {
+      background: transparent;
+      border: none;
+      color: var(--muted);
+      font-size: 0.78rem;
+      cursor: pointer;
+      padding: 0 2px;
+      line-height: 1;
+    }
+    .friend-del-btn:hover {
+      color: var(--red);
+    }
+
+    .add-link-form {
+      display: none;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 10px;
+      padding-top: 10px;
+      border-top: 1px dashed var(--border);
+      align-items: center;
+    }
+    .add-link-form.open {
+      display: flex;
+    }
+
+    .mini-input {
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+      color: var(--text);
+      border-radius: 6px;
+      padding: 5px 9px;
+      font-size: 0.78rem;
+    }
+    .mini-input:focus {
+      outline: none;
+      border-color: var(--accent);
     }
 
     /* INDICADORES ECONÓMICOS */
@@ -948,7 +1059,7 @@
             <button type="button" class="guide-btn" aria-label="¿Qué es esta página?">?</button>
             <div class="guide-bubble">
               <strong>¿Qué estás viendo aquí?</strong><br/>
-              Tablero informativo que combina precios spot de 24 horas con una referencia semanal de 7 días (CoinGecko) para contextualizar las señales automáticas. No es asesoría financiera.
+              Tablero informativo que combina precios spot de 24 horas con una referencia semanal de 7 días (CoinGecko) para contextualizar las señales automáticas, manteniendo a Bitcoin (BTC) siempre visible en el panel principal. No es asesoría financiera.
             </div>
           </div>
         </div>
@@ -976,7 +1087,7 @@
 
   <div class="disclaimer-banner" role="note">
     <div>
-      <strong>Aviso informativo (no es asesoría financiera):</strong> Las señales se calculan mediante <strong>reglas simples sobre datos de 24 horas y referencia semanal de 7 días</strong>. Una caída o subida reciente puede continuar; evalúa siempre tu propio horizonte y tolerancia al riesgo.
+      <strong>Aviso informativo (no es asesoría financiera):</strong> Las señales se calculan mediante <strong>reglas simples sobre datos de 24 horas y referencia semanal de 7 días</strong>, con seguimiento garantizado de <strong>Bitcoin (BTC)</strong> en el panel superior. Una caída o subida reciente puede continuar; evalúa siempre tu propio horizonte y tolerancia al riesgo.
     </div>
     <span id="activeSourceBadge" class="sub-status">Precios 24h: Binance • Ref. 7d: CoinGecko</span>
   </div>
@@ -985,6 +1096,35 @@
     <span id="apiErrorText">No fue posible actualizar los precios en este ciclo. Se muestran los últimos datos en caché.</span>
     <button type="button" id="retryErrorBtn" class="ticker-btn">Reintentar ahora</button>
   </div>
+
+  <!-- PÁGINAS AMIGAS (EXCHANGES Y REFERENCIA) -->
+  <section id="sec-links" class="links-panel collapsible-section" aria-label="Páginas amigas de criptomonedas">
+    <div class="links-header">
+      <div class="links-title">
+        <h2>Páginas Amigas y Exchanges</h2>
+        <div class="guide-wrap">
+          <button type="button" class="guide-btn" aria-label="Explicación de páginas amigas">?</button>
+          <div class="guide-bubble">
+            <strong>Accesos externos:</strong> Abre en nueva pestaña recursos de Bitcoin, exchanges y portales de referencia. Puedes agregar enlaces personalizados y se guardarán en tu navegador.
+          </div>
+        </div>
+      </div>
+      <div class="links-actions">
+        <button type="button" id="toggleAddLinkBtn" class="ticker-btn">+ Enlace</button>
+        <button type="button" class="collapse-btn" data-target="sec-links" title="Contraer / Expandir sección">−</button>
+      </div>
+    </div>
+
+    <div class="collapsible-body">
+      <div id="friendLinksRow" class="friend-links-row"></div>
+
+      <form id="addLinkForm" class="add-link-form" autocomplete="off">
+        <input id="customLinkName" class="mini-input" type="text" placeholder="Nombre (ej. Botcoin)" required maxlength="28" />
+        <input id="customLinkUrl" class="mini-input" type="url" placeholder="https://..." required style="min-width:220px;" />
+        <button type="submit" class="ticker-btn" style="color:var(--accent); border-color:var(--accent);">Guardar enlace</button>
+      </form>
+    </div>
+  </section>
 
   <!-- CUADRO ROTATORIO DE INDICADORES ECONÓMICOS -->
   <div id="sec-ticker" class="ticker-box collapsible-section" aria-label="Indicadores económicos en rotación">
@@ -1005,7 +1145,7 @@
     <button type="button" class="collapse-btn" data-target="sec-ticker" title="Contraer / Expandir sección">−</button>
   </div>
 
-  <!-- PANEL AUTOMÁTICO DE SEÑALES POR REGLA 24H + CONTEXTO 7D -->
+  <!-- PANEL AUTOMÁTICO DE SEÑALES POR REGLA 24H + CONTEXTO 7D (BTC SIEMPRE PRESENTE) -->
   <section class="decisions-grid" aria-label="Señales automáticas basadas en reglas de 24 horas y contexto de 7 días">
     <!-- ÍTEM 1: COMPRA -->
     <div id="sec-buy" class="decision-col collapsible-section">
@@ -1210,6 +1350,16 @@
   </footer>
 
   <script>
+    const DEFAULT_FRIEND_LINKS = [
+      { id: 'btc_net',   name: 'Bitcoin (Mempool)', badge: 'Red BTC', url: 'https://mempool.space/es/',       custom: false },
+      { id: 'buda',      name: 'Buda.com',          badge: 'CLP',     url: 'https://www.buda.com/chile',      custom: false },
+      { id: 'binance',   name: 'Binance Spot',      badge: 'Global',  url: 'https://www.binance.com/es-LA',   custom: false },
+      { id: 'cryptomkt', name: 'CryptoMarket',      badge: 'CLP',     url: 'https://www.cryptomkt.com/es-cl/',custom: false },
+      { id: 'coingecko', name: 'CoinGecko',         badge: '7d / 24h',url: 'https://www.coingecko.com/es',    custom: false },
+      { id: 'cmc',       name: 'CoinMarketCap',     badge: 'Ranking', url: 'https://coinmarketcap.com/es/',   custom: false }
+    ];
+    const CUSTOM_LINKS_KEY = 'radar_custom_links_v1';
+
     const CRYPTO_CATALOG = [
       { symbol: 'BTC',  name: 'Bitcoin',      binance: 'BTCUSDT',  coingecko: 'bitcoin' },
       { symbol: 'ETH',  name: 'Ethereum',     binance: 'ETHUSDT',  coingecko: 'ethereum' },
@@ -1246,7 +1396,7 @@
     let ufClp = 41474.35;
     let eurClp = 1109.66;
     let activePriceSource = 'Binance Spot 24h';
-    let weeklyVarMap = {}; // symbol -> number | null
+    let weeklyVarMap = {};
     let last7dTimestamp = null;
 
     let econIndicators = [
@@ -1280,6 +1430,88 @@
     const errorBanner = document.getElementById('apiErrorBanner');
     const errorText = document.getElementById('apiErrorText');
     feeInput.value = localStorage.getItem('crypto_fee') || '0.80';
+
+    // PÁGINAS AMIGAS PERSONALIZABLES
+    function getCustomLinks() {
+      try {
+        const parsed = JSON.parse(localStorage.getItem(CUSTOM_LINKS_KEY) || '[]');
+        return Array.isArray(parsed) ? parsed : [];
+      } catch (e) {
+        return [];
+      }
+    }
+
+    function saveCustomLinks(list) {
+      localStorage.setItem(CUSTOM_LINKS_KEY, JSON.stringify(list));
+    }
+
+    function renderFriendLinks() {
+      const container = document.getElementById('friendLinksRow');
+      if (!container) return;
+      const custom = getCustomLinks();
+      const allLinks = [...DEFAULT_FRIEND_LINKS, ...custom];
+
+      container.innerHTML = allLinks.map(item => `
+        <a class="friend-chip" href="${item.url}" target="_blank" rel="noopener noreferrer" title="${item.url}">
+          <span>${item.name}</span>
+          <span class="friend-badge">${item.badge || 'Enlace'}</span>
+          <span>↗</span>
+          ${item.custom ? `<button type="button" class="friend-del-btn" data-del-id="${item.id}" title="Quitar enlace">×</button>` : ''}
+        </a>
+      `).join('');
+
+      container.querySelectorAll('.friend-del-btn').forEach(btn => {
+        btn.addEventListener('click', (e) => {
+          e.preventDefault();
+          e.stopPropagation();
+          const delId = btn.dataset.delId;
+          const next = getCustomLinks().filter(x => x.id !== delId);
+          saveCustomLinks(next);
+          renderFriendLinks();
+        });
+      });
+    }
+
+    document.getElementById('toggleAddLinkBtn').addEventListener('click', () => {
+      const form = document.getElementById('addLinkForm');
+      form.classList.toggle('open');
+      if (form.classList.contains('open')) {
+        document.getElementById('customLinkName').focus();
+      }
+    });
+
+    document.getElementById('addLinkForm').addEventListener('submit', (e) => {
+      e.preventDefault();
+      const nameInput = document.getElementById('customLinkName');
+      const urlInput = document.getElementById('customLinkUrl');
+      const name = nameInput.value.trim();
+      let rawUrl = urlInput.value.trim();
+
+      if (!name || !rawUrl) return;
+      if (!/^https?:\/\//i.test(rawUrl)) {
+        rawUrl = 'https://' + rawUrl;
+      }
+
+      try {
+        const parsed = new URL(rawUrl);
+        if (parsed.protocol !== 'https:' && parsed.protocol !== 'http:') return;
+        const current = getCustomLinks();
+        current.push({
+          id: 'custom_' + Date.now(),
+          name,
+          badge: 'Mío',
+          url: parsed.href,
+          custom: true
+        });
+        saveCustomLinks(current);
+        nameInput.value = '';
+        urlInput.value = '';
+        e.target.classList.remove('open');
+        renderFriendLinks();
+      } catch (err) {
+        urlInput.focus();
+      }
+    });
 
     // EXPANDIR / CONTRAER POR SECCIÓN Y BOTÓN MAESTRO
     let collapsedState = {};
@@ -1630,7 +1862,6 @@
       }
     }
 
-    // REFERENCIA SEMANAL DE 7 DÍAS DESDE COINGECKO (CADA 5 MINUTOS)
     async function update7dReference(force = false) {
       if (!force && last7dTimestamp && (Date.now() - last7dTimestamp) < 240000 && Object.keys(weeklyVarMap).length) {
         return;
@@ -1827,6 +2058,81 @@
       return `7d: ${formatPct(var7d)}`;
     }
 
+    function buildBuyCardHtml(c, marketAvgVar, isForcedBtc = false) {
+      const has7d = typeof c.var7d === 'number' && !isNaN(c.var7d);
+      const isDipInBullWeek = has7d && c.var7d > 1.5 && c.var24 < 0;
+      const tag = isForcedBtc
+        ? `<span class="tag blue">Protagonista BTC</span>`
+        : (isDipInBullWeek
+            ? `<span class="tag green">Baja 24h / Semana +</span>`
+            : (c.var24 < -3 ? `<span class="tag amber">Caída 24h / Tramos</span>` : `<span class="tag blue">Rezagada 24h</span>`));
+
+      const weekNote = has7d
+        ? (c.var7d >= 0
+            ? `En 7d mantiene ${formatPct(c.var7d)}, sugiriendo un retroceso diario dentro de una semana positiva.`
+            : `En 7d acumula ${formatPct(c.var7d)}, por lo que la presión bajista viene de varios días.`)
+        : `Sin referencia de 7d cargada aún.`;
+
+      const reason = isForcedBtc
+        ? `Seguimiento de Bitcoin: opera al ${c.posRange.toFixed(0)}% de su rango 24h (${formatPct(c.relMarket)} vs referencia diaria). ${weekNote}`
+        : `Cotiza en el ${c.posRange.toFixed(0)}% del rango 24h (${formatPct(c.relMarket)} vs referencia diaria). ${weekNote}`;
+
+      return `
+        <div class="opp-card buy-border">
+          <div class="opp-top">
+            <span>${isForcedBtc ? 'BITCOIN (BTC)' : 'SEÑAL ENTRADA • ' + c.symbol}</span>
+            ${tag}
+          </div>
+          <div class="opp-prices">${formatCLP(c.clp)} CLP • ${formatUSD(c.usd)} • 24h: ${formatPct(c.var24)} • ${format7dInline(c.var7d)}</div>
+          <div class="opp-reason">${reason}</div>
+        </div>
+      `;
+    }
+
+    function buildSellCardHtml(c, isForcedBtc = false) {
+      const has7d = typeof c.var7d === 'number' && !isNaN(c.var7d);
+      const isHighInRange = c.var24 > 3 && c.posRange > 80;
+      const tag = isForcedBtc
+        ? `<span class="tag blue">Protagonista BTC</span>`
+        : (isHighInRange
+            ? `<span class="tag red">Techo 24h / Parcial</span>`
+            : (c.var24 > 0 ? `<span class="tag green">Mayor variación 24h</span>` : `<span class="tag amber">Menor caída 24h</span>`));
+
+      const weekNote = has7d
+        ? `Acumulado semanal de ${formatPct(c.var7d)} en 7d.`
+        : `Sin referencia de 7d cargada aún.`;
+
+      const reason = isForcedBtc
+        ? `Seguimiento de Bitcoin: variación de ${formatPct(c.var24)} en 24h y posición de ${c.posRange.toFixed(0)}% en su rango diario. ${weekNote}`
+        : `Variación de ${formatPct(c.var24)} en 24h y posición de ${c.posRange.toFixed(0)}% en el rango diario. ${weekNote}`;
+
+      return `
+        <div class="opp-card sell-border">
+          <div class="opp-top">
+            <span>${isForcedBtc ? 'BITCOIN (BTC)' : 'SEÑAL SALIDA • ' + c.symbol}</span>
+            ${tag}
+          </div>
+          <div class="opp-prices">${formatCLP(c.clp)} CLP • ${formatUSD(c.usd)} • 24h: ${formatPct(c.var24)} • ${format7dInline(c.var7d)}</div>
+          <div class="opp-reason">${reason}</div>
+        </div>
+      `;
+    }
+
+    function buildSwapCardHtml(s, feePct, doubleFee, isForcedBtc = false) {
+      const consequence = `Brecha 24h entre ${s.a.symbol} (${formatPct(s.a.var24)} | ${format7dInline(s.a.var7d)}) y ${s.b.symbol} (${formatPct(s.b.var24)} | ${format7dInline(s.b.var7d)}), con <strong>${formatPct(s.netGain)}</strong> neto estimado tras doble comisión (${doubleFee.toFixed(2)}%).`;
+
+      return `
+        <div class="opp-card swap-border">
+          <div class="opp-top">
+            <span>${s.a.symbol} → ${s.b.symbol}</span>
+            <span class="tag blue">${isForcedBtc ? 'BTC • ' : ''}${formatPct(s.netGain)} neto 24h</span>
+          </div>
+          <div class="opp-prices">Equivalencia neta estimada: 1 ${s.a.symbol} ≈ ${(s.a.usd / s.b.usd * Math.pow(1 - feePct/100, 2)).toFixed(5)} ${s.b.symbol}</div>
+          <div class="opp-reason">${consequence}</div>
+        </div>
+      `;
+    }
+
     function generateAutomaticSignals(marketAvgVar) {
       const feePct = parseFloat(feeInput.value) || 0.80;
       const doubleFee = feePct * 2;
@@ -1834,10 +2140,65 @@
 
       if (!nonStables.length) return;
 
+      const btcAsset = nonStables.find(a => a.symbol === 'BTC');
+
       // 1. SEÑALES DE ENTRADA (24H + CONTEXTO 7D)
       const buyCandidates = [...nonStables]
         .sort((a, b) => (a.relMarket + (a.posRange - 50) * 0.05) - (b.relMarket + (b.posRange - 50) * 0.05))
         .slice(0, 3);
+
+      // 2. SEÑALES DE SALIDA (24H + CONTEXTO 7D)
+      const sellCandidates = [...nonStables]
+        .sort((a, b) => (b.relMarket + (b.posRange - 50) * 0.05) - (a.relMarket + (a.posRange - 50) * 0.05))
+        .slice(0, 3);
+
+      // 3. BRECHA DE ROTACIÓN (REGLA 24H + REFERENCIA 7D)
+      const swaps = [];
+      for (let i = 0; i < nonStables.length; i++) {
+        for (let j = 0; j < nonStables.length; j++) {
+          if (i === j) continue;
+          const a = nonStables[i];
+          const b = nonStables[j];
+          const grossDiff = a.var24 - b.var24;
+          const netGain = grossDiff - doubleFee;
+          if (netGain > 0.4) {
+            swaps.push({ a, b, grossDiff, netGain });
+          }
+        }
+      }
+
+      swaps.sort((x, y) => y.netGain - x.netGain);
+      const topSwaps = swaps.slice(0, 3);
+
+      // VERIFICAR SI BTC YA APARECE EN LOS PUNTOS 1, 2 O 3
+      const btcInBuy = buyCandidates.some(c => c.symbol === 'BTC');
+      const btcInSell = sellCandidates.some(c => c.symbol === 'BTC');
+      const btcInSwap = topSwaps.some(s => s.a.symbol === 'BTC' || s.b.symbol === 'BTC');
+
+      let forcedBuyBtc = null;
+      let forcedSellBtc = null;
+      let forcedSwapBtc = null;
+
+      if (btcAsset && !btcInBuy && !btcInSell && !btcInSwap) {
+        if (btcAsset.relMarket <= 0) {
+          forcedBuyBtc = btcAsset;
+        } else if (topSwaps.length < 3) {
+          const other = nonStables.find(x => x.symbol !== 'BTC');
+          if (other) {
+            const a = btcAsset.var24 >= other.var24 ? btcAsset : other;
+            const b = btcAsset.var24 >= other.var24 ? other : btcAsset;
+            forcedSwapBtc = {
+              a, b,
+              grossDiff: a.var24 - b.var24,
+              netGain: (a.var24 - b.var24) - doubleFee
+            };
+          } else {
+            forcedSellBtc = btcAsset;
+          }
+        } else {
+          forcedSellBtc = btcAsset;
+        }
+      }
 
       const topBuy = buyCandidates[0];
       const buyAlertBox = document.getElementById('buyPlainAlert');
@@ -1857,37 +2218,9 @@
         buyAlertBox.innerHTML = '';
       }
 
-      document.getElementById('buyList').innerHTML = buyCandidates.map(c => {
-        const has7d = typeof c.var7d === 'number' && !isNaN(c.var7d);
-        const isDipInBullWeek = has7d && c.var7d > 1.5 && c.var24 < 0;
-        const tag = isDipInBullWeek
-          ? `<span class="tag green">Baja 24h / Semana +</span>`
-          : (c.var24 < -3 ? `<span class="tag amber">Caída 24h / Tramos</span>` : `<span class="tag blue">Rezagada 24h</span>`);
-
-        const weekNote = has7d
-          ? (c.var7d >= 0
-              ? `En 7d mantiene ${formatPct(c.var7d)}, sugiriendo un descanso diario dentro de una semana positiva.`
-              : `En 7d acumula ${formatPct(c.var7d)}, por lo que la presión bajista viene de varios días.`)
-          : `Sin referencia de 7d cargada aún.`;
-
-        const reason = `Cotiza en el ${c.posRange.toFixed(0)}% del rango 24h (${formatPct(c.relMarket)} vs referencia diaria). ${weekNote}`;
-
-        return `
-          <div class="opp-card buy-border">
-            <div class="opp-top">
-              <span>SEÑAL ENTRADA • ${c.symbol}</span>
-              ${tag}
-            </div>
-            <div class="opp-prices">${formatCLP(c.clp)} CLP • ${formatUSD(c.usd)} • 24h: ${formatPct(c.var24)} • ${format7dInline(c.var7d)}</div>
-            <div class="opp-reason">${reason}</div>
-          </div>
-        `;
-      }).join('');
-
-      // 2. SEÑALES DE SALIDA (24H + CONTEXTO 7D)
-      const sellCandidates = [...nonStables]
-        .sort((a, b) => (b.relMarket + (b.posRange - 50) * 0.05) - (a.relMarket + (a.posRange - 50) * 0.05))
-        .slice(0, 3);
+      document.getElementById('buyList').innerHTML =
+        buyCandidates.map(c => buildBuyCardHtml(c, marketAvgVar, false)).join('') +
+        (forcedBuyBtc ? buildBuyCardHtml(forcedBuyBtc, marketAvgVar, true) : '');
 
       const topSell = sellCandidates[0];
       const sellAlertBox = document.getElementById('sellPlainAlert');
@@ -1907,51 +2240,12 @@
         sellAlertBox.innerHTML = '';
       }
 
-      document.getElementById('sellList').innerHTML = sellCandidates.map(c => {
-        const has7d = typeof c.var7d === 'number' && !isNaN(c.var7d);
-        const isHighInRange = c.var24 > 3 && c.posRange > 80;
-        const tag = isHighInRange
-          ? `<span class="tag red">Techo 24h / Parcial</span>`
-          : (c.var24 > 0 ? `<span class="tag green">Mayor variación 24h</span>` : `<span class="tag amber">Menor caída 24h</span>`);
+      document.getElementById('sellList').innerHTML =
+        sellCandidates.map(c => buildSellCardHtml(c, false)).join('') +
+        (forcedSellBtc ? buildSellCardHtml(forcedSellBtc, true) : '');
 
-        const weekNote = has7d
-          ? `Acumulado semanal de ${formatPct(c.var7d)} en 7d.`
-          : `Sin referencia de 7d cargada aún.`;
-
-        const reason = `Variación de ${formatPct(c.var24)} en 24h y posición de ${c.posRange.toFixed(0)}% en el rango diario. ${weekNote}`;
-
-        return `
-          <div class="opp-card sell-border">
-            <div class="opp-top">
-              <span>SEÑAL SALIDA • ${c.symbol}</span>
-              ${tag}
-            </div>
-            <div class="opp-prices">${formatCLP(c.clp)} CLP • ${formatUSD(c.usd)} • 24h: ${formatPct(c.var24)} • ${format7dInline(c.var7d)}</div>
-            <div class="opp-reason">${reason}</div>
-          </div>
-        `;
-      }).join('');
-
-      // 3. BRECHA DE ROTACIÓN (REGLA 24H + REFERENCIA 7D)
-      const swaps = [];
-      for (let i = 0; i < nonStables.length; i++) {
-        for (let j = 0; j < nonStables.length; j++) {
-          if (i === j) continue;
-          const a = nonStables[i];
-          const b = nonStables[j];
-          const grossDiff = a.var24 - b.var24;
-          const netGain = grossDiff - doubleFee;
-          if (netGain > 0.4) {
-            swaps.push({ a, b, grossDiff, netGain });
-          }
-        }
-      }
-
-      swaps.sort((x, y) => y.netGain - x.netGain);
-      const topSwaps = swaps.slice(0, 3);
       const swapAlertBox = document.getElementById('swapPlainAlert');
-
-      if (!topSwaps.length) {
+      if (!topSwaps.length && !forcedSwapBtc) {
         swapAlertBox.innerHTML = `
           <div class="plain-alert">
             <span class="plain-alert-label">Lectura simple — Brecha insuficiente en 24h</span>
@@ -1965,28 +2259,17 @@
           </div>
         `;
       } else {
-        const bestSwap = topSwaps[0];
+        const refSwap = topSwaps[0] || forcedSwapBtc;
         swapAlertBox.innerHTML = `
           <div class="plain-alert">
-            <span class="plain-alert-label">Lectura simple (24h) — Brecha ${bestSwap.a.symbol} hacia ${bestSwap.b.symbol}</span>
-            En las últimas 24 horas, <strong>${bestSwap.a.symbol}</strong> (${formatPct(bestSwap.a.var24)}; ${format7dInline(bestSwap.a.var7d)}) supera a <strong>${bestSwap.b.symbol}</strong> (${formatPct(bestSwap.b.var24)}; ${format7dInline(bestSwap.b.var7d)}) por una brecha neta estimada de <strong>+${bestSwap.netGain.toFixed(1)}%</strong> tras descontar dos comisiones.
+            <span class="plain-alert-label">Lectura simple (24h) — Brecha ${refSwap.a.symbol} hacia ${refSwap.b.symbol}</span>
+            En las últimas 24 horas, <strong>${refSwap.a.symbol}</strong> (${formatPct(refSwap.a.var24)}; ${format7dInline(refSwap.a.var7d)}) frente a <strong>${refSwap.b.symbol}</strong> (${formatPct(refSwap.b.var24)}; ${format7dInline(refSwap.b.var7d)}) deja una brecha neta estimada de <strong>${formatPct(refSwap.netGain)}</strong> tras descontar dos comisiones.
           </div>
         `;
 
-        document.getElementById('swapList').innerHTML = topSwaps.map(s => {
-          const consequence = `Brecha 24h entre ${s.a.symbol} (${formatPct(s.a.var24)} | ${format7dInline(s.a.var7d)}) y ${s.b.symbol} (${formatPct(s.b.var24)} | ${format7dInline(s.b.var7d)}), con <strong>+${s.netGain.toFixed(2)}%</strong> neto estimado tras doble comisión (${doubleFee.toFixed(2)}%).`;
-
-          return `
-            <div class="opp-card swap-border">
-              <div class="opp-top">
-                <span>${s.a.symbol} → ${s.b.symbol}</span>
-                <span class="tag blue">+${s.netGain.toFixed(2)}% neto 24h</span>
-              </div>
-              <div class="opp-prices">Equivalencia neta estimada: 1 ${s.a.symbol} ≈ ${(s.a.usd / s.b.usd * Math.pow(1 - feePct/100, 2)).toFixed(5)} ${s.b.symbol}</div>
-              <div class="opp-reason">${consequence}</div>
-            </div>
-          `;
-        }).join('');
+        document.getElementById('swapList').innerHTML =
+          topSwaps.map(s => buildSwapCardHtml(s, feePct, doubleFee, false)).join('') +
+          (forcedSwapBtc ? buildSwapCardHtml(forcedSwapBtc, feePct, doubleFee, true) : '');
       }
     }
 
@@ -2191,6 +2474,7 @@
       });
     });
 
+    renderFriendLinks();
     renderEconTicker();
     loadCachedSnapshots();
     updateFxAndIndicators();
