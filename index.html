@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Radar Cripto — Oportunidades de Compra, Venta y Rotación</title>
+  <title>Radar Cripto — Oportunidades, Indicadores y Noticias</title>
   <style>
     :root {
       --bg: #0b0e14;
@@ -281,6 +281,124 @@
       line-height: 1.4;
     }
 
+    /* CUADRO DE NOTICIAS CRIPTO MULTI-FUENTE */
+    .news-panel {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 14px;
+      margin-bottom: 20px;
+    }
+
+    .news-header {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      padding-bottom: 10px;
+      border-bottom: 1px solid var(--border);
+      margin-bottom: 12px;
+    }
+
+    .news-title-group {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .news-title {
+      font-size: 0.88rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: var(--accent);
+    }
+
+    .news-filters {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      align-items: center;
+    }
+
+    .news-filter-btn {
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+      color: var(--muted);
+      padding: 4px 10px;
+      border-radius: 6px;
+      font-size: 0.74rem;
+      cursor: pointer;
+    }
+    .news-filter-btn.active {
+      background: var(--accent);
+      color: #061019;
+      font-weight: 600;
+      border-color: var(--accent);
+    }
+
+    .news-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 10px;
+    }
+
+    @media (max-width: 980px) {
+      .news-grid { grid-template-columns: 1fr; }
+    }
+
+    .news-card {
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 10px 12px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 8px;
+      text-decoration: none;
+      color: var(--text);
+      transition: border-color 0.2s, transform 0.15s;
+    }
+    .news-card:hover {
+      border-color: var(--accent);
+      transform: translateY(-1px);
+    }
+
+    .news-meta {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 0.7rem;
+      font-family: var(--font-mono);
+      color: var(--muted);
+    }
+
+    .news-source {
+      color: var(--accent);
+      font-weight: 700;
+      font-family: var(--font-sans);
+      text-transform: uppercase;
+      font-size: 0.68rem;
+    }
+
+    .news-headline {
+      font-size: 0.83rem;
+      font-weight: 500;
+      line-height: 1.38;
+      color: var(--text);
+    }
+    .news-card:hover .news-headline {
+      color: var(--accent);
+    }
+
+    .news-link-hint {
+      font-size: 0.7rem;
+      color: var(--muted);
+      text-align: right;
+    }
+
     /* TABLA COMPLETA DE CRIPTOS */
     .section-bar {
       display: flex;
@@ -467,6 +585,26 @@
     </div>
   </section>
 
+  <!-- CUADRO DE NOTICIAS CRIPTO DIARIAS MULTI-FUENTE -->
+  <section class="news-panel" aria-label="Noticias cripto diarias">
+    <div class="news-header">
+      <div class="news-title-group">
+        <span class="news-title">Pulso Informativo Cripto (Titulares del Día)</span>
+        <span id="newsStatus" class="sub-status">Cargando fuentes...</span>
+      </div>
+      <div class="news-filters">
+        <button class="news-filter-btn active" data-source="ALL">Todas</button>
+        <button class="news-filter-btn" data-source="Cointelegraph ES">Cointelegraph ES</button>
+        <button class="news-filter-btn" data-source="CoinDesk">CoinDesk</button>
+        <button class="news-filter-btn" data-source="Decrypt">Decrypt</button>
+        <button id="refreshNewsBtn" class="ticker-btn" title="Actualizar noticias ahora">↻</button>
+      </div>
+    </div>
+    <div id="newsGrid" class="news-grid">
+      <div class="news-card"><span class="news-headline">Obteniendo titulares recientes desde medios especializados...</span></div>
+    </div>
+  </section>
+
   <!-- TABLA DE CONSULTA RÁPIDA -->
   <div class="section-bar">
     <div class="section-title">Monitor Completo de Criptomonedas</div>
@@ -493,7 +631,7 @@
   </div>
 
   <footer>
-    Evaluación automática de compra, venta y rotación cada 5s • Indicadores económicos e índices globales de referencia.
+    Evaluación automática de compra, venta y rotación cada 5s • Titulares diarios de medios cripto e indicadores económicos globales.
   </footer>
 
   <script>
@@ -515,33 +653,40 @@
       { symbol: 'DOT',  name: 'Polkadot',     binance: 'DOTUSDT' }
     ];
 
+    const NEWS_SOURCES = [
+      { name: 'Cointelegraph ES', rss: 'https://es.cointelegraph.com/rss' },
+      { name: 'CoinDesk',         rss: 'https://www.coindesk.com/arc/outboundfeeds/rss/' },
+      { name: 'Decrypt',          rss: 'https://decrypt.co/feed' }
+    ];
+
     const BINANCE_URL = 'https://api.binance.com/api/v3/ticker/24hr';
     const FX_URL = 'https://open.er-api.com/v6/latest/USD';
 
     let usdToClp = 1026.10;
     let ufClp = 41474.35;
     let eurClp = 1109.66;
-    let fxRates = { EUR: 0.9247, GBP: 0.79, JPY: 150.0, CLP: 1026.10 };
 
-    // Indicadores económicos, monedas y acciones/índices globales principales
     let econIndicators = [
-      { cat: 'CHILE',  label: 'UF',         value: '$41.474,35', change: '+0,02%', pos: true },
-      { cat: 'MONEDA', label: 'Dólar Obs.', value: '$1.026,10',  change: 'CLP',    pos: true },
-      { cat: 'MONEDA', label: 'EUR/CLP',    value: '$1.109,66',  change: 'EUR',    pos: true },
-      { cat: 'MONEDA', label: 'GBP/USD',    value: '1.27',       change: 'GBP',    pos: true },
-      { cat: 'MONEDA', label: 'USD/JPY',    value: '150.00',     change: 'JPY',    pos: false },
-      { cat: 'ÍNDICE', label: 'S&P 500',    value: '7.297,07',   change: '-1,47%', pos: false },
-      { cat: 'ÍNDICE', label: 'Nasdaq',     value: '24.186,78',  change: '-2,37%', pos: false },
-      { cat: 'ÍNDICE', label: 'Dow Jones',  value: '50.760,79',  change: '-0,77%', pos: false },
-      { cat: 'ACCIÓN', label: 'Apple (AAPL)',value: 'Global',    change: 'Tech',   pos: true },
-      { cat: 'ACCIÓN', label: 'Microsoft (MSFT)',value: 'Global', change: 'Tech',   pos: true },
-      { cat: 'ACCIÓN', label: 'NVIDIA (NVDA)',value: 'Global',   change: 'AI/Chip',pos: true }
+      { cat: 'CHILE',  label: 'UF',               value: '$41.474,35', change: '+0,02%', pos: true },
+      { cat: 'MONEDA', label: 'Dólar Obs.',       value: '$1.026,10',  change: 'CLP',    pos: true },
+      { cat: 'MONEDA', label: 'EUR/CLP',          value: '$1.109,66',  change: 'EUR',    pos: true },
+      { cat: 'MONEDA', label: 'GBP/USD',          value: '1.270',      change: 'GBP',    pos: true },
+      { cat: 'MONEDA', label: 'USD/JPY',          value: '150.00',     change: 'JPY',    pos: false },
+      { cat: 'ÍNDICE', label: 'S&P 500',          value: '7.297,07',   change: '-1,47%', pos: false },
+      { cat: 'ÍNDICE', label: 'Nasdaq',           value: '24.186,78',  change: '-2,37%', pos: false },
+      { cat: 'ÍNDICE', label: 'Dow Jones',        value: '50.760,79',  change: '-0,77%', pos: false },
+      { cat: 'ACCIÓN', label: 'Apple (AAPL)',     value: 'Global',     change: 'Tech',   pos: true },
+      { cat: 'ACCIÓN', label: 'Microsoft (MSFT)', value: 'Global',     change: 'Tech',   pos: true },
+      { cat: 'ACCIÓN', label: 'NVIDIA (NVDA)',    value: 'Global',     change: 'AI/Chip',pos: true }
     ];
 
     let assetsData = [];
     let prevPrices = {};
     let sortKey = 'relMarket';
     let sortAsc = false;
+
+    let allNews = [];
+    let currentNewsSource = 'ALL';
 
     const feeInput = document.getElementById('feeInput');
     const searchInput = document.getElementById('searchInput');
@@ -560,7 +705,6 @@
           </div>
         `;
       }).join('');
-      // Duplicar para bucle continuo sin salto
       econTrack.innerHTML = itemsHtml + itemsHtml;
     }
 
@@ -583,12 +727,106 @@
       return `${sign}${val.toFixed(2)}%`;
     }
 
+    function timeAgo(dateStr) {
+      const diffMs = Date.now() - new Date(dateStr).getTime();
+      if (isNaN(diffMs) || diffMs < 0) return 'Hoy';
+      const mins = Math.floor(diffMs / 60000);
+      if (mins < 60) return `Hace ${mins || 1} min`;
+      const hrs = Math.floor(mins / 60);
+      if (hrs < 24) return `Hace ${hrs} h`;
+      return `Hace ${Math.floor(hrs / 24)} d`;
+    }
+
+    async function fetchSourceFeed(source) {
+      // Intento 1: rss2json (devuelve JSON directo sin CORS)
+      try {
+        const api1 = `https://api.rss2json.com/v1/api.json?rss_url=${encodeURIComponent(source.rss)}`;
+        const r1 = await fetch(api1);
+        if (r1.ok) {
+          const j1 = await r1.json();
+          if (j1.status === 'ok' && Array.isArray(j1.items)) {
+            return j1.items.slice(0, 6).map(it => ({
+              source: source.name,
+              title: it.title,
+              link: it.link,
+              pubDate: it.pubDate
+            }));
+          }
+        }
+      } catch (e) {}
+
+      // Intento 2: AllOrigins + parseo XML nativo del navegador
+      try {
+        const api2 = `https://api.allorigins.win/raw?url=${encodeURIComponent(source.rss)}`;
+        const r2 = await fetch(api2);
+        if (r2.ok) {
+          const xmlText = await r2.text();
+          const doc = new DOMParser().parseFromString(xmlText, 'text/xml');
+          const items = Array.from(doc.querySelectorAll('item')).slice(0, 6);
+          return items.map(el => ({
+            source: source.name,
+            title: el.querySelector('title')?.textContent?.trim() || '',
+            link: el.querySelector('link')?.textContent?.trim() || '#',
+            pubDate: el.querySelector('pubDate')?.textContent?.trim() || new Date().toISOString()
+          })).filter(x => x.title && x.link !== '#');
+        }
+      } catch (e) {}
+
+      return [];
+    }
+
+    async function loadCryptoNews() {
+      const statusEl = document.getElementById('newsStatus');
+      statusEl.textContent = 'Actualizando titulares...';
+
+      const results = await Promise.all(NEWS_SOURCES.map(fetchSourceFeed));
+      const merged = results.flat().sort((a, b) => new Date(b.pubDate) - new Date(a.pubDate));
+
+      if (merged.length) {
+        allNews = merged;
+        statusEl.textContent = `${merged.length} titulares • ${new Date().toLocaleTimeString('es-CL')}`;
+        renderNews();
+      } else {
+        statusEl.textContent = 'Fuentes temporalmente ocupadas';
+        document.getElementById('newsGrid').innerHTML = `
+          <div class="news-card">
+            <span class="news-headline">No se pudieron descargar los titulares en este intento. Pulsa ↻ para reintentar.</span>
+          </div>
+        `;
+      }
+    }
+
+    function renderNews() {
+      const grid = document.getElementById('newsGrid');
+      const filtered = currentNewsSource === 'ALL'
+        ? allNews
+        : allNews.filter(n => n.source === currentNewsSource);
+
+      const visible = filtered.slice(0, 6);
+      if (!visible.length) {
+        grid.innerHTML = `<div class="news-card"><span class="news-headline">Sin titulares disponibles para esta fuente en este momento.</span></div>`;
+        return;
+      }
+
+      grid.innerHTML = visible.map(n => `
+        <a class="news-card" href="${n.link}" target="_blank" rel="noopener noreferrer">
+          <div>
+            <div class="news-meta">
+              <span class="news-source">${n.source}</span>
+              <span>${timeAgo(n.pubDate)}</span>
+            </div>
+            <div class="news-headline" style="margin-top:6px;">${n.title}</div>
+          </div>
+          <div class="news-link-hint">Leer nota completa ↗</div>
+        </a>
+      `).join('');
+    }
+
     async function updateFxAndIndicators() {
       try {
         const res = await fetch(FX_URL);
         const data = await res.json();
         if (data && data.rates) {
-          fxRates = data.rates;
           if (data.rates.CLP) {
             usdToClp = data.rates.CLP;
             document.getElementById('usdClpPill').innerHTML =
@@ -861,6 +1099,17 @@
       econTrack.classList.toggle('reverse', isReverse);
     });
 
+    // Controles de noticias
+    document.querySelectorAll('.news-filter-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('.news-filter-btn').forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+        currentNewsSource = btn.dataset.source;
+        renderNews();
+      });
+    });
+    document.getElementById('refreshNewsBtn').addEventListener('click', loadCryptoNews);
+
     feeInput.addEventListener('input', () => {
       localStorage.setItem('crypto_fee', feeInput.value);
       fetchAndEvaluate();
@@ -880,8 +1129,11 @@
     renderEconTicker();
     updateFxAndIndicators();
     fetchAndEvaluate();
+    loadCryptoNews();
+
     setInterval(fetchAndEvaluate, 5000);
     setInterval(updateFxAndIndicators, 300000);
+    setInterval(loadCryptoNews, 300000);
   </script>
 </body>
 </html>
