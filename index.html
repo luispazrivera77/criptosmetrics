@@ -142,6 +142,60 @@
       text-align: right;
     }
 
+    /* BOTÓN DE EXPANDIR / CONTRAER */
+    .collapse-btn {
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+      color: var(--accent);
+      border-radius: 6px;
+      padding: 2px 8px;
+      min-width: 26px;
+      height: 24px;
+      font-family: var(--font-mono);
+      font-size: 0.82rem;
+      font-weight: 700;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      transition: all 0.18s;
+      flex-shrink: 0;
+    }
+    .collapse-btn:hover {
+      background: var(--accent);
+      color: #061019;
+      border-color: var(--accent);
+    }
+
+    .master-toggle-btn {
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+      color: var(--text);
+      border-radius: 8px;
+      padding: 6px 10px;
+      font-size: 0.76rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.18s;
+    }
+    .master-toggle-btn:hover {
+      border-color: var(--accent);
+      color: var(--accent);
+    }
+
+    /* ESTADO CONTRAÍDO DE CONTENEDORES */
+    .is-collapsed > .collapsible-body {
+      display: none !important;
+    }
+    .is-collapsed .col-header,
+    .is-collapsed .news-header,
+    .is-collapsed .glossary-header,
+    .is-collapsed .mobile-monitor-header {
+      border-bottom: none;
+      margin-bottom: 0;
+      padding-bottom: 0;
+    }
+
     /* GLOBOS DE MENSAJE DE ORIENTACIÓN (?) */
     .guide-wrap {
       position: relative;
@@ -208,6 +262,7 @@
       margin-bottom: 18px;
       display: flex;
       align-items: center;
+      justify-content: space-between;
       gap: 10px;
       overflow: visible;
       position: relative;
@@ -237,6 +292,16 @@
       overflow: hidden;
       flex: 1;
       white-space: nowrap;
+    }
+
+    .ticker-collapsed-label {
+      display: none;
+      font-size: 0.78rem;
+      color: var(--muted);
+      font-weight: 600;
+    }
+    .ticker-box.is-collapsed .ticker-collapsed-label {
+      display: inline-block;
     }
 
     .ticker-viewport:hover .ticker-track {
@@ -288,6 +353,7 @@
       grid-template-columns: repeat(3, 1fr);
       gap: 14px;
       margin-bottom: 20px;
+      align-items: start;
     }
 
     @media (max-width: 980px) {
@@ -313,6 +379,13 @@
       border-bottom: 1px solid var(--border);
     }
 
+    .col-actions {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-shrink: 0;
+    }
+
     .col-title {
       font-size: 0.84rem;
       font-weight: 700;
@@ -336,6 +409,7 @@
       font-size: 0.79rem;
       color: var(--text);
       line-height: 1.42;
+      margin-bottom: 10px;
     }
     .plain-alert.buy-alert {
       background: rgba(34, 197, 94, 0.09);
@@ -581,7 +655,127 @@
       line-height: 1.4;
     }
 
+    /* RESUMEN MÓVIL AUTO-DESLIZANTE DEL MONITOR */
+    .mobile-monitor-panel {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 12px;
+      margin-bottom: 14px;
+      display: none;
+    }
+
+    @media (max-width: 860px) {
+      .mobile-monitor-panel { display: block; }
+    }
+
+    .mobile-monitor-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 10px;
+    }
+
+    .mobile-monitor-title {
+      font-size: 0.82rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: var(--accent);
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .mobile-carousel {
+      display: flex;
+      gap: 10px;
+      overflow-x: auto;
+      scroll-behavior: smooth;
+      scroll-snap-type: x mandatory;
+      padding-bottom: 6px;
+      -webkit-overflow-scrolling: touch;
+    }
+
+    .mobile-carousel::-webkit-scrollbar {
+      height: 5px;
+    }
+    .mobile-carousel::-webkit-scrollbar-thumb {
+      background: var(--border);
+      border-radius: 4px;
+    }
+
+    .mobile-crypto-card {
+      flex: 0 0 82%;
+      max-width: 300px;
+      scroll-snap-align: start;
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 11px 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+    }
+
+    .m-card-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .m-card-symbol {
+      font-weight: 700;
+      font-size: 0.95rem;
+      color: var(--text);
+    }
+
+    .m-card-name {
+      font-size: 0.74rem;
+      color: var(--muted);
+      margin-left: 5px;
+      font-weight: 400;
+    }
+
+    .m-card-price-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      font-family: var(--font-mono);
+    }
+
+    .m-card-clp {
+      font-size: 0.95rem;
+      font-weight: 700;
+      color: var(--text);
+    }
+
+    .m-card-usd {
+      font-size: 0.74rem;
+      color: var(--muted);
+    }
+
+    .m-card-footer {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding-top: 6px;
+      border-top: 1px solid rgba(37, 46, 66, 0.7);
+      gap: 6px;
+    }
+
+    .m-card-range {
+      font-size: 0.7rem;
+      font-family: var(--font-mono);
+      color: var(--muted);
+    }
+
     /* TABLA COMPLETA DE CRIPTOS */
+    .monitor-section {
+      margin-bottom: 10px;
+    }
+
     .section-bar {
       display: flex;
       flex-wrap: wrap;
@@ -726,11 +920,12 @@
         <label for="feeInput">Comisión (%):</label>
         <input id="feeInput" type="number" step="0.05" min="0" max="5" value="0.80" />
       </div>
+      <button type="button" id="toggleAllSectionsBtn" class="master-toggle-btn" title="Contraer o expandir todos los bloques">Contraer todo</button>
     </div>
   </header>
 
   <!-- CUADRO ROTATORIO DE INDICADORES ECONÓMICOS -->
-  <div class="ticker-box" aria-label="Indicadores económicos en rotación">
+  <div id="sec-ticker" class="ticker-box collapsible-section" aria-label="Indicadores económicos en rotación">
     <div class="ticker-controls">
       <button id="togglePauseBtn" class="ticker-btn" title="Pausar / Reanudar rotación">II</button>
       <button id="toggleDirBtn" class="ticker-btn" title="Cambiar sentido de rotación">⇄</button>
@@ -740,74 +935,94 @@
           <strong>Indicadores económicos:</strong> Muestran cómo está el valor de la UF, el dólar, otras monedas y las grandes bolsas mundiales. Si las bolsas o monedas se mueven fuerte, las criptos suelen reaccionar.
         </div>
       </div>
+      <span class="ticker-collapsed-label">Indicadores Económicos Globales (contraído)</span>
     </div>
-    <div class="ticker-viewport">
+    <div class="ticker-viewport collapsible-body">
       <div id="econTrack" class="ticker-track"></div>
     </div>
+    <button type="button" class="collapse-btn" data-target="sec-ticker" title="Contraer / Expandir sección">−</button>
   </div>
 
   <!-- PANEL AUTOMÁTICO DE OPORTUNIDADES -->
   <section class="decisions-grid">
-    <div class="decision-col">
+    <!-- ÍTEM 1: COMPRA -->
+    <div id="sec-buy" class="decision-col collapsible-section">
       <div class="col-header">
         <div>
           <div class="col-title buy">1. Oportunidades de Compra</div>
           <div class="col-sub">Activos rezagados o con descuento frente al mercado</div>
         </div>
-        <div class="guide-wrap">
-          <button type="button" class="guide-btn" aria-label="Explicación de oportunidades de compra">?</button>
-          <div class="guide-bubble right-align">
-            <strong>¿Qué significa comprar aquí?</strong> Busca monedas que hoy están más baratas o atrasadas respecto al resto. Como comprar algo en oferta, pero con riesgo de que siga bajando si el día viene malo.
+        <div class="col-actions">
+          <div class="guide-wrap">
+            <button type="button" class="guide-btn" aria-label="Explicación de oportunidades de compra">?</button>
+            <div class="guide-bubble right-align">
+              <strong>¿Qué significa comprar aquí?</strong> Busca monedas que hoy están más baratas o atrasadas respecto al resto. Como comprar algo en oferta, pero con riesgo de que siga bajando si el día viene malo.
+            </div>
           </div>
+          <button type="button" class="collapse-btn" data-target="sec-buy" title="Contraer / Expandir sección">−</button>
         </div>
       </div>
-      <div id="buyPlainAlert"></div>
-      <div id="buyList" style="display:flex; flex-direction:column; gap:10px;">
-        <div class="opp-card"><span class="opp-reason">Analizando precios de entrada...</span></div>
+      <div class="collapsible-body">
+        <div id="buyPlainAlert"></div>
+        <div id="buyList" style="display:flex; flex-direction:column; gap:10px;">
+          <div class="opp-card"><span class="opp-reason">Analizando precios de entrada...</span></div>
+        </div>
       </div>
     </div>
 
-    <div class="decision-col">
+    <!-- ÍTEM 2: VENTA -->
+    <div id="sec-sell" class="decision-col collapsible-section">
       <div class="col-header">
         <div>
           <div class="col-title sell">2. Oportunidades de Venta</div>
           <div class="col-sub">Activos con impulso fuerte o sobreextensión 24h</div>
         </div>
-        <div class="guide-wrap">
-          <button type="button" class="guide-btn" aria-label="Explicación de oportunidades de venta">?</button>
-          <div class="guide-bubble right-align">
-            <strong>¿Qué significa vender aquí?</strong> Muestra monedas que ya subieron bastante en las últimas 24 horas. Vender o pasar a resguardo ayuda a asegurar ganancias antes de que el precio se devuelva.
+        <div class="col-actions">
+          <div class="guide-wrap">
+            <button type="button" class="guide-btn" aria-label="Explicación de oportunidades de venta">?</button>
+            <div class="guide-bubble right-align">
+              <strong>¿Qué significa vender aquí?</strong> Muestra monedas que ya subieron bastante en las últimas 24 horas. Vender o pasar a resguardo ayuda a asegurar ganancias antes de que el precio se devuelva.
+            </div>
           </div>
+          <button type="button" class="collapse-btn" data-target="sec-sell" title="Contraer / Expandir sección">−</button>
         </div>
       </div>
-      <div id="sellPlainAlert"></div>
-      <div id="sellList" style="display:flex; flex-direction:column; gap:10px;">
-        <div class="opp-card"><span class="opp-reason">Analizando zonas de salida...</span></div>
+      <div class="collapsible-body">
+        <div id="sellPlainAlert"></div>
+        <div id="sellList" style="display:flex; flex-direction:column; gap:10px;">
+          <div class="opp-card"><span class="opp-reason">Analizando zonas de salida...</span></div>
+        </div>
       </div>
     </div>
 
-    <div class="decision-col">
+    <!-- ÍTEM 3: ROTACIÓN -->
+    <div id="sec-swap" class="decision-col collapsible-section">
       <div class="col-header">
         <div>
           <div class="col-title swap">3. Rotación (Maximizar Criptos)</div>
           <div class="col-sub">Vender A → Comprar B superando doble comisión</div>
         </div>
-        <div class="guide-wrap">
-          <button type="button" class="guide-btn" aria-label="Explicación de rotación">?</button>
-          <div class="guide-bubble right-align">
-            <strong>¿Qué significa rotar?</strong> Es cambiar una moneda que subió por otra que está más baja para quedarte con más unidades de esta última, descontando las comisiones de ida y vuelta.
+        <div class="col-actions">
+          <div class="guide-wrap">
+            <button type="button" class="guide-btn" aria-label="Explicación de rotación">?</button>
+            <div class="guide-bubble right-align">
+              <strong>¿Qué significa rotar?</strong> Es cambiar una moneda que subió por otra que está más baja para quedarte con más unidades de esta última, descontando las comisiones de ida y vuelta.
+            </div>
           </div>
+          <button type="button" class="collapse-btn" data-target="sec-swap" title="Contraer / Expandir sección">−</button>
         </div>
       </div>
-      <div id="swapPlainAlert"></div>
-      <div id="swapList" style="display:flex; flex-direction:column; gap:10px;">
-        <div class="opp-card"><span class="opp-reason">Calculando brechas netas entre pares...</span></div>
+      <div class="collapsible-body">
+        <div id="swapPlainAlert"></div>
+        <div id="swapList" style="display:flex; flex-direction:column; gap:10px;">
+          <div class="opp-card"><span class="opp-reason">Calculando brechas netas entre pares...</span></div>
+        </div>
       </div>
     </div>
   </section>
 
   <!-- CUADRO DE NOTICIAS CRIPTO DIARIAS EN ESPAÑOL -->
-  <section class="news-panel" aria-label="Noticias cripto diarias en español">
+  <section id="sec-news" class="news-panel collapsible-section" aria-label="Noticias cripto diarias en español">
     <div class="news-header">
       <div class="news-title-group">
         <span class="news-title">Pulso Informativo Cripto (ES)</span>
@@ -825,20 +1040,24 @@
         <button class="news-filter-btn" data-source="CoinDesk">CoinDesk</button>
         <button class="news-filter-btn" data-source="Decrypt">Decrypt</button>
         <button id="refreshNewsBtn" class="ticker-btn" title="Actualizar noticias ahora">↻</button>
+        <button type="button" class="collapse-btn" data-target="sec-news" title="Contraer / Expandir sección">−</button>
       </div>
     </div>
-    <div id="newsGrid" class="news-grid">
+    <div id="newsGrid" class="news-grid collapsible-body">
       <div class="news-card"><span class="news-headline">Obteniendo titulares recientes en español...</span></div>
     </div>
   </section>
 
   <!-- GLOSARIO EN PALABRAS SIMPLES -->
-  <section class="glossary-panel" aria-label="Glosario de términos en palabras simples">
+  <section id="sec-glossary" class="glossary-panel collapsible-section" aria-label="Glosario de términos en palabras simples">
     <div class="glossary-header">
-      <span class="glossary-title">Glosario en Palabras Simples (Sin Tecnicismos)</span>
-      <span class="sub-status">Guía rápida para entender las señales</span>
+      <div style="display:flex; align-items:center; gap:8px; flex-wrap:wrap;">
+        <span class="glossary-title">Glosario en Palabras Simples (Sin Tecnicismos)</span>
+        <span class="sub-status">Guía rápida para entender las señales</span>
+      </div>
+      <button type="button" class="collapse-btn" data-target="sec-glossary" title="Contraer / Expandir sección">−</button>
     </div>
-    <div class="glossary-grid">
+    <div class="glossary-grid collapsible-body">
       <div class="gloss-item">
         <div class="gloss-term">Sobreventa / Escalonar</div>
         <div class="gloss-desc"><strong>Sobreventa</strong> es cuando una moneda bajó mucho y rápido y parece "barata" por la caída. <strong>Escalonar</strong> significa comprar en partes (por ejemplo, en 2 o 3 compras pequeñas) en vez de meter todo tu dinero de una sola vez, por si sigue bajando.</div>
@@ -866,38 +1085,57 @@
     </div>
   </section>
 
-  <!-- TABLA DE CONSULTA RÁPIDA -->
-  <div class="section-bar">
-    <div class="section-title">
-      <span>Monitor Completo de Criptomonedas</span>
-      <div class="guide-wrap">
-        <button type="button" class="guide-btn" aria-label="Explicación de la tabla de criptomonedas">?</button>
-        <div class="guide-bubble">
-          <strong>Tabla general:</strong> Revisa cada moneda en pesos chilenos y dólares, cuánto cambió en el día, qué tan cerca está de su máximo o mínimo diario y qué sugerencia automática tiene.
-        </div>
+  <!-- RESUMEN MÓVIL AUTO-DESLIZANTE DEL MONITOR (CELULARES) -->
+  <section id="sec-mobile" class="mobile-monitor-panel collapsible-section" aria-label="Resumen móvil auto-deslizante de criptomonedas">
+    <div class="mobile-monitor-header">
+      <div class="mobile-monitor-title">
+        <span>Resumen Móvil (Auto-Deslizante)</span>
+      </div>
+      <div style="display:flex; gap:6px; align-items:center;">
+        <button id="toggleMobileSlideBtn" class="ticker-btn" title="Pausar / Reanudar deslizamiento">II</button>
+        <button type="button" class="collapse-btn" data-target="sec-mobile" title="Contraer / Expandir sección">−</button>
       </div>
     </div>
-    <input id="searchInput" class="search-input" type="text" placeholder="Filtrar cripto (ej. BTC, ETH, SOL)..." />
-  </div>
+    <div id="mobileCarousel" class="mobile-carousel collapsible-body"></div>
+  </section>
 
-  <div class="table-wrap">
-    <table>
-      <thead>
-        <tr>
-          <th data-sort="symbol">Cripto</th>
-          <th class="num" data-sort="clp">Precio Est. (CLP)</th>
-          <th class="num" data-sort="usd">Precio Global (USD)</th>
-          <th class="num" data-sort="var24">Var. 24h %</th>
-          <th class="num" data-sort="posRange">Posición Rango 24h</th>
-          <th class="num" data-sort="relMarket">Fuerza vs Mercado</th>
-          <th>Sugerencia Automática</th>
-        </tr>
-      </thead>
-      <tbody id="marketBody">
-        <tr><td colspan="7" style="text-align:center; color: var(--muted); padding: 24px;">Cargando cotizaciones...</td></tr>
-      </tbody>
-    </table>
-  </div>
+  <!-- TABLA DE CONSULTA RÁPIDA -->
+  <section id="sec-monitor" class="monitor-section collapsible-section">
+    <div class="section-bar">
+      <div class="section-title">
+        <span>Monitor Completo de Criptomonedas</span>
+        <div class="guide-wrap">
+          <button type="button" class="guide-btn" aria-label="Explicación de la tabla de criptomonedas">?</button>
+          <div class="guide-bubble">
+            <strong>Tabla general:</strong> Revisa cada moneda en pesos chilenos y dólares, cuánto cambió en el día, qué tan cerca está de su máximo o mínimo diario y qué sugerencia automática tiene.
+          </div>
+        </div>
+      </div>
+      <div style="display:flex; align-items:center; gap:8px;">
+        <input id="searchInput" class="search-input" type="text" placeholder="Filtrar cripto (ej. BTC, ETH, SOL)..." />
+        <button type="button" class="collapse-btn" data-target="sec-monitor" title="Contraer / Expandir sección">−</button>
+      </div>
+    </div>
+
+    <div class="table-wrap collapsible-body">
+      <table>
+        <thead>
+          <tr>
+            <th data-sort="symbol">Cripto</th>
+            <th class="num" data-sort="clp">Precio Est. (CLP)</th>
+            <th class="num" data-sort="usd">Precio Global (USD)</th>
+            <th class="num" data-sort="var24">Var. 24h %</th>
+            <th class="num" data-sort="posRange">Posición Rango 24h</th>
+            <th class="num" data-sort="relMarket">Fuerza vs Mercado</th>
+            <th>Sugerencia Automática</th>
+          </tr>
+        </thead>
+        <tbody id="marketBody">
+          <tr><td colspan="7" style="text-align:center; color: var(--muted); padding: 24px;">Cargando cotizaciones...</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
 
   <footer>
     Evaluación automática de compra, venta y rotación cada 5s • Titulares en español, glosario simple e indicadores económicos globales.
@@ -961,8 +1199,55 @@
     const feeInput = document.getElementById('feeInput');
     const searchInput = document.getElementById('searchInput');
     const econTrack = document.getElementById('econTrack');
+    const mobileCarousel = document.getElementById('mobileCarousel');
     feeInput.value = localStorage.getItem('crypto_fee') || '0.80';
 
+    // SISTEMA DE EXPANDIR / CONTRAER POR SECCIÓN Y BOTÓN MAESTRO
+    let collapsedState = {};
+    try {
+      collapsedState = JSON.parse(localStorage.getItem('radar_collapsed_sections') || '{}');
+    } catch (e) { collapsedState = {}; }
+
+    function applySectionState(targetId, isCollapsed) {
+      const section = document.getElementById(targetId);
+      const btn = document.querySelector(`.collapse-btn[data-target="${targetId}"]`);
+      if (!section || !btn) return;
+      section.classList.toggle('is-collapsed', isCollapsed);
+      btn.textContent = isCollapsed ? '+' : '−';
+      collapsedState[targetId] = isCollapsed;
+    }
+
+    function updateMasterToggleLabel() {
+      const allBtns = Array.from(document.querySelectorAll('.collapse-btn'));
+      const anyExpanded = allBtns.some(b => !document.getElementById(b.dataset.target)?.classList.contains('is-collapsed'));
+      const masterBtn = document.getElementById('toggleAllSectionsBtn');
+      if (masterBtn) masterBtn.textContent = anyExpanded ? 'Contraer todo' : 'Expandir todo';
+    }
+
+    document.querySelectorAll('.collapse-btn').forEach(btn => {
+      const id = btn.dataset.target;
+      if (collapsedState[id]) applySectionState(id, true);
+      btn.addEventListener('click', (e) => {
+        e.stopPropagation();
+        const section = document.getElementById(id);
+        const nextState = !section.classList.contains('is-collapsed');
+        applySectionState(id, nextState);
+        localStorage.setItem('radar_collapsed_sections', JSON.stringify(collapsedState));
+        updateMasterToggleLabel();
+      });
+    });
+
+    document.getElementById('toggleAllSectionsBtn').addEventListener('click', () => {
+      const allBtns = Array.from(document.querySelectorAll('.collapse-btn'));
+      const anyExpanded = allBtns.some(b => !document.getElementById(b.dataset.target)?.classList.contains('is-collapsed'));
+      allBtns.forEach(b => applySectionState(b.dataset.target, anyExpanded));
+      localStorage.setItem('radar_collapsed_sections', JSON.stringify(collapsedState));
+      updateMasterToggleLabel();
+    });
+
+    updateMasterToggleLabel();
+
+    // GLOBOS DE MENSAJE (?)
     document.querySelectorAll('.guide-btn').forEach(btn => {
       btn.addEventListener('click', (e) => {
         e.stopPropagation();
@@ -1413,6 +1698,36 @@
       return `<span class="signal-pill" style="background:var(--amber-bg); color:var(--amber);">Observar / Esperar</span>`;
     }
 
+    function renderMobileCards(list, feePct) {
+      if (!list.length) {
+        mobileCarousel.innerHTML = `<div class="mobile-crypto-card"><span class="m-card-name">Sin resultados para el filtro</span></div>`;
+        return;
+      }
+
+      mobileCarousel.innerHTML = list.map(a => {
+        const c24 = a.var24 > 0 ? 'pos' : (a.var24 < 0 ? 'neg' : 'neu');
+        return `
+          <div class="mobile-crypto-card">
+            <div class="m-card-top">
+              <div>
+                <span class="m-card-symbol">${a.symbol}</span>
+                <span class="m-card-name">${a.name}</span>
+              </div>
+              <span class="${c24}" style="font-family:var(--font-mono); font-size:0.8rem; font-weight:700;">${formatPct(a.var24)}</span>
+            </div>
+            <div class="m-card-price-row">
+              <span class="m-card-clp">${formatCLP(a.clp)}</span>
+              <span class="m-card-usd">${formatUSD(a.usd)}</span>
+            </div>
+            <div class="m-card-footer">
+              <span class="m-card-range">${a.isStable ? 'Estable' : 'Rango: ' + a.posRange.toFixed(0) + '%'}</span>
+              ${getRowSignal(a, feePct)}
+            </div>
+          </div>
+        `;
+      }).join('');
+    }
+
     function renderTable() {
       const query = searchInput.value.trim().toUpperCase();
       const feePct = parseFloat(feeInput.value) || 0.80;
@@ -1428,6 +1743,8 @@
         if (typeof valA === 'string') return sortAsc ? valA.localeCompare(valB) : valB.localeCompare(valA);
         return sortAsc ? valA - valB : valB - valA;
       });
+
+      renderMobileCards(list, feePct);
 
       const tbody = document.getElementById('marketBody');
       tbody.innerHTML = list.map(a => {
@@ -1457,6 +1774,45 @@
         `;
       }).join('');
     }
+
+    // AUTO-DESLIZAMIENTO HORIZONTAL DEL RESUMEN MÓVIL
+    let mobileAutoSlide = true;
+    let mobileTouchPauseTimer = null;
+
+    function stepMobileCarousel() {
+      if (!mobileAutoSlide || !mobileCarousel || mobileCarousel.offsetParent === null) return;
+      const card = mobileCarousel.querySelector('.mobile-crypto-card');
+      if (!card) return;
+      const step = card.offsetWidth + 10;
+      const maxScroll = mobileCarousel.scrollWidth - mobileCarousel.clientWidth;
+      if (maxScroll <= 0) return;
+
+      if (mobileCarousel.scrollLeft + step >= maxScroll - 4) {
+        mobileCarousel.scrollTo({ left: 0, behavior: 'smooth' });
+      } else {
+        mobileCarousel.scrollBy({ left: step, behavior: 'smooth' });
+      }
+    }
+
+    setInterval(stepMobileCarousel, 3200);
+
+    document.getElementById('toggleMobileSlideBtn').addEventListener('click', (e) => {
+      mobileAutoSlide = !mobileAutoSlide;
+      e.target.textContent = mobileAutoSlide ? 'II' : '▶';
+    });
+
+    ['touchstart', 'mousedown'].forEach(evt => {
+      mobileCarousel.addEventListener(evt, () => {
+        clearTimeout(mobileTouchPauseTimer);
+        const wasPlaying = mobileAutoSlide;
+        mobileAutoSlide = false;
+        mobileTouchPauseTimer = setTimeout(() => {
+          if (document.getElementById('toggleMobileSlideBtn').textContent === 'II') {
+            mobileAutoSlide = wasPlaying;
+          }
+        }, 6000);
+      }, { passive: true });
+    });
 
     let isPaused = false;
     let isReverse = false;
