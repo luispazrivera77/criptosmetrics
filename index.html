@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Radar Buda — Oportunidades de Compra, Venta y Rotación</title>
+  <title>Radar Cripto — Oportunidades de Compra, Venta y Rotación</title>
   <style>
     :root {
       --bg: #0b0e14;
@@ -41,9 +41,9 @@
       justify-content: space-between;
       align-items: center;
       gap: 12px;
-      padding-bottom: 14px;
+      padding-bottom: 12px;
       border-bottom: 1px solid var(--border);
-      margin-bottom: 18px;
+      margin-bottom: 12px;
     }
 
     .brand {
@@ -105,6 +105,87 @@
       font-family: var(--font-mono);
       font-size: 0.8rem;
       text-align: right;
+    }
+
+    /* CUADRO ROTATORIO DE INDICADORES ECONÓMICOS */
+    .ticker-box {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 8px 10px;
+      margin-bottom: 18px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      overflow: hidden;
+    }
+
+    .ticker-controls {
+      display: flex;
+      gap: 6px;
+      flex-shrink: 0;
+    }
+
+    .ticker-btn {
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+      color: var(--muted);
+      border-radius: 6px;
+      padding: 4px 8px;
+      font-size: 0.72rem;
+      cursor: pointer;
+      font-family: var(--font-mono);
+    }
+    .ticker-btn:hover { color: var(--text); border-color: var(--accent); }
+
+    .ticker-viewport {
+      position: relative;
+      overflow: hidden;
+      flex: 1;
+      white-space: nowrap;
+    }
+
+    .ticker-viewport:hover .ticker-track {
+      animation-play-state: paused;
+    }
+
+    .ticker-track {
+      display: inline-flex;
+      gap: 10px;
+      animation: scrollHorizontal 34s linear infinite;
+    }
+
+    .ticker-track.reverse {
+      animation-direction: reverse;
+    }
+
+    .ticker-track.paused {
+      animation-play-state: paused;
+    }
+
+    @keyframes scrollHorizontal {
+      0% { transform: translateX(0); }
+      100% { transform: translateX(-50%); }
+    }
+
+    .econ-item {
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+      border-radius: 7px;
+      padding: 4px 10px;
+      font-size: 0.76rem;
+      font-family: var(--font-mono);
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .econ-cat {
+      font-family: var(--font-sans);
+      font-size: 0.65rem;
+      text-transform: uppercase;
+      color: var(--accent);
+      font-weight: 700;
     }
 
     /* GRID DE DECISIONES AUTOMÁTICAS (3 COLUMNAS) */
@@ -200,7 +281,7 @@
       line-height: 1.4;
     }
 
-    /* TABLA COMPLETA DE CRIPTOS DE BUDA */
+    /* TABLA COMPLETA DE CRIPTOS */
     .section-bar {
       display: flex;
       flex-wrap: wrap;
@@ -315,30 +396,40 @@
     <div class="brand">
       <div id="statusDot" class="status-dot"></div>
       <div>
-        <h1>Radar de Oportunidades — Criptos Buda.com</h1>
+        <h1>Radar de Oportunidades Cripto</h1>
         <div id="lastUpdate" class="sub-status">Iniciando motor de análisis...</div>
       </div>
     </div>
 
     <div class="header-metrics">
-      <div class="pill" id="usdClpPill" title="Tipo de cambio referencial USD/CLP en tiempo real">
-        <label>USD/CLP Ref:</label>
-        <strong style="font-family: var(--font-mono)">—</strong>
+      <div class="pill" id="usdClpPill">
+        <label>USD/CLP:</label>
+        <strong style="font-family: var(--font-mono)">$1.026</strong>
       </div>
       <div class="pill" id="marketMoodPill">
         <label>Tendencia General:</label>
         <strong>—</strong>
       </div>
-      <div class="pill" title="Comisión por operación en Buda.com (se descuenta doble al rotar entre criptos)">
-        <label for="feeInput">Comisión Buda (%):</label>
+      <div class="pill" title="Comisión estimada por operación (se descuenta doble al rotar entre criptos)">
+        <label for="feeInput">Comisión (%):</label>
         <input id="feeInput" type="number" step="0.05" min="0" max="5" value="0.80" />
       </div>
     </div>
   </header>
 
-  <!-- PANEL AUTOMÁTICO DE OPORTUNIDADES (SIN INTERVENCIÓN MANUAL) -->
+  <!-- CUADRO ROTATORIO DE INDICADORES ECONÓMICOS -->
+  <div class="ticker-box" aria-label="Indicadores económicos en rotación">
+    <div class="ticker-controls">
+      <button id="togglePauseBtn" class="ticker-btn" title="Pausar / Reanudar rotación">II</button>
+      <button id="toggleDirBtn" class="ticker-btn" title="Cambiar sentido de rotación">⇄</button>
+    </div>
+    <div class="ticker-viewport">
+      <div id="econTrack" class="ticker-track"></div>
+    </div>
+  </div>
+
+  <!-- PANEL AUTOMÁTICO DE OPORTUNIDADES -->
   <section class="decisions-grid">
-    <!-- COLUMNA 1: COMPRA / ACUMULACIÓN -->
     <div class="decision-col">
       <div class="col-header">
         <div>
@@ -351,7 +442,6 @@
       </div>
     </div>
 
-    <!-- COLUMNA 2: VENTA / TOMA DE GANANCIAS -->
     <div class="decision-col">
       <div class="col-header">
         <div>
@@ -364,7 +454,6 @@
       </div>
     </div>
 
-    <!-- COLUMNA 3: ROTACIÓN PARA MAXIMIZAR UNIDADES -->
     <div class="decision-col">
       <div class="col-header">
         <div>
@@ -378,9 +467,9 @@
     </div>
   </section>
 
-  <!-- TABLA DE CONSULTA RÁPIDA DE TODAS LAS CRIPTOS DE BUDA -->
+  <!-- TABLA DE CONSULTA RÁPIDA -->
   <div class="section-bar">
-    <div class="section-title">Monitor Completo — Criptomonedas Operadas en Buda.com</div>
+    <div class="section-title">Monitor Completo de Criptomonedas</div>
     <input id="searchInput" class="search-input" type="text" placeholder="Filtrar cripto (ej. BTC, ETH, SOL)..." />
   </div>
 
@@ -388,7 +477,7 @@
     <table>
       <thead>
         <tr>
-          <th data-sort="symbol">Cripto (Buda)</th>
+          <th data-sort="symbol">Cripto</th>
           <th class="num" data-sort="clp">Precio Est. (CLP)</th>
           <th class="num" data-sort="usd">Precio Global (USD)</th>
           <th class="num" data-sort="var24">Var. 24h %</th>
@@ -404,12 +493,11 @@
   </div>
 
   <footer>
-    Solo activos listados en Buda.com • Evaluación automática de compra, venta y rotación cada 5s • Herramienta de consulta (no conectada a tu cuenta).
+    Evaluación automática de compra, venta y rotación cada 5s • Indicadores económicos e índices globales de referencia.
   </footer>
 
   <script>
-    // Universo exclusivo de criptomonedas operadas en Buda.com
-    const BUDA_CATALOG = [
+    const CRYPTO_CATALOG = [
       { symbol: 'BTC',  name: 'Bitcoin',      binance: 'BTCUSDT' },
       { symbol: 'ETH',  name: 'Ethereum',     binance: 'ETHUSDT' },
       { symbol: 'SOL',  name: 'Solana',       binance: 'SOLUSDT' },
@@ -430,7 +518,26 @@
     const BINANCE_URL = 'https://api.binance.com/api/v3/ticker/24hr';
     const FX_URL = 'https://open.er-api.com/v6/latest/USD';
 
-    let usdToClp = 950; // Valor inicial de respaldo hasta primera consulta FX
+    let usdToClp = 1026.10;
+    let ufClp = 41474.35;
+    let eurClp = 1109.66;
+    let fxRates = { EUR: 0.9247, GBP: 0.79, JPY: 150.0, CLP: 1026.10 };
+
+    // Indicadores económicos, monedas y acciones/índices globales principales
+    let econIndicators = [
+      { cat: 'CHILE',  label: 'UF',         value: '$41.474,35', change: '+0,02%', pos: true },
+      { cat: 'MONEDA', label: 'Dólar Obs.', value: '$1.026,10',  change: 'CLP',    pos: true },
+      { cat: 'MONEDA', label: 'EUR/CLP',    value: '$1.109,66',  change: 'EUR',    pos: true },
+      { cat: 'MONEDA', label: 'GBP/USD',    value: '1.27',       change: 'GBP',    pos: true },
+      { cat: 'MONEDA', label: 'USD/JPY',    value: '150.00',     change: 'JPY',    pos: false },
+      { cat: 'ÍNDICE', label: 'S&P 500',    value: '7.297,07',   change: '-1,47%', pos: false },
+      { cat: 'ÍNDICE', label: 'Nasdaq',     value: '24.186,78',  change: '-2,37%', pos: false },
+      { cat: 'ÍNDICE', label: 'Dow Jones',  value: '50.760,79',  change: '-0,77%', pos: false },
+      { cat: 'ACCIÓN', label: 'Apple (AAPL)',value: 'Global',    change: 'Tech',   pos: true },
+      { cat: 'ACCIÓN', label: 'Microsoft (MSFT)',value: 'Global', change: 'Tech',   pos: true },
+      { cat: 'ACCIÓN', label: 'NVIDIA (NVDA)',value: 'Global',   change: 'AI/Chip',pos: true }
+    ];
+
     let assetsData = [];
     let prevPrices = {};
     let sortKey = 'relMarket';
@@ -438,7 +545,24 @@
 
     const feeInput = document.getElementById('feeInput');
     const searchInput = document.getElementById('searchInput');
-    feeInput.value = localStorage.getItem('buda_fee') || '0.80';
+    const econTrack = document.getElementById('econTrack');
+    feeInput.value = localStorage.getItem('crypto_fee') || '0.80';
+
+    function renderEconTicker() {
+      const itemsHtml = econIndicators.map(item => {
+        const cls = item.pos ? 'pos' : 'neg';
+        return `
+          <div class="econ-item">
+            <span class="econ-cat">${item.cat}</span>
+            <strong>${item.label}</strong>
+            <span>${item.value}</span>
+            <span class="${cls}">${item.change}</span>
+          </div>
+        `;
+      }).join('');
+      // Duplicar para bucle continuo sin salto
+      econTrack.innerHTML = itemsHtml + itemsHtml;
+    }
 
     function formatCLP(val) {
       if (!val || isNaN(val)) return '—';
@@ -459,16 +583,35 @@
       return `${sign}${val.toFixed(2)}%`;
     }
 
-    async function updateUsdClp() {
+    async function updateFxAndIndicators() {
       try {
         const res = await fetch(FX_URL);
         const data = await res.json();
-        if (data && data.rates && data.rates.CLP) {
-          usdToClp = data.rates.CLP;
-          document.getElementById('usdClpPill').innerHTML =
-            `<label>USD/CLP Ref:</label><strong style="font-family:var(--font-mono)">$${Math.round(usdToClp).toLocaleString('es-CL')}</strong>`;
+        if (data && data.rates) {
+          fxRates = data.rates;
+          if (data.rates.CLP) {
+            usdToClp = data.rates.CLP;
+            document.getElementById('usdClpPill').innerHTML =
+              `<label>USD/CLP:</label><strong style="font-family:var(--font-mono)">$${Math.round(usdToClp).toLocaleString('es-CL')}</strong>`;
+          }
+          const eurPerUsd = data.rates.EUR || 0.9247;
+          eurClp = usdToClp / eurPerUsd;
+          const gbpUsd = data.rates.GBP ? (1 / data.rates.GBP) : 1.27;
+          const usdJpy = data.rates.JPY || 150.0;
+
+          econIndicators = econIndicators.map(ind => {
+            if (ind.label === 'UF') return { ...ind, value: '$' + ufClp.toLocaleString('es-CL', { minimumFractionDigits: 2, maximumFractionDigits: 2 }) };
+            if (ind.label === 'Dólar Obs.') return { ...ind, value: '$' + usdToClp.toLocaleString('es-CL', { minimumFractionDigits: 2, maximumFractionDigits: 2 }) };
+            if (ind.label === 'EUR/CLP') return { ...ind, value: '$' + eurClp.toLocaleString('es-CL', { minimumFractionDigits: 2, maximumFractionDigits: 2 }) };
+            if (ind.label === 'GBP/USD') return { ...ind, value: gbpUsd.toFixed(3) };
+            if (ind.label === 'USD/JPY') return { ...ind, value: usdJpy.toFixed(2) };
+            return ind;
+          });
+          renderEconTicker();
         }
-      } catch (e) {}
+      } catch (e) {
+        renderEconTicker();
+      }
     }
 
     async function fetchAndEvaluate() {
@@ -476,7 +619,7 @@
       const statusTxt = document.getElementById('lastUpdate');
 
       try {
-        const pairs = BUDA_CATALOG.filter(c => c.binance).map(c => `"${c.binance}"`).join(',');
+        const pairs = CRYPTO_CATALOG.filter(c => c.binance).map(c => `"${c.binance}"`).join(',');
         const res = await fetch(`${BINANCE_URL}?symbols=[${encodeURIComponent(pairs)}]`, { cache: 'no-store' });
         if (!res.ok) throw new Error('Error API');
         const rawList = await res.json();
@@ -484,30 +627,21 @@
         const byPair = {};
         rawList.forEach(item => { byPair[item.symbol] = item; });
 
-        // Calcular promedio de variación 24h de las criptos volátiles (excluyendo stablecoins)
         const volatileVars = [];
-        BUDA_CATALOG.forEach(c => {
+        CRYPTO_CATALOG.forEach(c => {
           if (c.binance && c.symbol !== 'USDC' && byPair[c.binance]) {
             volatileVars.push(parseFloat(byPair[c.binance].priceChangePercent));
           }
         });
         const marketAvgVar = volatileVars.reduce((a, b) => a + b, 0) / (volatileVars.length || 1);
 
-        // Construir datos normalizados de cada cripto de Buda
-        assetsData = BUDA_CATALOG.map(c => {
+        assetsData = CRYPTO_CATALOG.map(c => {
           if (c.symbol === 'USDT') {
             return {
-              symbol: 'USDT',
-              name: c.name,
-              isStable: true,
-              usd: 1.0,
-              clp: usdToClp,
-              var24: 0,
-              high24: 1.0,
-              low24: 1.0,
-              posRange: 50,
-              relMarket: -marketAvgVar,
-              volUsd: 0
+              symbol: 'USDT', name: c.name, isStable: true,
+              usd: 1.0, clp: usdToClp, var24: 0,
+              high24: 1.0, low24: 1.0, posRange: 50,
+              relMarket: -marketAvgVar, volUsd: 0
             };
           }
 
@@ -519,26 +653,16 @@
           const volUsd = parseFloat(raw.quoteVolume);
           const isStable = c.symbol === 'USDC';
 
-          // Posición dentro del rango mínimo-máximo de 24h (0% = en el piso del día, 100% = en el techo del día)
           const posRange = high24 > low24 ? ((usd - low24) / (high24 - low24)) * 100 : 50;
           const relMarket = isStable ? -marketAvgVar : (var24 - marketAvgVar);
 
           return {
-            symbol: c.symbol,
-            name: c.name,
-            isStable,
-            usd,
-            clp: usd * usdToClp,
-            var24,
-            high24,
-            low24,
-            posRange,
-            relMarket,
-            volUsd
+            symbol: c.symbol, name: c.name, isStable,
+            usd, clp: usd * usdToClp, var24,
+            high24, low24, posRange, relMarket, volUsd
           };
         });
 
-        // Actualizar cabecera
         dot.classList.add('online');
         statusTxt.textContent = `En vivo • Evaluado ${new Date().toLocaleTimeString('es-CL')}`;
 
@@ -566,7 +690,6 @@
       const doubleFee = feePct * 2;
       const nonStables = assetsData.filter(a => !a.isStable);
 
-      // 1. OPORTUNIDADES DE COMPRA (Mayor caída relativa o cerca del mínimo 24h)
       const buyCandidates = [...nonStables]
         .sort((a, b) => (a.relMarket + (a.posRange - 50) * 0.05) - (b.relMarket + (b.posRange - 50) * 0.05))
         .slice(0, 3);
@@ -593,7 +716,6 @@
         `;
       }).join('');
 
-      // 2. OPORTUNIDADES DE VENTA (Mayor subida relativa o pegada al techo de 24h)
       const sellCandidates = [...nonStables]
         .sort((a, b) => (b.relMarket + (b.posRange - 50) * 0.05) - (a.relMarket + (a.posRange - 50) * 0.05))
         .slice(0, 3);
@@ -620,7 +742,6 @@
         `;
       }).join('');
 
-      // 3. MEJORES ROTACIONES DIRECTAS (Cripto A -> Cripto B)
       const swaps = [];
       for (let i = 0; i < nonStables.length; i++) {
         for (let j = 0; j < nonStables.length; j++) {
@@ -642,7 +763,7 @@
         document.getElementById('swapList').innerHTML = `
           <div class="opp-card swap-border">
             <div class="opp-top"><span>SIN ROTACIÓN RENTABLE</span><span class="tag amber">Esperar</span></div>
-            <div class="opp-reason">Ningún par supera hoy la doble comisión de Buda (${doubleFee.toFixed(2)}%). Conviene mantener posiciones y evitar sobreoperar.</div>
+            <div class="opp-reason">Ningún par supera hoy la doble comisión (${doubleFee.toFixed(2)}%). Conviene mantener posiciones y evitar sobreoperar.</div>
           </div>
         `;
       } else {
@@ -727,8 +848,21 @@
       }).join('');
     }
 
+    // Controles de la cinta rotatoria
+    let isPaused = false;
+    let isReverse = false;
+    document.getElementById('togglePauseBtn').addEventListener('click', (e) => {
+      isPaused = !isPaused;
+      econTrack.classList.toggle('paused', isPaused);
+      e.target.textContent = isPaused ? '▶' : 'II';
+    });
+    document.getElementById('toggleDirBtn').addEventListener('click', () => {
+      isReverse = !isReverse;
+      econTrack.classList.toggle('reverse', isReverse);
+    });
+
     feeInput.addEventListener('input', () => {
-      localStorage.setItem('buda_fee', feeInput.value);
+      localStorage.setItem('crypto_fee', feeInput.value);
       fetchAndEvaluate();
     });
 
@@ -743,11 +877,11 @@
       });
     });
 
-    // Ejecutar inmediatamente y mantener ciclo
-    updateUsdClp();
+    renderEconTicker();
+    updateFxAndIndicators();
     fetchAndEvaluate();
     setInterval(fetchAndEvaluate, 5000);
-    setInterval(updateUsdClp, 300000);
+    setInterval(updateFxAndIndicators, 300000);
   </script>
 </body>
 </html>
