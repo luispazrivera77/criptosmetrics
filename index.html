@@ -373,7 +373,8 @@
     .is-collapsed .glossary-header,
     .is-collapsed .mobile-monitor-header,
     .is-collapsed .links-header,
-    .is-collapsed .chart-rotator-header {
+    .is-collapsed .chart-rotator-header,
+    .is-collapsed .alerts-header {
       border-bottom: none;
       margin-bottom: 0;
       padding-bottom: 0;
@@ -433,6 +434,109 @@
     .guide-wrap:hover .guide-bubble,
     .guide-bubble.open {
       display: block;
+    }
+
+    /* PANEL DE NOTIFICACIONES DE ENTRADA (BTC, BCH, LTC, ETH, SOL) */
+    .alerts-panel {
+      background: var(--surface);
+      border: 1px solid rgba(34, 197, 94, 0.35);
+      border-radius: 12px;
+      padding: 13px 15px;
+      margin-bottom: 14px;
+    }
+
+    .alerts-header {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      padding-bottom: 9px;
+      border-bottom: 1px solid var(--border);
+      margin-bottom: 11px;
+    }
+
+    .alerts-title {
+      text-transform: uppercase;
+      color: var(--green);
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .alerts-controls {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .alerts-grid {
+      display: grid;
+      grid-template-columns: 1.25fr 0.75fr;
+      gap: 12px;
+    }
+
+    @media (max-width: 900px) {
+      .alerts-grid { grid-template-columns: 1fr; }
+    }
+
+    .watch-pills-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 6px;
+      margin-bottom: 10px;
+    }
+
+    .watch-chip {
+      font-family: var(--font-mono);
+      font-size: 0.74rem;
+      font-weight: 700;
+      padding: 4px 9px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: var(--surface-alt);
+      color: var(--muted);
+      cursor: pointer;
+      transition: all 0.16s;
+    }
+    .watch-chip.active {
+      border-color: var(--green);
+      background: var(--green-bg);
+      color: var(--green);
+    }
+
+    .alert-log-box {
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 9px 11px;
+      max-height: 150px;
+      overflow-y: auto;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .alert-log-item {
+      font-size: 0.76rem;
+      padding: 6px 8px;
+      border-radius: 6px;
+      background: rgba(11, 14, 20, 0.55);
+      border-left: 3px solid var(--green);
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 8px;
+    }
+
+    .alert-log-time {
+      font-family: var(--font-mono);
+      font-size: 0.69rem;
+      color: var(--muted);
+      white-space: nowrap;
     }
 
     /* PÁGINAS AMIGAS */
@@ -579,6 +683,12 @@
       transition: all 0.16s;
     }
     .ticker-btn:hover { color: var(--text); border-color: var(--accent); }
+    .ticker-btn.active-toggle {
+      color: var(--green);
+      border-color: var(--green);
+      background: var(--green-bg);
+      font-weight: 700;
+    }
 
     .ticker-viewport {
       position: relative;
@@ -1427,6 +1537,48 @@
     <button type="button" id="retryErrorBtn" class="ticker-btn">Reintentar ahora</button>
   </div>
 
+  <!-- NOTIFICACIONES DE ENTRADA: BTC, BCH, LTC, ETH, SOL -->
+  <section id="sec-alerts" class="alerts-panel collapsible-section" aria-label="Notificaciones de señales de entrada para BTC, BCH, LTC, ETH y SOL">
+    <div class="alerts-header">
+      <div class="alerts-title">
+        <h2>Notificaciones de Entrada — BTC · BCH · LTC · ETH · SOL</h2>
+        <span id="notifPermBadge" class="tag amber">Permiso: pendiente</span>
+      </div>
+
+      <div class="alerts-controls">
+        <button type="button" id="enableNotifBtn" class="ticker-btn active-toggle">Activar alertas</button>
+        <button type="button" id="toggleSoundBtn" class="ticker-btn active-toggle" title="Activar / Silenciar sonido">🔊 Sonido ON</button>
+        <button type="button" id="testNotifBtn" class="ticker-btn" title="Enviar notificación de prueba">🔔 Probar</button>
+        <div class="pill" style="padding:3px 8px;" title="Minutos mínimos entre alertas de la misma moneda">
+          <label for="cooldownInput">Pausa (min):</label>
+          <input id="cooldownInput" type="number" min="5" max="720" step="5" value="60" style="width:46px;" />
+        </div>
+        <button type="button" class="collapse-btn" data-target="sec-alerts" title="Contraer / Expandir sección">−</button>
+      </div>
+    </div>
+
+    <div class="alerts-grid collapsible-body">
+      <div>
+        <div class="watch-pills-bar" id="watchCoinsBar">
+          <span class="sub-status" style="margin-right:4px;">Vigilar:</span>
+        </div>
+        <p style="font-size:0.78rem; color:var(--muted); line-height:1.42;">
+          Se dispara aviso cuando una moneda vigilada entra en zona de entrada 24h (rezagada vs mercado y bajo el 35% de su rango diario, o caída 24h ≤ -3.5% bajo el 30% del rango). Si el precio cae al menos un <strong>2.0%</strong> extra respecto a la última alerta, avisa antes de cumplirse la pausa.
+        </p>
+      </div>
+
+      <div>
+        <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:6px;">
+          <span style="font-size:0.72rem; font-weight:700; text-transform:uppercase; color:var(--accent);">Historial de alertas</span>
+          <button type="button" id="clearAlertHistoryBtn" class="ticker-btn" style="padding:2px 6px; font-size:0.68rem;">Limpiar</button>
+        </div>
+        <div id="alertHistoryBox" class="alert-log-box">
+          <span class="sub-status">Aún no se han disparado señales de entrada en esta sesión.</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
   <!-- PÁGINAS AMIGAS (EXCHANGES Y REFERENCIA) -->
   <section id="sec-links" class="links-panel collapsible-section" aria-label="Páginas amigas de criptomonedas">
     <div class="links-header">
@@ -1628,7 +1780,7 @@
       </div>
       <div class="gloss-item">
         <div class="gloss-term">Posible rebote / Rezagada</div>
-        <div class="gloss-desc"><strong>Rezagada</strong> es una moneda que en 24 horas rindió menos que el promedio. Hablar de <strong>posible rebote</strong> es solo una hipótesis: un activo rezagado podría recuperarse o continuar cayendo.</div>
+        <div class="gloss-desc"><strong>Rezagada</strong> es una moneda que en 24 horas rindió menos que el promedio. Hablar de <strong>posible rebote</strong> es solo una hipótesis: un activo rezagado podría recuperarse o continuar bajando.</div>
       </div>
       <div class="gloss-item">
         <div class="gloss-term">Sobreventa / Escalonar</div>
@@ -1740,6 +1892,10 @@
       { symbol: 'DOT',  name: 'Polkadot',     binance: 'DOTUSDT',  coingecko: 'polkadot' }
     ];
 
+    // MONEDAS VIGILADAS PARA NOTIFICACIONES DE ENTRADA
+    const PRIORITY_ENTRY_COINS = ['BTC', 'BCH', 'LTC', 'ETH', 'SOL'];
+    const ALERT_STATE_KEY = 'radar_entry_alerts_state_v1';
+
     const NEWS_SOURCES = [
       { name: 'Cointelegraph ES', rss: 'https://es.cointelegraph.com/rss', needsEs: false },
       { name: 'CoinDesk',         rss: 'https://www.coindesk.com/arc/outboundfeeds/rss/', needsEs: true },
@@ -1787,11 +1943,35 @@
     let chartAutoRotate = true;
     let chartHoverPause = false;
 
+    // ESTADO DE NOTIFICACIONES DE ENTRADA
+    let alertState = {
+      enabled: true,
+      sound: true,
+      cooldownMin: 60,
+      watched: [...PRIORITY_ENTRY_COINS],
+      lastSent: {},   // { BTC: { ts, price } }
+      history: []     // [{ ts, symbol, reason, clp, usd, var24 }]
+    };
+
+    try {
+      const savedAlert = JSON.parse(localStorage.getItem(ALERT_STATE_KEY) || 'null');
+      if (savedAlert) {
+        alertState = {
+          ...alertState,
+          ...savedAlert,
+          watched: Array.isArray(savedAlert.watched) && savedAlert.watched.length ? savedAlert.watched : [...PRIORITY_ENTRY_COINS],
+          lastSent: savedAlert.lastSent || {},
+          history: Array.isArray(savedAlert.history) ? savedAlert.history : []
+        };
+      }
+    } catch (e) {}
+
     let allNews = [];
     let currentNewsSource = 'ALL';
     const translationCache = {};
 
     const feeInput = document.getElementById('feeInput');
+    const cooldownInput = document.getElementById('cooldownInput');
     const searchInput = document.getElementById('searchInput');
     const econTrack = document.getElementById('econTrack');
     const mobileCarousel = document.getElementById('mobileCarousel');
@@ -1800,6 +1980,200 @@
     const chartStage = document.getElementById('chartStage');
     const chartRotatorPanel = document.getElementById('sec-charts');
     feeInput.value = localStorage.getItem('crypto_fee') || '0.80';
+    cooldownInput.value = String(alertState.cooldownMin || 60);
+
+    function saveAlertState() {
+      localStorage.setItem(ALERT_STATE_KEY, JSON.stringify(alertState));
+    }
+
+    function playAlertChime() {
+      if (!alertState.sound) return;
+      try {
+        const AudioCtx = window.AudioContext || window.webkitAudioContext;
+        if (!AudioCtx) return;
+        const ctx = new AudioCtx();
+        const now = ctx.currentTime;
+        [587.33, 880].forEach((freq, i) => {
+          const osc = ctx.createOscillator();
+          const gain = ctx.createGain();
+          osc.type = 'sine';
+          osc.frequency.setValueAtTime(freq, now + i * 0.16);
+          gain.gain.setValueAtTime(0.001, now + i * 0.16);
+          gain.gain.exponentialRampToValueAtTime(0.12, now + i * 0.16 + 0.03);
+          gain.gain.exponentialRampToValueAtTime(0.0001, now + i * 0.16 + 0.32);
+          osc.connect(gain);
+          gain.connect(ctx.destination);
+          osc.start(now + i * 0.16);
+          osc.stop(now + i * 0.16 + 0.34);
+        });
+      } catch (e) {}
+    }
+
+    function updateNotifUi() {
+      const badge = document.getElementById('notifPermBadge');
+      const enableBtn = document.getElementById('enableNotifBtn');
+      const soundBtn = document.getElementById('toggleSoundBtn');
+
+      if (!('Notification' in window)) {
+        badge.textContent = 'Sin soporte push';
+        badge.className = 'tag red';
+      } else if (Notification.permission === 'granted') {
+        badge.textContent = alertState.enabled ? 'Permiso: ACTIVO' : 'Permiso: PAUSADO';
+        badge.className = alertState.enabled ? 'tag green' : 'tag amber';
+      } else if (Notification.permission === 'denied') {
+        badge.textContent = 'Bloqueado en navegador';
+        badge.className = 'tag red';
+      } else {
+        badge.textContent = 'Permiso: pendiente';
+        badge.className = 'tag amber';
+      }
+
+      enableBtn.textContent = alertState.enabled ? 'Alertas ON' : 'Activar alertas';
+      enableBtn.classList.toggle('active-toggle', alertState.enabled);
+
+      soundBtn.textContent = alertState.sound ? '🔊 Sonido ON' : '🔇 Silencio';
+      soundBtn.classList.toggle('active-toggle', alertState.sound);
+
+      const bar = document.getElementById('watchCoinsBar');
+      bar.innerHTML = `<span class="sub-status" style="margin-right:4px;">Vigilar:</span>` + PRIORITY_ENTRY_COINS.map(sym => {
+        const active = alertState.watched.includes(sym);
+        return `<button type="button" class="watch-chip ${active ? 'active' : ''}" data-watch-sym="${sym}">${sym}</button>`;
+      }).join('');
+
+      bar.querySelectorAll('.watch-chip').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const sym = btn.dataset.watchSym;
+          if (alertState.watched.includes(sym)) {
+            if (alertState.watched.length > 1) {
+              alertState.watched = alertState.watched.filter(x => x !== sym);
+            }
+          } else {
+            alertState.watched.push(sym);
+          }
+          saveAlertState();
+          updateNotifUi();
+        });
+      });
+
+      const logBox = document.getElementById('alertHistoryBox');
+      if (!alertState.history.length) {
+        logBox.innerHTML = `<span class="sub-status">Aún no se han disparado señales de entrada en esta sesión.</span>`;
+      } else {
+        logBox.innerHTML = alertState.history.slice(0, 12).map(h => `
+          <div class="alert-log-item">
+            <div>
+              <strong>${h.symbol}</strong> — ${h.reason}<br/>
+              <span class="sub-status">${formatCLP(h.clp)} (${formatUSD(h.usd)}) • 24h: ${formatPct(h.var24)}</span>
+            </div>
+            <span class="alert-log-time">${new Date(h.ts).toLocaleTimeString('es-CL', { hour: '2-digit', minute: '2-digit' })}</span>
+          </div>
+        `).join('');
+      }
+    }
+
+    function sendSystemNotification(title, body, tagKey) {
+      playAlertChime();
+      if ('Notification' in window && Notification.permission === 'granted' && alertState.enabled) {
+        try {
+          new Notification(title, {
+            body,
+            tag: tagKey,
+            renotify: true
+          });
+        } catch (e) {}
+      }
+    }
+
+    function evaluateEntryNotifications(buyCandidates, feePct) {
+      if (!alertState.enabled || !assetsData.length) return;
+      const topBuySyms = new Set((buyCandidates || []).slice(0, 3).map(c => c.symbol));
+      const cooldownMs = (parseInt(cooldownInput.value, 10) || alertState.cooldownMin || 60) * 60000;
+      const now = Date.now();
+
+      alertState.watched.forEach(sym => {
+        const asset = assetsData.find(a => a.symbol === sym && !a.isStable);
+        if (!asset) return;
+
+        const inTopBuy = topBuySyms.has(sym);
+        const lowZone = asset.relMarket <= -(feePct * 2 + 1.0) && asset.posRange < 35;
+        const sharpDip = asset.var24 <= -3.5 && asset.posRange < 30;
+
+        if (!((inTopBuy && lowZone) || sharpDip)) return;
+
+        const prevAlert = alertState.lastSent[sym];
+        const deeperDrop = prevAlert && prevAlert.price > 0 && ((asset.usd - prevAlert.price) / prevAlert.price) <= -0.02;
+        const cooldownPassed = !prevAlert || (now - prevAlert.ts) >= cooldownMs;
+
+        if (!cooldownPassed && !deeperDrop) return;
+
+        const reason = sharpDip
+          ? `Caída diaria ${formatPct(asset.var24)} (rango 24h ${asset.posRange.toFixed(0)}%)`
+          : `Zona entrada 24h (${formatPct(asset.relMarket)} vs mercado, rango ${asset.posRange.toFixed(0)}%)`;
+
+        alertState.lastSent[sym] = { ts: now, price: asset.usd };
+        alertState.history.unshift({
+          ts: now,
+          symbol: sym,
+          reason,
+          clp: asset.clp,
+          usd: asset.usd,
+          var24: asset.var24
+        });
+        alertState.history = alertState.history.slice(0, 25);
+        saveAlertState();
+        updateNotifUi();
+
+        sendSystemNotification(
+          `Señal de Entrada: ${asset.name} (${sym})`,
+          `${reason} • ${formatCLP(asset.clp)} (${formatUSD(asset.usd)})`,
+          `entry_${sym}`
+        );
+      });
+    }
+
+    document.getElementById('enableNotifBtn').addEventListener('click', async () => {
+      if (!alertState.enabled) {
+        alertState.enabled = true;
+        if ('Notification' in window && Notification.permission === 'default') {
+          await Notification.requestPermission();
+        }
+      } else {
+        alertState.enabled = false;
+      }
+      saveAlertState();
+      updateNotifUi();
+    });
+
+    document.getElementById('toggleSoundBtn').addEventListener('click', () => {
+      alertState.sound = !alertState.sound;
+      saveAlertState();
+      updateNotifUi();
+    });
+
+    document.getElementById('testNotifBtn').addEventListener('click', async () => {
+      if ('Notification' in window && Notification.permission === 'default') {
+        await Notification.requestPermission();
+      }
+      updateNotifUi();
+      sendSystemNotification(
+        'Prueba Radar Cripto (BTC · BCH · LTC · ETH · SOL)',
+        'Notificaciones y sonido listos para avisarte al detectar señales de entrada.',
+        'test_alert'
+      );
+    });
+
+    cooldownInput.addEventListener('change', () => {
+      const val = Math.max(5, Math.min(720, parseInt(cooldownInput.value, 10) || 60));
+      cooldownInput.value = String(val);
+      alertState.cooldownMin = val;
+      saveAlertState();
+    });
+
+    document.getElementById('clearAlertHistoryBtn').addEventListener('click', () => {
+      alertState.history = [];
+      saveAlertState();
+      updateNotifUi();
+    });
 
     function getCustomLinks() {
       try {
@@ -1992,7 +2366,6 @@
       return `Hace ${Math.floor(hrs / 24)} d`;
     }
 
-    // GENERACIÓN DE CARRUSEL ROTATORIO DE GRÁFICOS (SUBIDAS Y BAJADAS DEL DÍA)
     function buildFeaturedCharts(assets) {
       const volatile = assets.filter(a => !a.isStable && a.symbol !== 'USDC');
       if (!volatile.length) {
@@ -2876,6 +3249,8 @@
           topSwaps.map(s => buildSwapCardHtml(s, feePct, doubleFee, false)).join('') +
           (forcedSwapBtc ? buildSwapCardHtml(forcedSwapBtc, feePct, doubleFee, true) : '');
       }
+
+      evaluateEntryNotifications(buyCandidates, feePct);
     }
 
     function getRowSignal(a, feePct) {
@@ -3078,6 +3453,7 @@
       });
     });
 
+    updateNotifUi();
     renderFriendLinks();
     renderEconTicker();
     loadCachedSnapshots();
