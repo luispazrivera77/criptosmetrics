@@ -3,25 +3,24 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <meta name="description" content="Tablero informativo de criptomonedas con indicadores económicos, noticias en español y señales automáticas basadas en reglas sobre datos de 24 horas y referencia de 7 días." />
-  <title>Radar Cripto — Indicadores, Señales 24h/7d y Noticias</title>
+  <title>Radar de Oportunidades Cripto</title>
   <style>
     :root {
       --bg: #0b0e14;
       --surface: #131822;
-      --surface-alt: #1a2130;
+      --surface-2: #19202e;
       --border: #252e42;
       --text: #e6edf7;
       --muted: #8b9bb4;
       --accent: #38bdf8;
       --green: #22c55e;
-      --green-bg: rgba(34, 197, 94, 0.12);
+      --green-bg: rgba(34, 197, 94, 0.14);
       --red: #ef4444;
-      --red-bg: rgba(239, 68, 68, 0.12);
+      --red-bg: rgba(239, 68, 68, 0.14);
       --amber: #f59e0b;
-      --amber-bg: rgba(245, 158, 11, 0.12);
+      --amber-bg: rgba(245, 158, 11, 0.14);
+      --font-sans: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
       --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
-      --font-sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
     }
 
     * { box-sizing: border-box; margin: 0; padding: 0; }
@@ -30,11 +29,13 @@
       background: var(--bg);
       color: var(--text);
       font-family: var(--font-sans);
-      line-height: 1.45;
-      padding: 16px;
-      max-width: 1340px;
+      padding: 14px 16px 36px;
+      max-width: 1440px;
       margin: 0 auto;
     }
+
+    h1 { font-size: 1.25rem; font-weight: 700; letter-spacing: -0.02em; }
+    h2 { font-size: 0.98rem; font-weight: 700; }
 
     header {
       display: flex;
@@ -42,1429 +43,460 @@
       justify-content: space-between;
       align-items: center;
       gap: 12px;
-      padding-bottom: 12px;
-      border-bottom: 1px solid var(--border);
+      padding: 12px 16px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
       margin-bottom: 12px;
     }
 
-    /* BANNER DE BIENVENIDA MODERNO CON LUZ DE FONDO */
-    .welcome-hero {
-      position: relative;
-      overflow: hidden;
-      background: linear-gradient(135deg, rgba(19, 24, 34, 0.94), rgba(26, 33, 48, 0.9));
-      border: 1px solid rgba(56, 189, 248, 0.3);
-      border-radius: 14px;
-      padding: 18px 22px;
-      margin-bottom: 14px;
-      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.35), inset 0 1px 0 rgba(255, 255, 255, 0.05);
-      animation: heroFadeIn 0.7s ease-out both;
-    }
-
-    .welcome-hero::before {
-      content: "";
-      position: absolute;
-      top: -60%;
-      left: -15%;
-      width: 340px;
-      height: 340px;
-      background: radial-gradient(circle, rgba(56, 189, 248, 0.24) 0%, rgba(34, 197, 94, 0.08) 45%, transparent 70%);
-      filter: blur(18px);
-      pointer-events: none;
-      animation: ambientFloat 8s ease-in-out infinite alternate;
-    }
-
-    .welcome-hero::after {
-      content: "";
-      position: absolute;
-      bottom: -70%;
-      right: -10%;
-      width: 300px;
-      height: 300px;
-      background: radial-gradient(circle, rgba(56, 189, 248, 0.18) 0%, transparent 70%);
-      filter: blur(22px);
-      pointer-events: none;
-      animation: ambientFloatReverse 10s ease-in-out infinite alternate;
-    }
-
-    @keyframes ambientFloat {
-      0% { transform: translate(0, 0) scale(1); opacity: 0.75; }
-      100% { transform: translate(45%, 20%) scale(1.18); opacity: 1; }
-    }
-
-    @keyframes ambientFloatReverse {
-      0% { transform: translate(0, 0) scale(1.1); opacity: 0.6; }
-      100% { transform: translate(-35%, -15%) scale(0.95); opacity: 0.95; }
-    }
-
-    @keyframes heroFadeIn {
-      from { opacity: 0; transform: translateY(-6px); }
-      to { opacity: 1; transform: translateY(0); }
-    }
-
-    .welcome-content {
-      position: relative;
-      z-index: 1;
-      display: flex;
-      justify-content: space-between;
-      align-items: flex-start;
-      gap: 14px;
-    }
-
-    .welcome-title {
-      font-size: 1.16rem;
-      font-weight: 800;
-      letter-spacing: -0.01em;
-      margin-bottom: 6px;
-      background: linear-gradient(
-        105deg,
-        #e6edf7 15%,
-        #38bdf8 42%,
-        #ffffff 50%,
-        #7dd3fc 58%,
-        #e6edf7 85%
-      );
-      background-size: 250% auto;
-      -webkit-background-clip: text;
-      background-clip: text;
-      color: transparent;
-      animation: welcomeShimmer 4.5s linear infinite;
-    }
-
-    @keyframes welcomeShimmer {
-      0% { background-position: 200% center; }
-      100% { background-position: -200% center; }
-    }
-
-    .welcome-subtitle {
-      font-size: 0.88rem;
-      color: #cbd5e1;
-      line-height: 1.5;
-      max-width: 880px;
-      animation: subtitleSlide 0.9s ease-out 0.15s both;
-    }
-
-    .welcome-highlight {
-      color: #7dd3fc;
-      font-weight: 600;
-      text-shadow: 0 0 12px rgba(56, 189, 248, 0.35);
-    }
-
-    @keyframes subtitleSlide {
-      from { opacity: 0; transform: translateX(-8px); }
-      to { opacity: 1; transform: translateX(0); }
-    }
-
-    .welcome-close {
-      position: relative;
-      z-index: 2;
-      background: rgba(255, 255, 255, 0.04);
-      border: 1px solid var(--border);
-      color: var(--muted);
-      border-radius: 8px;
-      width: 26px;
-      height: 26px;
-      cursor: pointer;
-      font-size: 0.9rem;
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      transition: all 0.2s;
-      flex-shrink: 0;
-    }
-
-    .welcome-close:hover {
-      border-color: var(--accent);
-      color: var(--text);
-      background: rgba(56, 189, 248, 0.12);
-    }
-
-    @media (max-width: 640px) {
-      .welcome-hero { padding: 14px 16px; }
-      .welcome-title { font-size: 1.02rem; }
-      .welcome-subtitle { font-size: 0.82rem; }
-    }
-
-    .brand {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-    }
+    .brand { display: flex; align-items: center; gap: 10px; }
 
     .status-dot {
-      width: 10px;
-      height: 10px;
-      border-radius: 50%;
+      width: 10px; height: 10px; border-radius: 50%;
       background: var(--amber);
       box-shadow: 0 0 8px var(--amber);
+      flex-shrink: 0;
     }
-    .status-dot.online {
-      background: var(--green);
-      box-shadow: 0 0 8px var(--green);
-      animation: dotPulse 2.4s ease-in-out infinite;
-    }
-    .status-dot.error {
-      background: var(--red);
-      box-shadow: 0 0 8px var(--red);
-    }
+    .status-dot.online { background: var(--green); box-shadow: 0 0 8px var(--green); }
+    .status-dot.error { background: var(--red); box-shadow: 0 0 8px var(--red); }
 
-    @keyframes dotPulse {
-      0%, 100% { box-shadow: 0 0 6px var(--green); transform: scale(1); }
-      50% { box-shadow: 0 0 14px var(--green), 0 0 22px rgba(34, 197, 94, 0.45); transform: scale(1.15); }
-    }
-
-    h1 {
-      font-size: 1.18rem;
-      font-weight: 700;
-      letter-spacing: -0.02em;
-      background: linear-gradient(
-        110deg,
-        #e6edf7 20%,
-        #38bdf8 45%,
-        #ffffff 50%,
-        #38bdf8 55%,
-        #e6edf7 80%
-      );
-      background-size: 240% auto;
-      -webkit-background-clip: text;
-      background-clip: text;
-      color: transparent;
-      animation: titleLightPulse 3.6s ease-in-out infinite;
-    }
-
-    @keyframes titleLightPulse {
-      0% {
-        background-position: 200% center;
-        filter: drop-shadow(0 0 2px rgba(56, 189, 248, 0.15));
-      }
-      50% {
-        background-position: 0% center;
-        filter: drop-shadow(0 0 10px rgba(56, 189, 248, 0.55));
-      }
-      100% {
-        background-position: -200% center;
-        filter: drop-shadow(0 0 2px rgba(56, 189, 248, 0.15));
-      }
-    }
-
-    h2 {
-      font-size: 0.88rem;
-      font-weight: 700;
-      letter-spacing: 0.03em;
-    }
-
-    .sub-status {
-      font-size: 0.78rem;
-      color: var(--muted);
-      font-family: var(--font-mono);
-    }
-
-    .disclaimer-banner {
-      background: rgba(245, 158, 11, 0.08);
-      border: 1px solid rgba(245, 158, 11, 0.35);
-      border-radius: 10px;
-      padding: 9px 12px;
-      margin-bottom: 14px;
-      font-size: 0.79rem;
-      color: var(--text);
-      display: flex;
-      flex-wrap: wrap;
-      justify-content: space-between;
-      align-items: center;
-      gap: 8px;
-    }
-
-    .disclaimer-banner strong {
-      color: var(--amber);
-    }
-
-    .error-banner {
-      background: var(--red-bg);
-      border: 1px solid rgba(239, 68, 68, 0.45);
-      border-radius: 8px;
-      padding: 9px 12px;
-      margin-bottom: 12px;
-      font-size: 0.79rem;
-      color: #fecaca;
-      display: none;
-      justify-content: space-between;
-      align-items: center;
-      gap: 10px;
-    }
-    .error-banner.visible {
-      display: flex;
-    }
+    .sub-status { font-size: 0.75rem; color: var(--muted); }
 
     .header-metrics {
       display: flex;
       flex-wrap: wrap;
       align-items: center;
-      gap: 10px;
+      gap: 8px;
     }
 
     .pill {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: 8px;
-      padding: 6px 10px;
-      font-size: 0.8rem;
-      display: flex;
+      display: inline-flex;
       align-items: center;
       gap: 6px;
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      padding: 6px 10px;
+      border-radius: 8px;
+      font-size: 0.8rem;
     }
-
-    .pill label { color: var(--muted); font-size: 0.75rem; }
+    .pill label { color: var(--muted); font-size: 0.74rem; }
     .pill input {
       width: 58px;
-      background: var(--surface-alt);
+      background: var(--bg);
       border: 1px solid var(--border);
       color: var(--text);
-      border-radius: 4px;
-      padding: 2px 5px;
+      border-radius: 5px;
+      padding: 2px 6px;
       font-family: var(--font-mono);
       font-size: 0.8rem;
-      text-align: right;
     }
 
-    .collapse-btn {
-      background: var(--surface-alt);
-      border: 1px solid var(--border);
-      color: var(--accent);
-      border-radius: 6px;
-      padding: 2px 8px;
-      min-width: 26px;
-      height: 24px;
-      font-family: var(--font-mono);
-      font-size: 0.82rem;
-      font-weight: 700;
-      cursor: pointer;
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      transition: all 0.18s;
-      flex-shrink: 0;
-    }
-    .collapse-btn:hover {
-      background: var(--accent);
-      color: #061019;
-      border-color: var(--accent);
-    }
-
-    .master-toggle-btn {
-      background: var(--surface-alt);
+    .master-toggle-btn, .ticker-btn, .collapse-btn, .move-btn, .news-filter-btn {
+      background: var(--surface-2);
       border: 1px solid var(--border);
       color: var(--text);
-      border-radius: 8px;
       padding: 6px 10px;
-      font-size: 0.76rem;
-      font-weight: 600;
+      border-radius: 8px;
+      font-size: 0.78rem;
       cursor: pointer;
-      transition: all 0.18s;
+      transition: background 0.15s, border-color 0.15s, opacity 0.15s;
     }
-    .master-toggle-btn:hover {
+    .master-toggle-btn:hover, .ticker-btn:hover, .collapse-btn:hover, .move-btn:hover:not(:disabled), .news-filter-btn:hover {
+      background: #222b3d;
+      border-color: #3a4866;
+    }
+    .move-btn:disabled { opacity: 0.35; cursor: not-allowed; }
+    .ticker-btn.active-toggle, .news-filter-btn.active {
       border-color: var(--accent);
       color: var(--accent);
+      background: rgba(56, 189, 248, 0.12);
     }
 
-    .is-collapsed > .collapsible-body {
-      display: none !important;
-    }
-    .is-collapsed .col-header,
-    .is-collapsed .news-header,
-    .is-collapsed .glossary-header,
-    .is-collapsed .mobile-monitor-header,
-    .is-collapsed .links-header,
-    .is-collapsed .chart-rotator-header,
-    .is-collapsed .alerts-header {
-      border-bottom: none;
-      margin-bottom: 0;
-      padding-bottom: 0;
-    }
-
-    .guide-wrap {
-      position: relative;
-      display: inline-flex;
-      align-items: center;
-    }
-
+    .guide-wrap { position: relative; display: inline-flex; align-items: center; }
     .guide-btn {
-      width: 20px;
-      height: 20px;
-      border-radius: 50%;
-      border: 1px solid var(--border);
-      background: var(--surface-alt);
-      color: var(--accent);
-      font-size: 0.72rem;
-      font-weight: 700;
-      cursor: pointer;
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      transition: all 0.2s;
+      width: 20px; height: 20px; border-radius: 50%;
+      border: 1px solid var(--border); background: var(--surface-2);
+      color: var(--muted); font-size: 0.72rem; font-weight: 700;
+      cursor: pointer; display: inline-flex; align-items: center; justify-content: center;
     }
-    .guide-btn:hover, .guide-btn.active {
-      background: var(--accent);
-      color: #061019;
-      border-color: var(--accent);
-    }
-
+    .guide-btn:hover { color: var(--accent); border-color: var(--accent); }
     .guide-bubble {
       display: none;
       position: absolute;
-      top: 28px;
+      top: 26px;
       left: 0;
-      z-index: 40;
-      width: 295px;
-      background: #182030;
+      width: 290px;
+      z-index: 50;
+      background: #0f141e;
       border: 1px solid var(--accent);
       border-radius: 10px;
       padding: 10px 12px;
-      font-size: 0.78rem;
-      font-weight: 400;
-      font-family: var(--font-sans);
+      font-size: 0.76rem;
+      line-height: 1.45;
       color: var(--text);
-      box-shadow: 0 10px 25px rgba(0, 0, 0, 0.55);
-      line-height: 1.42;
-      text-transform: none;
-      letter-spacing: normal;
+      box-shadow: 0 12px 28px rgba(0, 0, 0, 0.55);
     }
-    .guide-bubble.right-align {
-      left: auto;
-      right: 0;
-    }
-    .guide-wrap:hover .guide-bubble,
-    .guide-bubble.open {
-      display: block;
-    }
+    .guide-bubble.right-align { left: auto; right: 0; }
+    .guide-bubble.open { display: block; }
 
-    /* PANEL DE NOTIFICACIONES DE ENTRADA (BTC, BCH, LTC, ETH, SOL) */
-    .alerts-panel {
-      background: var(--surface);
-      border: 1px solid rgba(34, 197, 94, 0.35);
-      border-radius: 12px;
-      padding: 13px 15px;
-      margin-bottom: 14px;
+    .welcome-hero {
+      background: linear-gradient(135deg, rgba(56, 189, 248, 0.12), rgba(19, 24, 34, 0.95));
+      border: 1px solid rgba(56, 189, 248, 0.35);
+      border-radius: 14px;
+      padding: 12px 16px;
+      margin-bottom: 10px;
     }
-
-    .alerts-header {
-      display: flex;
-      flex-wrap: wrap;
-      justify-content: space-between;
-      align-items: center;
-      gap: 10px;
-      padding-bottom: 9px;
-      border-bottom: 1px solid var(--border);
-      margin-bottom: 11px;
+    .welcome-content { display: flex; justify-content: space-between; align-items: flex-start; gap: 12px; }
+    .welcome-title { font-size: 0.96rem; font-weight: 700; margin-bottom: 3px; }
+    .welcome-subtitle { font-size: 0.82rem; color: var(--muted); line-height: 1.4; }
+    .welcome-highlight { color: var(--accent); font-weight: 600; }
+    .welcome-close {
+      background: transparent; border: none; color: var(--muted);
+      font-size: 1.15rem; cursor: pointer; padding: 0 4px;
     }
+    .welcome-close:hover { color: var(--text); }
 
-    .alerts-title {
-      text-transform: uppercase;
-      color: var(--green);
-      display: flex;
-      align-items: center;
-      gap: 8px;
-      flex-wrap: wrap;
-    }
-
-    .alerts-controls {
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      gap: 8px;
-    }
-
-    .alerts-grid {
-      display: grid;
-      grid-template-columns: 1.25fr 0.75fr;
-      gap: 12px;
-    }
-
-    @media (max-width: 900px) {
-      .alerts-grid { grid-template-columns: 1fr; }
-    }
-
-    .watch-pills-bar {
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      gap: 6px;
+    .disclaimer-banner {
+      display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 8px;
+      background: rgba(245, 158, 11, 0.08);
+      border: 1px solid rgba(245, 158, 11, 0.28);
+      border-radius: 10px;
+      padding: 9px 14px;
+      font-size: 0.78rem;
+      color: #e2d5b5;
       margin-bottom: 10px;
     }
 
-    .watch-chip {
-      font-family: var(--font-mono);
-      font-size: 0.74rem;
-      font-weight: 700;
-      padding: 4px 9px;
-      border-radius: 999px;
-      border: 1px solid var(--border);
-      background: var(--surface-alt);
-      color: var(--muted);
-      cursor: pointer;
-      transition: all 0.16s;
+    .error-banner {
+      display: none;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      background: var(--red-bg);
+      border: 1px solid rgba(239, 68, 68, 0.45);
+      color: #fecaca;
+      padding: 10px 14px;
+      border-radius: 10px;
+      font-size: 0.8rem;
+      margin-bottom: 12px;
     }
-    .watch-chip.active {
-      border-color: var(--green);
-      background: var(--green-bg);
-      color: var(--green);
-    }
+    .error-banner.visible { display: flex; }
 
-    .alert-log-box {
-      background: var(--surface-alt);
-      border: 1px solid var(--border);
-      border-radius: 8px;
-      padding: 9px 11px;
-      max-height: 150px;
-      overflow-y: auto;
+    /* CONTENEDOR PRINCIPAL DE PANELES REORDENABLES */
+    #dashboardPanels {
       display: flex;
       flex-direction: column;
-      gap: 6px;
+      gap: 14px;
     }
 
-    .alert-log-item {
-      font-size: 0.76rem;
-      padding: 6px 8px;
-      border-radius: 6px;
-      background: rgba(11, 14, 20, 0.55);
-      border-left: 3px solid var(--green);
-      display: flex;
-      justify-content: space-between;
-      align-items: flex-start;
-      gap: 8px;
+    .reorderable-panel {
+      transition: transform 0.15s ease, border-color 0.15s ease, opacity 0.15s ease;
+    }
+    .reorderable-panel.dragging {
+      opacity: 0.55;
+      border-style: dashed !important;
+      border-color: var(--accent) !important;
+    }
+    .reorderable-panel.drag-over {
+      border-color: var(--accent) !important;
+      box-shadow: 0 0 0 2px rgba(56, 189, 248, 0.25);
     }
 
-    .alert-log-time {
-      font-family: var(--font-mono);
-      font-size: 0.69rem;
-      color: var(--muted);
-      white-space: nowrap;
-    }
-
-    /* PÁGINAS AMIGAS */
-    .links-panel {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: 12px;
-      padding: 12px 14px;
-      margin-bottom: 14px;
-    }
-
-    .links-header {
-      display: flex;
-      flex-wrap: wrap;
-      justify-content: space-between;
-      align-items: center;
-      gap: 8px;
-      padding-bottom: 8px;
-      border-bottom: 1px solid var(--border);
-      margin-bottom: 10px;
-    }
-
-    .links-title {
-      text-transform: uppercase;
-      color: var(--accent);
-      display: flex;
-      align-items: center;
-      gap: 8px;
-    }
-
-    .links-actions {
-      display: flex;
-      align-items: center;
-      gap: 6px;
-      flex-wrap: wrap;
-    }
-
-    .friend-links-row {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 8px;
-      align-items: center;
-    }
-
-    .friend-chip {
+    .reorder-controls {
       display: inline-flex;
       align-items: center;
-      gap: 6px;
-      background: var(--surface-alt);
+      gap: 4px;
+      background: var(--bg);
       border: 1px solid var(--border);
-      color: var(--text);
-      text-decoration: none;
       border-radius: 8px;
-      padding: 6px 11px;
-      font-size: 0.78rem;
-      font-weight: 600;
-      transition: all 0.16s;
+      padding: 2px 5px;
     }
-    .friend-chip:hover {
-      border-color: var(--accent);
-      color: var(--accent);
-      transform: translateY(-1px);
-    }
-
-    .friend-badge {
-      font-family: var(--font-mono);
-      font-size: 0.66rem;
-      padding: 1px 5px;
-      border-radius: 4px;
-      background: rgba(56, 189, 248, 0.14);
-      color: var(--accent);
-    }
-
-    .friend-del-btn {
-      background: transparent;
-      border: none;
+    .drag-handle {
+      cursor: grab;
       color: var(--muted);
-      font-size: 0.78rem;
-      cursor: pointer;
+      font-size: 0.85rem;
+      user-select: none;
       padding: 0 2px;
-      line-height: 1;
     }
-    .friend-del-btn:hover {
-      color: var(--red);
-    }
-
-    .add-link-form {
-      display: none;
-      flex-wrap: wrap;
-      gap: 8px;
-      margin-top: 10px;
-      padding-top: 10px;
-      border-top: 1px dashed var(--border);
-      align-items: center;
-    }
-    .add-link-form.open {
-      display: flex;
+    .drag-handle:hover { color: var(--accent); }
+    .drag-handle:active { cursor: grabbing; }
+    .move-btn {
+      padding: 2px 6px;
+      font-size: 0.74rem;
+      border-radius: 5px;
     }
 
-    .mini-input {
-      background: var(--surface-alt);
-      border: 1px solid var(--border);
-      color: var(--text);
-      border-radius: 6px;
-      padding: 5px 9px;
-      font-size: 0.78rem;
-    }
-    .mini-input:focus {
-      outline: none;
-      border-color: var(--accent);
-    }
+    /* COLAPSABLES */
+    .collapsible-section.is-collapsed .collapsible-body { display: none !important; }
+    .ticker-box .ticker-collapsed-label { display: none; font-size: 0.82rem; font-weight: 600; color: var(--muted); }
+    .ticker-box.is-collapsed .ticker-collapsed-label { display: inline; }
 
-    /* INDICADORES ECONÓMICOS */
-    .ticker-box {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: 10px;
-      padding: 8px 10px;
-      margin-bottom: 18px;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 10px;
-      overflow: visible;
-      position: relative;
-    }
-
-    .ticker-controls {
-      display: flex;
-      gap: 6px;
-      flex-shrink: 0;
-      align-items: center;
-    }
-
-    .ticker-btn {
-      background: var(--surface-alt);
-      border: 1px solid var(--border);
-      color: var(--muted);
-      border-radius: 6px;
-      padding: 4px 8px;
-      font-size: 0.72rem;
-      cursor: pointer;
-      font-family: var(--font-mono);
-      transition: all 0.16s;
-    }
-    .ticker-btn:hover { color: var(--text); border-color: var(--accent); }
-    .ticker-btn.active-toggle {
-      color: var(--green);
-      border-color: var(--green);
-      background: var(--green-bg);
-      font-weight: 700;
-    }
-
-    .ticker-viewport {
-      position: relative;
-      overflow: hidden;
-      flex: 1;
-      white-space: nowrap;
-    }
-
-    .ticker-collapsed-label {
-      display: none;
-      font-size: 0.78rem;
-      color: var(--muted);
-      font-weight: 600;
-    }
-    .ticker-box.is-collapsed .ticker-collapsed-label {
-      display: inline-block;
-    }
-
-    .ticker-viewport:hover .ticker-track {
-      animation-play-state: paused;
-    }
-
-    .ticker-track {
-      display: inline-flex;
-      gap: 10px;
-      animation: scrollHorizontal 34s linear infinite;
-    }
-
-    .ticker-track.reverse {
-      animation-direction: reverse;
-    }
-
-    .ticker-track.paused {
-      animation-play-state: paused;
-    }
-
-    @keyframes scrollHorizontal {
-      0% { transform: translateX(0); }
-      100% { transform: translateX(-50%); }
-    }
-
-    .econ-item {
-      background: var(--surface-alt);
-      border: 1px solid var(--border);
-      border-radius: 7px;
-      padding: 4px 10px;
-      font-size: 0.76rem;
-      font-family: var(--font-mono);
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-    }
-
-    .econ-cat {
-      font-family: var(--font-sans);
-      font-size: 0.65rem;
-      text-transform: uppercase;
-      color: var(--accent);
-      font-weight: 700;
-    }
-
-    /* CARRUSEL ROTATORIO DE GRÁFICOS (SUBIDAS Y BAJADAS DEL DÍA) */
-    .chart-rotator-panel {
-      position: relative;
-      overflow: hidden;
+    /* PANEL 1: ALERTAS */
+    .alerts-panel {
       background: var(--surface);
       border: 1px solid var(--border);
       border-radius: 14px;
-      padding: 14px 16px;
-      margin-bottom: 20px;
+      padding: 14px;
     }
-
-    .chart-rotator-header {
-      display: flex;
-      flex-wrap: wrap;
-      justify-content: space-between;
-      align-items: center;
-      gap: 10px;
-      padding-bottom: 10px;
-      border-bottom: 1px solid var(--border);
+    .alerts-header {
+      display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 10px;
       margin-bottom: 12px;
     }
+    .alerts-title { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+    .alerts-controls { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; }
+    .alerts-grid { display: grid; grid-template-columns: 1.15fr 1fr; gap: 14px; }
+    @media (max-width: 860px) { .alerts-grid { grid-template-columns: 1fr; } }
 
-    .chart-rotator-title {
-      text-transform: uppercase;
-      color: var(--accent);
-      display: flex;
-      align-items: center;
-      gap: 8px;
-      flex-wrap: wrap;
+    .watch-pills-bar { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; margin-bottom: 8px; }
+    .watch-chip {
+      background: var(--surface-2); border: 1px solid var(--border); color: var(--muted);
+      padding: 4px 10px; border-radius: 999px; font-size: 0.75rem; font-weight: 700; cursor: pointer;
+    }
+    .watch-chip.active {
+      background: rgba(56, 189, 248, 0.14); border-color: var(--accent); color: var(--accent);
     }
 
-    .chart-rotator-controls {
-      display: flex;
-      align-items: center;
-      gap: 6px;
-      flex-wrap: wrap;
+    .alert-log-box {
+      background: var(--bg); border: 1px solid var(--border); border-radius: 10px;
+      padding: 8px 10px; max-height: 132px; overflow-y: auto;
+      display: flex; flex-direction: column; gap: 6px;
     }
+    .alert-log-item {
+      display: flex; justify-content: space-between; align-items: flex-start; gap: 8px;
+      font-size: 0.76rem; padding-bottom: 6px; border-bottom: 1px solid rgba(37, 46, 66, 0.55);
+    }
+    .alert-log-item:last-child { border-bottom: none; padding-bottom: 0; }
+    .alert-log-time { font-family: var(--font-mono); font-size: 0.7rem; color: var(--muted); white-space: nowrap; }
 
-    .chart-stage {
-      display: grid;
-      grid-template-columns: 1.45fr 0.85fr;
-      gap: 14px;
-      align-items: stretch;
+    /* PANEL 2: CARRUSEL DE GRÁFICOS */
+    .chart-rotator-panel {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 14px;
     }
-
-    @media (max-width: 900px) {
-      .chart-stage { grid-template-columns: 1fr; }
+    .chart-rotator-header {
+      display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 10px;
+      margin-bottom: 12px;
     }
+    .chart-rotator-title { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+    .chart-rotator-controls { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; }
+    .chart-stage { display: grid; grid-template-columns: 1.55fr 1fr; gap: 14px; align-items: stretch; }
+    @media (max-width: 900px) { .chart-stage { grid-template-columns: 1fr; } }
 
     .chart-canvas-box {
-      position: relative;
-      background: linear-gradient(180deg, rgba(26, 33, 48, 0.9), rgba(14, 19, 29, 0.96));
-      border: 1px solid var(--border);
-      border-radius: 12px;
-      padding: 12px 14px;
-      min-height: 210px;
-      display: flex;
-      flex-direction: column;
-      justify-content: space-between;
+      background: var(--bg); border: 1px solid var(--border); border-radius: 12px;
+      padding: 12px; display: flex; flex-direction: column; justify-content: space-between; gap: 8px;
     }
-
-    .chart-top-bar {
-      display: flex;
-      flex-wrap: wrap;
-      justify-content: space-between;
-      align-items: center;
-      gap: 8px;
-      margin-bottom: 8px;
-    }
-
-    .chart-asset-heading {
-      display: flex;
-      align-items: baseline;
-      gap: 8px;
-      flex-wrap: wrap;
-    }
-
-    .chart-asset-symbol {
-      font-family: var(--font-mono);
-      font-size: 1.05rem;
-      font-weight: 800;
-      color: var(--text);
-    }
-
-    .chart-asset-name {
-      font-size: 0.82rem;
-      color: var(--muted);
-    }
-
-    .chart-svg-wrap {
-      width: 100%;
-      height: 138px;
-    }
-
-    .chart-svg {
-      width: 100%;
-      height: 100%;
-      display: block;
-      overflow: visible;
-    }
-
+    .chart-top-bar { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 8px; }
+    .chart-asset-heading { display: flex; align-items: center; gap: 8px; }
+    .chart-asset-symbol { font-family: var(--font-mono); font-weight: 800; font-size: 1rem; }
+    .chart-asset-name { color: var(--muted); font-size: 0.85rem; }
+    .chart-svg-wrap { width: 100%; height: 132px; }
+    .chart-svg { width: 100%; height: 100%; display: block; }
     .chart-axis-labels {
-      display: flex;
-      justify-content: space-between;
-      font-family: var(--font-mono);
-      font-size: 0.7rem;
-      color: var(--muted);
-      margin-top: 6px;
+      display: flex; justify-content: space-between; gap: 8px;
+      font-family: var(--font-mono); font-size: 0.7rem; color: var(--muted);
     }
 
     .chart-side-summary {
-      background: var(--surface-alt);
-      border: 1px solid var(--border);
-      border-radius: 12px;
-      padding: 12px 14px;
-      display: flex;
-      flex-direction: column;
-      justify-content: space-between;
-      gap: 10px;
+      background: var(--surface-2); border: 1px solid var(--border); border-radius: 12px;
+      padding: 12px; display: flex; flex-direction: column; justify-content: space-between; gap: 10px;
     }
-
-    .chart-metric-grid {
-      display: grid;
-      grid-template-columns: repeat(2, 1fr);
-      gap: 8px;
-    }
-
-    .chart-stat {
-      background: rgba(11, 14, 20, 0.65);
-      border: 1px solid rgba(37, 46, 66, 0.8);
-      border-radius: 8px;
-      padding: 8px 10px;
-    }
-
-    .chart-stat-label {
-      font-size: 0.68rem;
-      text-transform: uppercase;
-      color: var(--muted);
-      display: block;
-      margin-bottom: 2px;
-    }
-
-    .chart-stat-val {
-      font-family: var(--font-mono);
-      font-size: 0.86rem;
-      font-weight: 700;
-    }
-
-    .chart-dots {
-      display: flex;
-      gap: 6px;
-      flex-wrap: wrap;
-      align-items: center;
-    }
-
+    .chart-metric-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 8px; }
+    .chart-stat { background: var(--bg); border: 1px solid var(--border); border-radius: 8px; padding: 8px; }
+    .chart-stat-label { font-size: 0.68rem; color: var(--muted); display: block; }
+    .chart-stat-val { font-family: var(--font-mono); font-size: 0.85rem; font-weight: 700; }
+    .chart-dots { display: flex; flex-wrap: wrap; gap: 6px; }
     .chart-dot-btn {
-      border: 1px solid var(--border);
-      background: var(--surface-alt);
-      color: var(--muted);
-      border-radius: 999px;
-      padding: 3px 9px;
-      font-family: var(--font-mono);
-      font-size: 0.7rem;
-      font-weight: 700;
-      cursor: pointer;
-      transition: all 0.16s;
+      background: var(--bg); border: 1px solid var(--border); color: var(--muted);
+      padding: 4px 8px; border-radius: 6px; font-family: var(--font-mono); font-size: 0.7rem; cursor: pointer;
     }
+    .chart-dot-btn.active { border-color: var(--accent); color: var(--accent); background: rgba(56, 189, 248, 0.12); }
 
-    .chart-dot-btn:hover {
-      border-color: var(--accent);
-      color: var(--text);
-    }
-
-    .chart-dot-btn.active {
-      background: var(--accent);
-      color: #061019;
-      border-color: var(--accent);
-    }
-
-    /* SEÑALES POR REGLA 24H/7D (3 COLUMNAS) */
-    .decisions-grid {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 14px;
-      margin-bottom: 20px;
-      align-items: start;
-    }
-
-    @media (max-width: 980px) {
-      .decisions-grid { grid-template-columns: 1fr; }
-    }
-
-    .decision-col {
+    /* PANEL 3: SEÑALES */
+    .signals-group-wrapper {
       background: var(--surface);
       border: 1px solid var(--border);
-      border-radius: 12px;
+      border-radius: 14px;
       padding: 14px;
-      display: flex;
-      flex-direction: column;
-      gap: 10px;
     }
+    .signals-group-header {
+      display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 10px;
+      margin-bottom: 12px;
+    }
+    .decisions-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; }
+    @media (max-width: 1024px) { .decisions-grid { grid-template-columns: 1fr; } }
 
-    .col-header {
-      display: flex;
-      justify-content: space-between;
-      align-items: flex-start;
-      gap: 8px;
-      padding-bottom: 8px;
-      border-bottom: 1px solid var(--border);
+    .decision-col {
+      background: var(--bg); border: 1px solid var(--border); border-radius: 12px; padding: 12px;
     }
-
-    .col-actions {
-      display: flex;
-      align-items: center;
-      gap: 6px;
-      flex-shrink: 0;
-    }
-
-    .col-title {
-      font-size: 0.84rem;
-      font-weight: 700;
-      text-transform: uppercase;
-      letter-spacing: 0.04em;
-    }
+    .col-header { display: flex; justify-content: space-between; align-items: flex-start; gap: 8px; margin-bottom: 10px; }
     .col-title.buy { color: var(--green); }
     .col-title.sell { color: var(--red); }
     .col-title.swap { color: var(--accent); }
-
-    .col-sub {
-      font-size: 0.72rem;
-      color: var(--muted);
-    }
+    .col-sub { font-size: 0.74rem; color: var(--muted); margin-top: 2px; }
+    .col-actions { display: flex; align-items: center; gap: 6px; }
 
     .plain-alert {
-      background: rgba(56, 189, 248, 0.08);
-      border: 1px solid rgba(56, 189, 248, 0.35);
-      border-radius: 8px;
-      padding: 9px 11px;
-      font-size: 0.79rem;
-      color: var(--text);
-      line-height: 1.42;
-      margin-bottom: 10px;
+      background: var(--surface-2); border: 1px solid var(--border); border-radius: 8px;
+      padding: 8px 10px; font-size: 0.76rem; line-height: 1.4; margin-bottom: 10px;
     }
-    .plain-alert.buy-alert {
-      background: rgba(34, 197, 94, 0.09);
-      border-color: rgba(34, 197, 94, 0.35);
-    }
-    .plain-alert.sell-alert {
-      background: rgba(239, 68, 68, 0.09);
-      border-color: rgba(239, 68, 68, 0.35);
-    }
-    .plain-alert-label {
-      display: block;
-      font-size: 0.7rem;
-      font-weight: 700;
-      text-transform: uppercase;
-      letter-spacing: 0.03em;
-      margin-bottom: 3px;
-      color: var(--accent);
-    }
-    .plain-alert.buy-alert .plain-alert-label { color: var(--green); }
-    .plain-alert.sell-alert .plain-alert-label { color: var(--red); }
+    .plain-alert.buy-alert { border-color: rgba(34, 197, 94, 0.35); }
+    .plain-alert.sell-alert { border-color: rgba(239, 68, 68, 0.35); }
+    .plain-alert-label { display: block; font-size: 0.68rem; font-weight: 700; text-transform: uppercase; color: var(--accent); margin-bottom: 3px; }
 
     .opp-card {
-      background: var(--surface-alt);
-      border: 1px solid var(--border);
-      border-radius: 8px;
-      padding: 10px 12px;
-      display: flex;
-      flex-direction: column;
-      gap: 6px;
+      background: var(--surface); border: 1px solid var(--border); border-left: 3px solid var(--border);
+      border-radius: 10px; padding: 10px;
     }
-
-    .opp-card.buy-border { border-left: 3px solid var(--green); }
-    .opp-card.sell-border { border-left: 3px solid var(--red); }
-    .opp-card.swap-border { border-left: 3px solid var(--accent); }
-
-    .opp-top {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      font-family: var(--font-mono);
-      font-weight: 700;
-      font-size: 0.92rem;
-    }
+    .opp-card.buy-border { border-left-color: var(--green); }
+    .opp-card.sell-border { border-left-color: var(--red); }
+    .opp-card.swap-border { border-left-color: var(--accent); }
+    .opp-top { display: flex; justify-content: space-between; align-items: center; gap: 8px; font-size: 0.78rem; font-weight: 700; margin-bottom: 4px; }
+    .opp-prices { font-family: var(--font-mono); font-size: 0.74rem; color: var(--accent); margin-bottom: 5px; }
+    .opp-reason { font-size: 0.76rem; color: var(--muted); line-height: 1.38; }
 
     .tag {
-      font-family: var(--font-sans);
-      font-size: 0.68rem;
-      font-weight: 700;
-      padding: 2px 7px;
-      border-radius: 4px;
-      text-transform: uppercase;
+      font-size: 0.68rem; font-weight: 700; padding: 2px 7px; border-radius: 6px; white-space: nowrap;
     }
     .tag.green { background: var(--green-bg); color: var(--green); }
     .tag.red { background: var(--red-bg); color: var(--red); }
     .tag.amber { background: var(--amber-bg); color: var(--amber); }
     .tag.blue { background: rgba(56, 189, 248, 0.14); color: var(--accent); }
 
-    .opp-prices {
-      font-family: var(--font-mono);
-      font-size: 0.76rem;
-      color: var(--muted);
-    }
-
-    .opp-reason {
-      font-size: 0.8rem;
-      color: var(--text);
-      line-height: 1.4;
-    }
-
-    /* NOTICIAS */
-    .news-panel {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: 12px;
-      padding: 14px;
-      margin-bottom: 20px;
-    }
-
-    .news-header {
-      display: flex;
-      flex-wrap: wrap;
-      justify-content: space-between;
-      align-items: center;
-      gap: 10px;
-      padding-bottom: 10px;
-      border-bottom: 1px solid var(--border);
-      margin-bottom: 12px;
-    }
-
-    .news-title-group {
-      display: flex;
-      align-items: center;
-      gap: 8px;
-      flex-wrap: wrap;
-    }
-
-    .news-title {
-      text-transform: uppercase;
-      color: var(--accent);
-    }
-
-    .news-filters {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 6px;
-      align-items: center;
-    }
-
-    .news-filter-btn {
-      background: var(--surface-alt);
-      border: 1px solid var(--border);
-      color: var(--muted);
-      padding: 4px 10px;
-      border-radius: 6px;
-      font-size: 0.74rem;
-      cursor: pointer;
-    }
-    .news-filter-btn.active {
-      background: var(--accent);
-      color: #061019;
-      font-weight: 600;
-      border-color: var(--accent);
-    }
-
-    .news-grid {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 10px;
-    }
-
-    @media (max-width: 980px) {
-      .news-grid { grid-template-columns: 1fr; }
-    }
-
-    .news-card {
-      background: var(--surface-alt);
-      border: 1px solid var(--border);
-      border-radius: 8px;
-      padding: 10px 12px;
-      display: flex;
-      flex-direction: column;
-      justify-content: space-between;
-      gap: 8px;
-      text-decoration: none;
-      color: var(--text);
-      transition: border-color 0.2s, transform 0.15s;
-    }
-    .news-card:hover {
-      border-color: var(--accent);
-      transform: translateY(-1px);
-    }
-
-    .news-meta {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      font-size: 0.7rem;
-      font-family: var(--font-mono);
-      color: var(--muted);
-    }
-
-    .news-source {
-      color: var(--accent);
-      font-weight: 700;
-      font-family: var(--font-sans);
-      text-transform: uppercase;
-      font-size: 0.68rem;
-    }
-
-    .news-headline {
-      font-size: 0.83rem;
-      font-weight: 500;
-      line-height: 1.38;
-      color: var(--text);
-    }
-    .news-card:hover .news-headline {
-      color: var(--accent);
-    }
-
-    .news-link-hint {
-      font-size: 0.7rem;
-      color: var(--muted);
-      text-align: right;
-    }
-
-    /* GLOSARIO */
-    .glossary-panel {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: 12px;
-      padding: 14px;
-      margin-bottom: 20px;
-    }
-
-    .glossary-header {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 10px;
-      padding-bottom: 10px;
-      border-bottom: 1px solid var(--border);
-      margin-bottom: 12px;
-    }
-
-    .glossary-title {
-      text-transform: uppercase;
-      color: var(--amber);
-    }
-
-    .glossary-grid {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 10px;
-    }
-
-    @media (max-width: 980px) {
-      .glossary-grid { grid-template-columns: 1fr; }
-    }
-
-    .gloss-item {
-      background: var(--surface-alt);
-      border: 1px solid var(--border);
-      border-radius: 8px;
-      padding: 10px 12px;
-    }
-
-    .gloss-term {
-      font-size: 0.82rem;
-      font-weight: 700;
-      color: var(--text);
-      margin-bottom: 4px;
-    }
-
-    .gloss-desc {
-      font-size: 0.78rem;
-      color: var(--muted);
-      line-height: 1.4;
-    }
-
-    /* RESUMEN MÓVIL */
+    /* PANEL 4: RESUMEN MÓVIL */
     .mobile-monitor-panel {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: 12px;
-      padding: 12px;
-      margin-bottom: 14px;
-      display: none;
+      background: var(--surface); border: 1px solid var(--border); border-radius: 14px; padding: 14px;
     }
-
-    @media (max-width: 860px) {
-      .mobile-monitor-panel { display: block; }
-    }
-
-    .mobile-monitor-header {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 8px;
-      margin-bottom: 10px;
-    }
-
-    .mobile-monitor-title {
-      text-transform: uppercase;
-      color: var(--accent);
-      display: flex;
-      align-items: center;
-      gap: 6px;
-    }
-
+    .mobile-monitor-header { display: flex; justify-content: space-between; align-items: center; gap: 8px; margin-bottom: 10px; }
     .mobile-carousel {
-      display: flex;
-      gap: 10px;
-      overflow-x: auto;
-      scroll-behavior: smooth;
-      scroll-snap-type: x mandatory;
-      padding-bottom: 6px;
-      -webkit-overflow-scrolling: touch;
+      display: flex; gap: 10px; overflow-x: auto; scroll-behavior: smooth; padding-bottom: 4px;
     }
-
-    .mobile-carousel::-webkit-scrollbar {
-      height: 5px;
-    }
-    .mobile-carousel::-webkit-scrollbar-thumb {
-      background: var(--border);
-      border-radius: 4px;
-    }
-
     .mobile-crypto-card {
-      flex: 0 0 84%;
-      max-width: 310px;
-      scroll-snap-align: start;
-      background: var(--surface-alt);
-      border: 1px solid var(--border);
-      border-radius: 10px;
-      padding: 11px 12px;
-      display: flex;
-      flex-direction: column;
-      gap: 7px;
+      min-width: 230px; flex-shrink: 0; background: var(--bg); border: 1px solid var(--border);
+      border-radius: 10px; padding: 10px; display: flex; flex-direction: column; gap: 7px;
     }
-
-    .m-card-top {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 6px;
-    }
-
-    .m-card-symbol {
-      font-weight: 700;
-      font-size: 0.95rem;
-      color: var(--text);
-    }
-
-    .m-card-name {
-      font-size: 0.74rem;
-      color: var(--muted);
-      margin-left: 5px;
-      font-weight: 400;
-    }
-
-    .m-card-vars {
-      display: flex;
-      gap: 6px;
-      font-family: var(--font-mono);
-      font-size: 0.74rem;
-      font-weight: 700;
-    }
-
-    .m-card-price-row {
-      display: flex;
-      justify-content: space-between;
-      align-items: baseline;
-      font-family: var(--font-mono);
-    }
-
-    .m-card-clp {
-      font-size: 0.95rem;
-      font-weight: 700;
-      color: var(--text);
-    }
-
-    .m-card-usd {
-      font-size: 0.74rem;
-      color: var(--muted);
-    }
-
+    .m-card-top { display: flex; justify-content: space-between; align-items: center; gap: 6px; }
+    .m-card-symbol { font-family: var(--font-mono); font-weight: 800; font-size: 0.9rem; }
+    .m-card-name { font-size: 0.75rem; color: var(--muted); margin-left: 4px; }
+    .m-card-vars { display: flex; flex-direction: column; align-items: flex-end; font-family: var(--font-mono); font-size: 0.7rem; }
+    .m-card-price-row { display: flex; justify-content: space-between; align-items: baseline; font-family: var(--font-mono); }
+    .m-card-clp { font-size: 0.95rem; font-weight: 700; color: var(--text); }
+    .m-card-usd { font-size: 0.74rem; color: var(--muted); }
     .m-card-footer {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      padding-top: 6px;
-      border-top: 1px solid rgba(37, 46, 66, 0.7);
-      gap: 6px;
+      display: flex; justify-content: space-between; align-items: center;
+      padding-top: 6px; border-top: 1px solid rgba(37, 46, 66, 0.7); gap: 6px;
     }
+    .m-card-range { font-size: 0.7rem; font-family: var(--font-mono); color: var(--muted); }
 
-    .m-card-range {
-      font-size: 0.7rem;
-      font-family: var(--font-mono);
-      color: var(--muted);
-    }
-
-    /* TABLA COMPLETA */
+    /* PANEL 5: TABLA COMPLETA */
     .monitor-section {
-      margin-bottom: 10px;
+      background: var(--surface); border: 1px solid var(--border); border-radius: 14px; padding: 14px;
     }
-
-    .section-bar {
-      display: flex;
-      flex-wrap: wrap;
-      justify-content: space-between;
-      align-items: center;
-      gap: 10px;
-      margin-bottom: 10px;
-    }
-
-    .section-title {
-      color: var(--text);
-      display: flex;
-      align-items: center;
-      gap: 8px;
-    }
-
-    .source-note {
-      font-size: 0.76rem;
-      color: var(--muted);
-      margin-bottom: 10px;
-      font-family: var(--font-mono);
-    }
-
+    .section-bar { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 10px; margin-bottom: 10px; }
+    .section-title { color: var(--text); display: flex; align-items: center; gap: 8px; }
+    .source-note { font-size: 0.75rem; color: var(--muted); margin-bottom: 10px; font-family: var(--font-mono); }
     .search-input {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      color: var(--text);
-      padding: 6px 12px;
-      border-radius: 6px;
-      font-size: 0.82rem;
-      min-width: 220px;
+      background: var(--bg); border: 1px solid var(--border); color: var(--text);
+      padding: 6px 12px; border-radius: 8px; font-size: 0.82rem; min-width: 210px;
     }
-
-    .table-wrap {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: 12px;
-      overflow-x: auto;
-    }
-
-    table {
-      width: 100%;
-      border-collapse: collapse;
-      font-size: 0.83rem;
-    }
-
+    .table-wrap { background: var(--bg); border: 1px solid var(--border); border-radius: 12px; overflow-x: auto; }
+    table { width: 100%; border-collapse: collapse; font-size: 0.83rem; }
     th {
-      text-align: left;
-      padding: 10px 12px;
-      color: var(--muted);
-      font-weight: 500;
-      font-size: 0.74rem;
-      text-transform: uppercase;
-      border-bottom: 1px solid var(--border);
-      white-space: nowrap;
-      cursor: pointer;
+      text-align: left; padding: 10px 12px; color: var(--muted); font-weight: 600;
+      font-size: 0.72rem; text-transform: uppercase; border-bottom: 1px solid var(--border);
+      white-space: nowrap; cursor: pointer;
     }
     th:hover { color: var(--text); }
-
-    td {
-      padding: 10px 12px;
-      border-bottom: 1px solid rgba(37, 46, 66, 0.55);
-      font-family: var(--font-mono);
-      white-space: nowrap;
-    }
-
+    td { padding: 10px 12px; border-bottom: 1px solid rgba(37, 46, 66, 0.55); font-family: var(--font-mono); white-space: nowrap; }
     tr:last-child td { border-bottom: none; }
     tr:hover { background: rgba(255, 255, 255, 0.02); }
-
     .num { text-align: right; }
     .pos { color: var(--green); }
     .neg { color: var(--red); }
     .neu { color: var(--muted); }
+    .coin-name { font-family: var(--font-sans); font-weight: 700; display: flex; align-items: center; gap: 8px; }
+    .coin-sub { font-weight: 400; font-size: 0.75rem; color: var(--muted); }
+    .signal-pill { font-family: var(--font-sans); font-size: 0.72rem; font-weight: 600; padding: 3px 8px; border-radius: 6px; display: inline-block; }
 
-    .coin-name {
-      font-family: var(--font-sans);
-      font-weight: 700;
-      display: flex;
-      align-items: center;
-      gap: 8px;
-    }
-
-    .coin-sub {
-      font-weight: 400;
-      font-size: 0.75rem;
-      color: var(--muted);
-    }
-
-    .signal-pill {
-      font-family: var(--font-sans);
-      font-size: 0.72rem;
-      font-weight: 600;
-      padding: 3px 8px;
-      border-radius: 5px;
-      display: inline-block;
-    }
-
-    @keyframes flashUp {
-      0% { background-color: rgba(34, 197, 94, 0.25); }
-      100% { background-color: transparent; }
-    }
-    @keyframes flashDown {
-      0% { background-color: rgba(239, 68, 68, 0.25); }
-      100% { background-color: transparent; }
-    }
+    @keyframes flashUp { 0% { background-color: rgba(34, 197, 94, 0.25); } 100% { background-color: transparent; } }
+    @keyframes flashDown { 0% { background-color: rgba(239, 68, 68, 0.25); } 100% { background-color: transparent; } }
     .flash-up { animation: flashUp 0.9s ease-out; }
     .flash-down { animation: flashDown 0.9s ease-out; }
+
+    /* PANEL 6: INDICADORES ECONÓMICOS */
+    .ticker-box {
+      background: var(--surface); border: 1px solid var(--border); border-radius: 14px;
+      padding: 10px 14px; display: flex; align-items: center; gap: 10px; overflow: hidden;
+    }
+    .ticker-controls { display: flex; align-items: center; gap: 6px; flex-shrink: 0; }
+    .ticker-viewport { overflow: hidden; flex: 1; }
+    .ticker-track {
+      display: flex; gap: 12px; width: max-content;
+      animation: marqueeScroll 38s linear infinite;
+    }
+    .ticker-track.paused { animation-play-state: paused; }
+    .ticker-track.reverse { animation-direction: reverse; }
+    @keyframes marqueeScroll {
+      0% { transform: translateX(0); }
+      100% { transform: translateX(-50%); }
+    }
+    .econ-item {
+      display: inline-flex; align-items: center; gap: 6px;
+      background: var(--bg); border: 1px solid var(--border); border-radius: 8px;
+      padding: 5px 10px; font-size: 0.76rem; font-family: var(--font-mono); white-space: nowrap;
+    }
+    .econ-cat { font-size: 0.65rem; color: var(--accent); font-weight: 700; }
+
+    /* PANEL 7: PÁGINAS AMIGAS */
+    .links-panel { background: var(--surface); border: 1px solid var(--border); border-radius: 14px; padding: 14px; }
+    .links-header { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 8px; margin-bottom: 10px; }
+    .links-title, .links-actions { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+    .friend-links-row { display: flex; flex-wrap: wrap; gap: 8px; }
+    .friend-chip {
+      display: inline-flex; align-items: center; gap: 6px;
+      background: var(--bg); border: 1px solid var(--border); color: var(--text);
+      text-decoration: none; padding: 7px 12px; border-radius: 9px; font-size: 0.8rem; font-weight: 600;
+    }
+    .friend-chip:hover { border-color: var(--accent); color: var(--accent); }
+    .friend-badge { font-size: 0.66rem; color: var(--muted); background: var(--surface-2); padding: 1px 6px; border-radius: 5px; }
+    .friend-del-btn {
+      background: transparent; border: none; color: var(--muted); cursor: pointer; font-size: 0.9rem; line-height: 1; padding: 0 2px;
+    }
+    .friend-del-btn:hover { color: var(--red); }
+    .add-link-form { display: none; flex-wrap: wrap; gap: 8px; margin-top: 10px; }
+    .add-link-form.open { display: flex; }
+    .mini-input {
+      background: var(--bg); border: 1px solid var(--border); color: var(--text);
+      padding: 6px 10px; border-radius: 8px; font-size: 0.8rem;
+    }
+
+    /* PANEL 8: NOTICIAS */
+    .news-panel { background: var(--surface); border: 1px solid var(--border); border-radius: 14px; padding: 14px; }
+    .news-header { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 10px; margin-bottom: 12px; }
+    .news-title-group, .news-filters { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; }
+    .news-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; }
+    @media (max-width: 960px) { .news-grid { grid-template-columns: 1fr; } }
+    .news-card {
+      background: var(--bg); border: 1px solid var(--border); border-radius: 10px; padding: 12px;
+      text-decoration: none; color: var(--text); display: flex; flex-direction: column; justify-content: space-between; gap: 8px;
+    }
+    .news-card:hover { border-color: var(--accent); }
+    .news-meta { display: flex; justify-content: space-between; font-size: 0.7rem; color: var(--muted); }
+    .news-source { color: var(--accent); font-weight: 700; }
+    .news-headline { font-size: 0.84rem; font-weight: 600; line-height: 1.38; }
+    .news-link-hint { font-size: 0.72rem; color: var(--muted); }
+
+    /* PANEL 9: GLOSARIO */
+    .glossary-panel { background: var(--surface); border: 1px solid var(--border); border-radius: 14px; padding: 14px; }
+    .glossary-header { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 8px; margin-bottom: 12px; }
+    .glossary-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; }
+    @media (max-width: 960px) { .glossary-grid { grid-template-columns: 1fr; } }
+    .gloss-item { background: var(--bg); border: 1px solid var(--border); border-radius: 10px; padding: 10px 12px; }
+    .gloss-term { font-size: 0.82rem; font-weight: 700; color: var(--accent); margin-bottom: 4px; }
+    .gloss-desc { font-size: 0.76rem; color: var(--muted); line-height: 1.42; }
 
     footer {
       margin-top: 18px;
@@ -1510,6 +542,7 @@
       </div>
       <button type="button" id="manualRefreshBtn" class="master-toggle-btn" title="Actualizar cotizaciones 24h y referencia 7d ahora">↻ Actualizar</button>
       <button type="button" id="toggleAllSectionsBtn" class="master-toggle-btn" title="Contraer o expandir todos los bloques">Contraer todo</button>
+      <button type="button" id="resetOrderBtn" class="master-toggle-btn" title="Restaurar el orden original de los paneles">⇅ Restaurar orden</button>
     </div>
   </header>
 
@@ -1518,7 +551,7 @@
       <div>
         <div class="welcome-title">Bienvenido a Radar de Oportunidades Cripto</div>
         <p class="welcome-subtitle">
-          Un lugar para entusiastas, curiosos, traders y fanáticos… y, sobre todo, para quienes <span class="welcome-highlight">quieren empezar a aprender</span>.
+          Un lugar para entusiastas, curiosos, traders y fanáticos… y, sobre todo, para quienes <span class="welcome-highlight">quieren empezar a aprender</span>. Usa las flechas <strong>↑ ↓</strong> o arrastra <strong>⋮⋮</strong> en cada panel para ordenar tu vista.
         </p>
       </div>
       <button type="button" class="welcome-close" title="Ocultar bienvenida" aria-label="Ocultar bienvenida" onclick="document.getElementById('welcomeHero').style.display='none'">×</button>
@@ -1537,326 +570,394 @@
     <button type="button" id="retryErrorBtn" class="ticker-btn">Reintentar ahora</button>
   </div>
 
-  <!-- NOTIFICACIONES DE ENTRADA: BTC, BCH, LTC, ETH, SOL -->
-  <section id="sec-alerts" class="alerts-panel collapsible-section" aria-label="Notificaciones de señales de entrada para BTC, BCH, LTC, ETH y SOL">
-    <div class="alerts-header">
-      <div class="alerts-title">
-        <h2>Notificaciones de Entrada — BTC · BCH · LTC · ETH · SOL</h2>
-        <span id="notifPermBadge" class="tag amber">Permiso: pendiente</span>
-      </div>
+  <!-- CONTENEDOR DE PANELES REORDENABLES -->
+  <main id="dashboardPanels">
 
-      <div class="alerts-controls">
-        <button type="button" id="enableNotifBtn" class="ticker-btn active-toggle">Activar alertas</button>
-        <button type="button" id="toggleSoundBtn" class="ticker-btn active-toggle" title="Activar / Silenciar sonido">🔊 Sonido ON</button>
-        <button type="button" id="testNotifBtn" class="ticker-btn" title="Enviar notificación de prueba">🔔 Probar</button>
-        <div class="pill" style="padding:3px 8px;" title="Minutos mínimos entre alertas de la misma moneda">
-          <label for="cooldownInput">Pausa (min):</label>
-          <input id="cooldownInput" type="number" min="5" max="720" step="5" value="60" style="width:46px;" />
+    <!-- PANEL 1: NOTIFICACIONES DE ENTRADA -->
+    <section id="sec-alerts" class="alerts-panel collapsible-section reorderable-panel" data-panel-id="sec-alerts" aria-label="Notificaciones de señales de entrada para BTC, BCH, LTC, ETH y SOL">
+      <div class="alerts-header">
+        <div class="alerts-title">
+          <h2>Notificaciones de Entrada — BTC · BCH · LTC · ETH · SOL</h2>
+          <span id="notifPermBadge" class="tag amber">Permiso: pendiente</span>
         </div>
-        <button type="button" class="collapse-btn" data-target="sec-alerts" title="Contraer / Expandir sección">−</button>
-      </div>
-    </div>
 
-    <div class="alerts-grid collapsible-body">
-      <div>
-        <div class="watch-pills-bar" id="watchCoinsBar">
-          <span class="sub-status" style="margin-right:4px;">Vigilar:</span>
-        </div>
-        <p style="font-size:0.78rem; color:var(--muted); line-height:1.42;">
-          Se dispara aviso cuando una moneda vigilada entra en zona de entrada 24h (rezagada vs mercado y bajo el 35% de su rango diario, o caída 24h ≤ -3.5% bajo el 30% del rango). Si el precio cae al menos un <strong>2.0%</strong> extra respecto a la última alerta, avisa antes de cumplirse la pausa.
-        </p>
-      </div>
-
-      <div>
-        <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:6px;">
-          <span style="font-size:0.72rem; font-weight:700; text-transform:uppercase; color:var(--accent);">Historial de alertas</span>
-          <button type="button" id="clearAlertHistoryBtn" class="ticker-btn" style="padding:2px 6px; font-size:0.68rem;">Limpiar</button>
-        </div>
-        <div id="alertHistoryBox" class="alert-log-box">
-          <span class="sub-status">Aún no se han disparado señales de entrada en esta sesión.</span>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- PÁGINAS AMIGAS (EXCHANGES Y REFERENCIA) -->
-  <section id="sec-links" class="links-panel collapsible-section" aria-label="Páginas amigas de criptomonedas">
-    <div class="links-header">
-      <div class="links-title">
-        <h2>Páginas Amigas y Exchanges</h2>
-        <div class="guide-wrap">
-          <button type="button" class="guide-btn" aria-label="Explicación de páginas amigas">?</button>
-          <div class="guide-bubble">
-            <strong>Accesos externos:</strong> Abre en nueva pestaña recursos de Bitcoin, exchanges y portales de referencia. Puedes agregar enlaces personalizados y se guardarán en tu navegador.
+        <div class="alerts-controls">
+          <button type="button" id="enableNotifBtn" class="ticker-btn active-toggle">Activar alertas</button>
+          <button type="button" id="toggleSoundBtn" class="ticker-btn active-toggle" title="Activar / Silenciar sonido">🔊 Sonido ON</button>
+          <button type="button" id="testNotifBtn" class="ticker-btn" title="Enviar notificación de prueba">🔔 Probar</button>
+          <div class="pill" style="padding:3px 8px;" title="Minutos mínimos entre alertas de la misma moneda">
+            <label for="cooldownInput">Pausa (min):</label>
+            <input id="cooldownInput" type="number" min="5" max="720" step="5" value="60" style="width:46px;" />
           </div>
-        </div>
-      </div>
-      <div class="links-actions">
-        <button type="button" id="toggleAddLinkBtn" class="ticker-btn">+ Enlace</button>
-        <button type="button" class="collapse-btn" data-target="sec-links" title="Contraer / Expandir sección">−</button>
-      </div>
-    </div>
-
-    <div class="collapsible-body">
-      <div id="friendLinksRow" class="friend-links-row"></div>
-
-      <form id="addLinkForm" class="add-link-form" autocomplete="off">
-        <input id="customLinkName" class="mini-input" type="text" placeholder="Nombre (ej. Botcoin)" required maxlength="28" />
-        <input id="customLinkUrl" class="mini-input" type="url" placeholder="https://..." required style="min-width:220px;" />
-        <button type="submit" class="ticker-btn" style="color:var(--accent); border-color:var(--accent);">Guardar enlace</button>
-      </form>
-    </div>
-  </section>
-
-  <!-- CUADRO ROTATORIO DE INDICADORES ECONÓMICOS -->
-  <div id="sec-ticker" class="ticker-box collapsible-section" aria-label="Indicadores económicos en rotación">
-    <div class="ticker-controls">
-      <button id="togglePauseBtn" class="ticker-btn" title="Pausar / Reanudar rotación">II</button>
-      <button id="toggleDirBtn" class="ticker-btn" title="Cambiar sentido de rotación">⇄</button>
-      <div class="guide-wrap">
-        <button type="button" class="guide-btn" aria-label="Explicación de indicadores económicos">?</button>
-        <div class="guide-bubble">
-          <strong>Indicadores económicos:</strong> Muestran referencias de tipo de cambio (USD/CLP, EUR/CLP, GBP/USD, USD/JPY), UF de referencia e índices bursátiles globales.
-        </div>
-      </div>
-      <span class="ticker-collapsed-label">Indicadores Económicos Globales (contraído)</span>
-    </div>
-    <div class="ticker-viewport collapsible-body">
-      <div id="econTrack" class="ticker-track"></div>
-    </div>
-    <button type="button" class="collapse-btn" data-target="sec-ticker" title="Contraer / Expandir sección">−</button>
-  </div>
-
-  <!-- CARRUSEL ROTATORIO DE GRÁFICOS (SUBIDAS Y BAJADAS DEL DÍA) -->
-  <section id="sec-charts" class="chart-rotator-panel collapsible-section" aria-label="Gráficos rotatorios de subidas y bajadas del día">
-    <div class="chart-rotator-header">
-      <div class="chart-rotator-title">
-        <h2>Gráficos del Día — Mayores Subidas y Bajadas (24h)</h2>
-        <div class="guide-wrap">
-          <button type="button" class="guide-btn" aria-label="Explicación del carrusel de gráficos">?</button>
-          <div class="guide-bubble">
-            <strong>Rotación automática:</strong> Muestra la trayectoria estimada de 24h entre el mínimo y máximo diarios de las monedas con mayor variación positiva y negativa del día, incluyendo a BTC. Pasa el cursor o pulsa II para pausar.
+          <div class="reorder-controls">
+            <span class="drag-handle" title="Arrastrar para reordenar panel">⋮⋮</span>
+            <button type="button" class="move-btn move-up" title="Subir panel">↑</button>
+            <button type="button" class="move-btn move-down" title="Bajar panel">↓</button>
           </div>
+          <button type="button" class="collapse-btn" data-target="sec-alerts" title="Contraer / Expandir sección">−</button>
         </div>
-        <span id="chartCounterLabel" class="sub-status">Rotando cada 5s</span>
       </div>
 
-      <div class="chart-rotator-controls">
-        <button type="button" id="prevChartBtn" class="ticker-btn" title="Gráfico anterior">◀</button>
-        <button type="button" id="toggleChartAutoBtn" class="ticker-btn" title="Pausar / Reanudar rotación de gráficos">II</button>
-        <button type="button" id="nextChartBtn" class="ticker-btn" title="Gráfico siguiente">▶</button>
-        <button type="button" class="collapse-btn" data-target="sec-charts" title="Contraer / Expandir sección">−</button>
-      </div>
-    </div>
-
-    <div id="chartStage" class="chart-stage collapsible-body">
-      <div class="chart-canvas-box">
-        <span class="sub-status">Cargando gráficos de subidas y bajadas del día...</span>
-      </div>
-      <div class="chart-side-summary">
-        <span class="sub-status">Esperando datos de mercado...</span>
-      </div>
-    </div>
-  </section>
-
-  <!-- PANEL AUTOMÁTICO DE SEÑALES POR REGLA 24H + CONTEXTO 7D (BTC SIEMPRE PRESENTE) -->
-  <section class="decisions-grid" aria-label="Señales automáticas basadas en reglas de 24 horas y contexto de 7 días">
-    <!-- ÍTEM 1: COMPRA -->
-    <div id="sec-buy" class="decision-col collapsible-section">
-      <div class="col-header">
+      <div class="alerts-grid collapsible-body">
         <div>
-          <h2 class="col-title buy">1. Señales de Entrada (24h + Ref. 7d)</h2>
-          <div class="col-sub">Activos rezagados en 24h contrastados con su semana</div>
+          <div class="watch-pills-bar" id="watchCoinsBar">
+            <span class="sub-status" style="margin-right:4px;">Vigilar:</span>
+          </div>
+          <p style="font-size:0.78rem; color:var(--muted); line-height:1.42;">
+            Se dispara aviso cuando una moneda vigilada entra en zona de entrada 24h (rezagada vs mercado y bajo el 35% de su rango diario, o caída 24h ≤ -3.5% bajo el 30% del rango). Si el precio cae al menos un <strong>2.0%</strong> extra respecto a la última alerta, avisa antes de cumplirse la pausa.
+          </p>
         </div>
-        <div class="col-actions">
+
+        <div>
+          <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:6px;">
+            <span style="font-size:0.72rem; font-weight:700; text-transform:uppercase; color:var(--accent);">Historial de alertas</span>
+            <button type="button" id="clearAlertHistoryBtn" class="ticker-btn" style="padding:2px 6px; font-size:0.68rem;">Limpiar</button>
+          </div>
+          <div id="alertHistoryBox" class="alert-log-box">
+            <span class="sub-status">Aún no se han disparado señales de entrada en esta sesión.</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- PANEL 2: CARRUSEL ROTATORIO DE GRÁFICOS (SUBIDAS Y BAJADAS DEL DÍA) -->
+    <section id="sec-charts" class="chart-rotator-panel collapsible-section reorderable-panel" data-panel-id="sec-charts" aria-label="Gráficos rotatorios de subidas y bajadas del día">
+      <div class="chart-rotator-header">
+        <div class="chart-rotator-title">
+          <h2>Gráficos del Día — Mayores Subidas y Bajadas (24h)</h2>
           <div class="guide-wrap">
-            <button type="button" class="guide-btn" aria-label="Explicación de señales de entrada">?</button>
-            <div class="guide-bubble right-align">
-              <strong>¿Qué mide este bloque?</strong> Identifica monedas rezagadas en 24 horas y muestra su variación acumulada a 7 días (CoinGecko) para distinguir un retroceso dentro de una semana positiva de una caída semanal prolongada.
+            <button type="button" class="guide-btn" aria-label="Explicación del carrusel de gráficos">?</button>
+            <div class="guide-bubble">
+              <strong>Rotación automática:</strong> Muestra la trayectoria estimada de 24h entre el mínimo y máximo diarios de las monedas con mayor variación positiva y negativa del día, incluyendo a BTC. Pasa el cursor o pulsa II para pausar.
             </div>
           </div>
-          <button type="button" class="collapse-btn" data-target="sec-buy" title="Contraer / Expandir sección">−</button>
+          <span id="chartCounterLabel" class="sub-status">Rotando cada 5s</span>
         </div>
-      </div>
-      <div class="collapsible-body">
-        <div id="buyPlainAlert"></div>
-        <div id="buyList" style="display:flex; flex-direction:column; gap:10px;">
-          <div class="opp-card"><span class="opp-reason">Esperando lectura de precios 24h y referencia 7d...</span></div>
-        </div>
-      </div>
-    </div>
 
-    <!-- ÍTEM 2: SALIDA -->
-    <div id="sec-sell" class="decision-col collapsible-section">
-      <div class="col-header">
-        <div>
-          <h2 class="col-title sell">2. Señales de Salida (24h + Ref. 7d)</h2>
-          <div class="col-sub">Activos en techo diario (24h) y su acumulado semanal</div>
+        <div class="chart-rotator-controls">
+          <button type="button" id="prevChartBtn" class="ticker-btn" title="Gráfico anterior">◀</button>
+          <button type="button" id="toggleChartAutoBtn" class="ticker-btn" title="Pausar / Reanudar rotación de gráficos">II</button>
+          <button type="button" id="nextChartBtn" class="ticker-btn" title="Gráfico siguiente">▶</button>
+          <div class="reorder-controls">
+            <span class="drag-handle" title="Arrastrar para reordenar panel">⋮⋮</span>
+            <button type="button" class="move-btn move-up" title="Subir panel">↑</button>
+            <button type="button" class="move-btn move-down" title="Bajar panel">↓</button>
+          </div>
+          <button type="button" class="collapse-btn" data-target="sec-charts" title="Contraer / Expandir sección">−</button>
         </div>
-        <div class="col-actions">
-          <div class="guide-wrap">
-            <button type="button" class="guide-btn" aria-label="Explicación de señales de salida">?</button>
-            <div class="guide-bubble right-align">
-              <strong>¿Qué mide este bloque?</strong> Destaca monedas con fuerte subida diaria o ubicadas cerca de su máximo de 24 horas, acompañadas del rendimiento de 7 días para contextualizar si se trata de un rebote puntual o una racha semanal.
+      </div>
+
+      <div id="chartStage" class="chart-stage collapsible-body">
+        <div class="chart-canvas-box">
+          <span class="sub-status">Cargando gráficos de subidas y bajadas del día...</span>
+        </div>
+        <div class="chart-side-summary">
+          <span class="sub-status">Esperando datos de mercado...</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- PANEL 3: SEÑALES POR REGLA 24H + CONTEXTO 7D (3 COLUMNAS) -->
+    <section id="sec-signals-group" class="signals-group-wrapper collapsible-section reorderable-panel" data-panel-id="sec-signals-group" aria-label="Señales automáticas basadas en reglas de 24 horas y contexto de 7 días">
+      <div class="signals-group-header">
+        <div style="display:flex; align-items:center; gap:8px; flex-wrap:wrap;">
+          <h2 style="text-transform:uppercase; color:var(--text);">Panel de Señales (Entrada · Salida · Rotación)</h2>
+          <span class="sub-status">Reglas 24h + Ref. 7d con seguimiento BTC</span>
+        </div>
+        <div style="display:flex; align-items:center; gap:6px;">
+          <div class="reorder-controls">
+            <span class="drag-handle" title="Arrastrar para reordenar panel">⋮⋮</span>
+            <button type="button" class="move-btn move-up" title="Subir panel">↑</button>
+            <button type="button" class="move-btn move-down" title="Bajar panel">↓</button>
+          </div>
+          <button type="button" class="collapse-btn" data-target="sec-signals-group" title="Contraer / Expandir bloque completo">−</button>
+        </div>
+      </div>
+
+      <div class="decisions-grid collapsible-body">
+        <!-- ÍTEM 1: COMPRA -->
+        <div id="sec-buy" class="decision-col collapsible-section">
+          <div class="col-header">
+            <div>
+              <h2 class="col-title buy">1. Señales de Entrada (24h + Ref. 7d)</h2>
+              <div class="col-sub">Activos rezagados en 24h contrastados con su semana</div>
+            </div>
+            <div class="col-actions">
+              <div class="guide-wrap">
+                <button type="button" class="guide-btn" aria-label="Explicación de señales de entrada">?</button>
+                <div class="guide-bubble right-align">
+                  <strong>¿Qué mide este bloque?</strong> Identifica monedas rezagadas en 24 horas y muestra su variación acumulada a 7 días (CoinGecko) para distinguir un retroceso dentro de una semana positiva de una caída semanal prolongada.
+                </div>
+              </div>
+              <button type="button" class="collapse-btn" data-target="sec-buy" title="Contraer / Expandir columna">−</button>
             </div>
           </div>
-          <button type="button" class="collapse-btn" data-target="sec-sell" title="Contraer / Expandir sección">−</button>
-        </div>
-      </div>
-      <div class="collapsible-body">
-        <div id="sellPlainAlert"></div>
-        <div id="sellList" style="display:flex; flex-direction:column; gap:10px;">
-          <div class="opp-card"><span class="opp-reason">Esperando lectura de precios 24h y referencia 7d...</span></div>
-        </div>
-      </div>
-    </div>
-
-    <!-- ÍTEM 3: ROTACIÓN -->
-    <div id="sec-swap" class="decision-col collapsible-section">
-      <div class="col-header">
-        <div>
-          <h2 class="col-title swap">3. Brecha de Rotación (Regla 24h)</h2>
-          <div class="col-sub">Diferencia 24h entre A y B descontando doble comisión</div>
-        </div>
-        <div class="col-actions">
-          <div class="guide-wrap">
-            <button type="button" class="guide-btn" aria-label="Explicación de brecha de rotación">?</button>
-            <div class="guide-bubble right-align">
-              <strong>¿Qué mide este bloque?</strong> Calcula la diferencia porcentual en 24 horas entre dos criptomonedas menos dos veces la comisión configurada, mostrando también la variación a 7 días de ambas monedas como contexto.
+          <div class="collapsible-body">
+            <div id="buyPlainAlert"></div>
+            <div id="buyList" style="display:flex; flex-direction:column; gap:10px;">
+              <div class="opp-card"><span class="opp-reason">Esperando lectura de precios 24h y referencia 7d...</span></div>
             </div>
           </div>
-          <button type="button" class="collapse-btn" data-target="sec-swap" title="Contraer / Expandir sección">−</button>
+        </div>
+
+        <!-- ÍTEM 2: SALIDA -->
+        <div id="sec-sell" class="decision-col collapsible-section">
+          <div class="col-header">
+            <div>
+              <h2 class="col-title sell">2. Señales de Salida (24h + Ref. 7d)</h2>
+              <div class="col-sub">Activos en techo diario (24h) y su acumulado semanal</div>
+            </div>
+            <div class="col-actions">
+              <div class="guide-wrap">
+                <button type="button" class="guide-btn" aria-label="Explicación de señales de salida">?</button>
+                <div class="guide-bubble right-align">
+                  <strong>¿Qué mide este bloque?</strong> Destaca monedas con fuerte subida diaria o ubicadas cerca de su máximo de 24 horas, acompañadas del rendimiento de 7 días para contextualizar si se trata de un rebote puntual o una racha semanal.
+                </div>
+              </div>
+              <button type="button" class="collapse-btn" data-target="sec-sell" title="Contraer / Expandir columna">−</button>
+            </div>
+          </div>
+          <div class="collapsible-body">
+            <div id="sellPlainAlert"></div>
+            <div id="sellList" style="display:flex; flex-direction:column; gap:10px;">
+              <div class="opp-card"><span class="opp-reason">Esperando lectura de precios 24h y referencia 7d...</span></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- ÍTEM 3: ROTACIÓN -->
+        <div id="sec-swap" class="decision-col collapsible-section">
+          <div class="col-header">
+            <div>
+              <h2 class="col-title swap">3. Brecha de Rotación (Regla 24h)</h2>
+              <div class="col-sub">Diferencia 24h entre A y B descontando doble comisión</div>
+            </div>
+            <div class="col-actions">
+              <div class="guide-wrap">
+                <button type="button" class="guide-btn" aria-label="Explicación de brecha de rotación">?</button>
+                <div class="guide-bubble right-align">
+                  <strong>¿Qué mide este bloque?</strong> Calcula la diferencia porcentual en 24 horas entre dos criptomonedas menos dos veces la comisión configurada, mostrando también la variación a 7 días de ambas monedas como contexto.
+                </div>
+              </div>
+              <button type="button" class="collapse-btn" data-target="sec-swap" title="Contraer / Expandir columna">−</button>
+            </div>
+          </div>
+          <div class="collapsible-body">
+            <div id="swapPlainAlert"></div>
+            <div id="swapList" style="display:flex; flex-direction:column; gap:10px;">
+              <div class="opp-card"><span class="opp-reason">Esperando datos para calcular diferencias de 24h...</span></div>
+            </div>
+          </div>
         </div>
       </div>
+    </section>
+
+    <!-- PANEL 4: RESUMEN MÓVIL AUTO-DESLIZANTE -->
+    <section id="sec-mobile" class="mobile-monitor-panel collapsible-section reorderable-panel" data-panel-id="sec-mobile" aria-label="Resumen móvil auto-deslizante de criptomonedas">
+      <div class="mobile-monitor-header">
+        <div class="mobile-monitor-title">
+          <h2>Resumen Móvil (Auto-Deslizante)</h2>
+        </div>
+        <div style="display:flex; gap:6px; align-items:center;">
+          <button id="toggleMobileSlideBtn" class="ticker-btn" title="Pausar / Reanudar deslizamiento">II</button>
+          <div class="reorder-controls">
+            <span class="drag-handle" title="Arrastrar para reordenar panel">⋮⋮</span>
+            <button type="button" class="move-btn move-up" title="Subir panel">↑</button>
+            <button type="button" class="move-btn move-down" title="Bajar panel">↓</button>
+          </div>
+          <button type="button" class="collapse-btn" data-target="sec-mobile" title="Contraer / Expandir sección">−</button>
+        </div>
+      </div>
+      <div id="mobileCarousel" class="mobile-carousel collapsible-body"></div>
+    </section>
+
+    <!-- PANEL 5: TABLA DE CONSULTA RÁPIDA -->
+    <section id="sec-monitor" class="monitor-section collapsible-section reorderable-panel" data-panel-id="sec-monitor" aria-label="Monitor completo de criptomonedas">
+      <div class="section-bar">
+        <div class="section-title">
+          <h2>Monitor Completo de Criptomonedas</h2>
+          <div class="guide-wrap">
+            <button type="button" class="guide-btn" aria-label="Explicación de la tabla de criptomonedas">?</button>
+            <div class="guide-bubble">
+              <strong>Tabla de consulta:</strong> Muestra precio en USD, estimación en CLP (Precio USD × USD/CLP), variación en 24h, variación acumulada a 7 días (CoinGecko), posición en rango 24h, fuerza relativa y señal por regla.
+            </div>
+          </div>
+        </div>
+        <div style="display:flex; align-items:center; gap:8px; flex-wrap:wrap;">
+          <input id="searchInput" class="search-input" type="text" aria-label="Filtrar criptomoneda" placeholder="Filtrar cripto (ej. BTC, ETH, SOL)..." />
+          <div class="reorder-controls">
+            <span class="drag-handle" title="Arrastrar para reordenar panel">⋮⋮</span>
+            <button type="button" class="move-btn move-up" title="Subir panel">↑</button>
+            <button type="button" class="move-btn move-down" title="Bajar panel">↓</button>
+          </div>
+          <button type="button" class="collapse-btn" data-target="sec-monitor" title="Contraer / Expandir sección">−</button>
+        </div>
+      </div>
+
       <div class="collapsible-body">
-        <div id="swapPlainAlert"></div>
-        <div id="swapList" style="display:flex; flex-direction:column; gap:10px;">
-          <div class="opp-card"><span class="opp-reason">Esperando datos para calcular diferencias de 24h...</span></div>
+        <div id="sourceFormulaNote" class="source-note">
+          Metodología: Precio Global (USD) y Var. 24h desde Binance spot (respaldo CoinGecko) • Var. 7d desde CoinGecko (cada 5m) • Precio Est. (CLP) = Precio USD × USD/CLP.
+        </div>
+
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th data-sort="symbol">Cripto</th>
+                <th class="num" data-sort="clp">Precio Est. (CLP)</th>
+                <th class="num" data-sort="usd">Precio Global (USD)</th>
+                <th class="num" data-sort="var24">Var. 24h %</th>
+                <th class="num" data-sort="var7d">Var. 7d %</th>
+                <th class="num" data-sort="posRange">Posición Rango 24h</th>
+                <th class="num" data-sort="relMarket">Fuerza vs Mercado</th>
+                <th>Señal por Regla 24h</th>
+              </tr>
+            </thead>
+            <tbody id="marketBody">
+              <tr><td colspan="8" style="text-align:center; color: var(--muted); padding: 24px;">Esperando lectura inicial de cotizaciones...</td></tr>
+            </tbody>
+          </table>
         </div>
       </div>
-    </div>
-  </section>
+    </section>
 
-  <!-- CUADRO DE NOTICIAS CRIPTO DIARIAS EN ESPAÑOL -->
-  <section id="sec-news" class="news-panel collapsible-section" aria-label="Noticias cripto diarias en español">
-    <div class="news-header">
-      <div class="news-title-group">
-        <h2 class="news-title">Pulso Informativo Cripto (ES)</h2>
+    <!-- PANEL 6: INDICADORES ECONÓMICOS -->
+    <div id="sec-ticker" class="ticker-box collapsible-section reorderable-panel" data-panel-id="sec-ticker" aria-label="Indicadores económicos en rotación">
+      <div class="ticker-controls">
+        <button id="togglePauseBtn" class="ticker-btn" title="Pausar / Reanudar rotación">II</button>
+        <button id="toggleDirBtn" class="ticker-btn" title="Cambiar sentido de rotación">⇄</button>
         <div class="guide-wrap">
-          <button type="button" class="guide-btn" aria-label="Explicación de noticias">?</button>
+          <button type="button" class="guide-btn" aria-label="Explicación de indicadores económicos">?</button>
           <div class="guide-bubble">
-            <strong>Noticias del día:</strong> Titulares recientes de Cointelegraph en Español, CoinDesk y Decrypt (traducidos automáticamente al español cuando vienen en inglés).
+            <strong>Indicadores económicos:</strong> Muestran referencias de tipo de cambio (USD/CLP, EUR/CLP, GBP/USD, USD/JPY), UF de referencia e índices bursátiles globales.
           </div>
         </div>
-        <span id="newsStatus" class="sub-status">Sincronizando titulares...</span>
+        <span class="ticker-collapsed-label">Indicadores Económicos Globales (contraído)</span>
       </div>
-      <div class="news-filters">
-        <button class="news-filter-btn active" data-source="ALL">Todas</button>
-        <button class="news-filter-btn" data-source="Cointelegraph ES">Cointelegraph ES</button>
-        <button class="news-filter-btn" data-source="CoinDesk">CoinDesk</button>
-        <button class="news-filter-btn" data-source="Decrypt">Decrypt</button>
-        <button id="refreshNewsBtn" class="ticker-btn" title="Actualizar noticias ahora">↻</button>
-        <button type="button" class="collapse-btn" data-target="sec-news" title="Contraer / Expandir sección">−</button>
+      <div class="ticker-viewport collapsible-body">
+        <div id="econTrack" class="ticker-track"></div>
+      </div>
+      <div style="display:flex; align-items:center; gap:6px;">
+        <div class="reorder-controls">
+          <span class="drag-handle" title="Arrastrar para reordenar panel">⋮⋮</span>
+          <button type="button" class="move-btn move-up" title="Subir panel">↑</button>
+          <button type="button" class="move-btn move-down" title="Bajar panel">↓</button>
+        </div>
+        <button type="button" class="collapse-btn" data-target="sec-ticker" title="Contraer / Expandir sección">−</button>
       </div>
     </div>
-    <div id="newsGrid" class="news-grid collapsible-body">
-      <div class="news-card"><span class="news-headline">Consultando feeds RSS de medios cripto...</span></div>
-    </div>
-  </section>
 
-  <!-- GLOSARIO EN PALABRAS SIMPLES -->
-  <section id="sec-glossary" class="glossary-panel collapsible-section" aria-label="Glosario de términos en palabras simples">
-    <div class="glossary-header">
-      <div style="display:flex; align-items:center; gap:8px; flex-wrap:wrap;">
-        <h2 class="glossary-title">Glosario en Palabras Simples (Sin Tecnicismos)</h2>
-        <span class="sub-status">Guía rápida para entender las señales de 24h y 7d</span>
-      </div>
-      <button type="button" class="collapse-btn" data-target="sec-glossary" title="Contraer / Expandir sección">−</button>
-    </div>
-    <div class="glossary-grid collapsible-body">
-      <div class="gloss-item">
-        <div class="gloss-term">Var. 24h % vs Var. 7d %</div>
-        <div class="gloss-desc"><strong>Var. 24h</strong> muestra el cambio del último día; <strong>Var. 7d</strong> (CoinGecko) muestra el acumulado de los últimos 7 días. Revisar ambos ayuda a ver si una caída diaria ocurre dentro de una semana alcista o dentro de una tendencia semanal bajista.</div>
-      </div>
-      <div class="gloss-item">
-        <div class="gloss-term">Posible rebote / Rezagada</div>
-        <div class="gloss-desc"><strong>Rezagada</strong> es una moneda que en 24 horas rindió menos que el promedio. Hablar de <strong>posible rebote</strong> es solo una hipótesis: un activo rezagado podría recuperarse o continuar bajando.</div>
-      </div>
-      <div class="gloss-item">
-        <div class="gloss-term">Sobreventa / Escalonar</div>
-        <div class="gloss-desc"><strong>Sobreventa</strong> (en esta regla de 24h) indica una caída marcada en el día. <strong>Escalonar</strong> significa dividir un eventual aporte en partes en vez de hacerlo de una sola vez, sabiendo que el precio podría seguir bajando.</div>
-      </div>
-      <div class="gloss-item">
-        <div class="gloss-term">Posición Rango 24h (%)</div>
-        <div class="gloss-desc">Muestra dónde se ubica el precio actual entre el mínimo y el máximo de las últimas 24 horas. <strong>0%</strong> equivale al mínimo diario registrado y <strong>100%</strong> al máximo diario registrado.</div>
-      </div>
-      <div class="gloss-item">
-        <div class="gloss-term">Fuerza vs Mercado (24h)</div>
-        <div class="gloss-desc">Es la variación en 24 horas de la moneda menos el promedio de variación en 24 horas de las demás criptomonedas volátiles de la lista.</div>
-      </div>
-      <div class="gloss-item">
-        <div class="gloss-term">Rotación y Doble Comisión</div>
-        <div class="gloss-desc">Consiste en cambiar una moneda por otra. Como se realizan dos operaciones, el cálculo descuenta <strong>dos veces la comisión</strong> configurada arriba para mostrar la diferencia neta estimada en 24h.</div>
-      </div>
-    </div>
-  </section>
-
-  <!-- RESUMEN MÓVIL AUTO-DESLIZANTE DEL MONITOR (CELULARES) -->
-  <section id="sec-mobile" class="mobile-monitor-panel collapsible-section" aria-label="Resumen móvil auto-deslizante de criptomonedas">
-    <div class="mobile-monitor-header">
-      <div class="mobile-monitor-title">
-        <h2>Resumen Móvil (Auto-Deslizante)</h2>
-      </div>
-      <div style="display:flex; gap:6px; align-items:center;">
-        <button id="toggleMobileSlideBtn" class="ticker-btn" title="Pausar / Reanudar deslizamiento">II</button>
-        <button type="button" class="collapse-btn" data-target="sec-mobile" title="Contraer / Expandir sección">−</button>
-      </div>
-    </div>
-    <div id="mobileCarousel" class="mobile-carousel collapsible-body"></div>
-  </section>
-
-  <!-- TABLA DE CONSULTA RÁPIDA -->
-  <section id="sec-monitor" class="monitor-section collapsible-section" aria-label="Monitor completo de criptomonedas">
-    <div class="section-bar">
-      <div class="section-title">
-        <h2>Monitor Completo de Criptomonedas</h2>
-        <div class="guide-wrap">
-          <button type="button" class="guide-btn" aria-label="Explicación de la tabla de criptomonedas">?</button>
-          <div class="guide-bubble">
-            <strong>Tabla de consulta:</strong> Muestra precio en USD, estimación en CLP (Precio USD × USD/CLP), variación en 24h, variación acumulada a 7 días (CoinGecko), posición en rango 24h, fuerza relativa y señal por regla.
+    <!-- PANEL 7: PÁGINAS AMIGAS -->
+    <section id="sec-links" class="links-panel collapsible-section reorderable-panel" data-panel-id="sec-links" aria-label="Páginas amigas de criptomonedas">
+      <div class="links-header">
+        <div class="links-title">
+          <h2>Páginas Amigas y Exchanges</h2>
+          <div class="guide-wrap">
+            <button type="button" class="guide-btn" aria-label="Explicación de páginas amigas">?</button>
+            <div class="guide-bubble">
+              <strong>Accesos externos:</strong> Abre en nueva pestaña recursos de Bitcoin, exchanges y portales de referencia. Puedes agregar enlaces personalizados y se guardarán en tu navegador.
+            </div>
           </div>
         </div>
+        <div class="links-actions">
+          <button type="button" id="toggleAddLinkBtn" class="ticker-btn">+ Enlace</button>
+          <div class="reorder-controls">
+            <span class="drag-handle" title="Arrastrar para reordenar panel">⋮⋮</span>
+            <button type="button" class="move-btn move-up" title="Subir panel">↑</button>
+            <button type="button" class="move-btn move-down" title="Bajar panel">↓</button>
+          </div>
+          <button type="button" class="collapse-btn" data-target="sec-links" title="Contraer / Expandir sección">−</button>
+        </div>
       </div>
-      <div style="display:flex; align-items:center; gap:8px;">
-        <input id="searchInput" class="search-input" type="text" aria-label="Filtrar criptomoneda" placeholder="Filtrar cripto (ej. BTC, ETH, SOL)..." />
-        <button type="button" class="collapse-btn" data-target="sec-monitor" title="Contraer / Expandir sección">−</button>
+
+      <div class="collapsible-body">
+        <div id="friendLinksRow" class="friend-links-row"></div>
+
+        <form id="addLinkForm" class="add-link-form" autocomplete="off">
+          <input id="customLinkName" class="mini-input" type="text" placeholder="Nombre (ej. Botcoin)" required maxlength="28" />
+          <input id="customLinkUrl" class="mini-input" type="url" placeholder="https://..." required style="min-width:220px;" />
+          <button type="submit" class="ticker-btn" style="color:var(--accent); border-color:var(--accent);">Guardar enlace</button>
+        </form>
       </div>
-    </div>
+    </section>
 
-    <div id="sourceFormulaNote" class="source-note">
-      Metodología: Precio Global (USD) y Var. 24h desde Binance spot (respaldo CoinGecko) • Var. 7d desde CoinGecko (cada 5m) • Precio Est. (CLP) = Precio USD × USD/CLP.
-    </div>
+    <!-- PANEL 8: NOTICIAS CRIPTO DIARIAS EN ESPAÑOL -->
+    <section id="sec-news" class="news-panel collapsible-section reorderable-panel" data-panel-id="sec-news" aria-label="Noticias cripto diarias en español">
+      <div class="news-header">
+        <div class="news-title-group">
+          <h2 class="news-title">Pulso Informativo Cripto (ES)</h2>
+          <div class="guide-wrap">
+            <button type="button" class="guide-btn" aria-label="Explicación de noticias">?</button>
+            <div class="guide-bubble">
+              <strong>Noticias del día:</strong> Titulares recientes de Cointelegraph en Español, CoinDesk y Decrypt (traducidos automáticamente al español cuando vienen en inglés).
+            </div>
+          </div>
+          <span id="newsStatus" class="sub-status">Sincronizando titulares...</span>
+        </div>
+        <div class="news-filters">
+          <button class="news-filter-btn active" data-source="ALL">Todas</button>
+          <button class="news-filter-btn" data-source="Cointelegraph ES">Cointelegraph ES</button>
+          <button class="news-filter-btn" data-source="CoinDesk">CoinDesk</button>
+          <button class="news-filter-btn" data-source="Decrypt">Decrypt</button>
+          <button id="refreshNewsBtn" class="ticker-btn" title="Actualizar noticias ahora">↻</button>
+          <div class="reorder-controls">
+            <span class="drag-handle" title="Arrastrar para reordenar panel">⋮⋮</span>
+            <button type="button" class="move-btn move-up" title="Subir panel">↑</button>
+            <button type="button" class="move-btn move-down" title="Bajar panel">↓</button>
+          </div>
+          <button type="button" class="collapse-btn" data-target="sec-news" title="Contraer / Expandir sección">−</button>
+        </div>
+      </div>
+      <div id="newsGrid" class="news-grid collapsible-body">
+        <div class="news-card"><span class="news-headline">Consultando feeds RSS de medios cripto...</span></div>
+      </div>
+    </section>
 
-    <div class="table-wrap collapsible-body">
-      <table>
-        <thead>
-          <tr>
-            <th data-sort="symbol">Cripto</th>
-            <th class="num" data-sort="clp">Precio Est. (CLP)</th>
-            <th class="num" data-sort="usd">Precio Global (USD)</th>
-            <th class="num" data-sort="var24">Var. 24h %</th>
-            <th class="num" data-sort="var7d">Var. 7d %</th>
-            <th class="num" data-sort="posRange">Posición Rango 24h</th>
-            <th class="num" data-sort="relMarket">Fuerza vs Mercado</th>
-            <th>Señal por Regla 24h</th>
-          </tr>
-        </thead>
-        <tbody id="marketBody">
-          <tr><td colspan="8" style="text-align:center; color: var(--muted); padding: 24px;">Esperando lectura inicial de cotizaciones...</td></tr>
-        </tbody>
-      </table>
-    </div>
-  </section>
+    <!-- PANEL 9: GLOSARIO EN PALABRAS SIMPLES -->
+    <section id="sec-glossary" class="glossary-panel collapsible-section reorderable-panel" data-panel-id="sec-glossary" aria-label="Glosario de términos en palabras simples">
+      <div class="glossary-header">
+        <div style="display:flex; align-items:center; gap:8px; flex-wrap:wrap;">
+          <h2 class="glossary-title">Glosario en Palabras Simples (Sin Tecnicismos)</h2>
+          <span class="sub-status">Guía rápida para entender las señales de 24h y 7d</span>
+        </div>
+        <div style="display:flex; align-items:center; gap:6px;">
+          <div class="reorder-controls">
+            <span class="drag-handle" title="Arrastrar para reordenar panel">⋮⋮</span>
+            <button type="button" class="move-btn move-up" title="Subir panel">↑</button>
+            <button type="button" class="move-btn move-down" title="Bajar panel">↓</button>
+          </div>
+          <button type="button" class="collapse-btn" data-target="sec-glossary" title="Contraer / Expandir sección">−</button>
+        </div>
+      </div>
+      <div class="glossary-grid collapsible-body">
+        <div class="gloss-item">
+          <div class="gloss-term">Var. 24h % vs Var. 7d %</div>
+          <div class="gloss-desc"><strong>Var. 24h</strong> muestra el cambio del último día; <strong>Var. 7d</strong> (CoinGecko) muestra el acumulado de los últimos 7 días. Revisar ambos ayuda a ver si una caída diaria ocurre dentro de una semana alcista o dentro de una tendencia semanal bajista.</div>
+        </div>
+        <div class="gloss-item">
+          <div class="gloss-term">Posible rebote / Rezagada</div>
+          <div class="gloss-desc"><strong>Rezagada</strong> es una moneda que en 24 horas rindió menos que el promedio. Hablar de <strong>posible rebote</strong> es solo una hipótesis: un activo rezagado podría recuperarse o continuar bajando.</div>
+        </div>
+        <div class="gloss-item">
+          <div class="gloss-term">Sobreventa / Escalonar</div>
+          <div class="gloss-desc"><strong>Sobreventa</strong> (en esta regla de 24h) indica una caída marcada en el día. <strong>Escalonar</strong> significa dividir un eventual aporte en partes en vez de hacerlo de una sola vez, sabiendo que el precio podría seguir bajando.</div>
+        </div>
+        <div class="gloss-item">
+          <div class="gloss-term">Posición Rango 24h (%)</div>
+          <div class="gloss-desc">Muestra dónde se ubica el precio actual entre el mínimo y el máximo de las últimas 24 horas. <strong>0%</strong> equivale al mínimo diario registrado y <strong>100%</strong> al máximo diario registrado.</div>
+        </div>
+        <div class="gloss-item">
+          <div class="gloss-term">Fuerza vs Mercado (24h)</div>
+          <div class="gloss-desc">Es la variación en 24 horas de la moneda menos el promedio de variación en 24 horas de las demás criptomonedas volátiles de la lista.</div>
+        </div>
+        <div class="gloss-item">
+          <div class="gloss-term">Rotación y Doble Comisión</div>
+          <div class="gloss-desc">Consiste en cambiar una moneda por otra. Como se realizan dos operaciones, el cálculo descuenta <strong>dos veces la comisión</strong> configurada arriba para mostrar la diferencia neta estimada en 24h.</div>
+        </div>
+      </div>
+    </section>
+
+  </main>
 
   <footer>
     Radar Cripto informativo • Precios 24h cada 20s • Referencia semanal 7d (CoinGecko) cada 5m con caché local.<br/>
@@ -1864,6 +965,157 @@
   </footer>
 
   <script>
+    // =========================================================================
+    // REORDENAMIENTO PERSONALIZADO DE PANELES (FLECHAS ↑ ↓ + DRAG & DROP)
+    // =========================================================================
+    const PANEL_ORDER_KEY = 'radar_panel_order_v1';
+    const DEFAULT_PANEL_ORDER = [
+      'sec-alerts',
+      'sec-charts',
+      'sec-signals-group',
+      'sec-mobile',
+      'sec-monitor',
+      'sec-ticker',
+      'sec-links',
+      'sec-news',
+      'sec-glossary'
+    ];
+
+    const panelsContainer = document.getElementById('dashboardPanels');
+
+    function getCurrentPanelOrder() {
+      return Array.from(panelsContainer.querySelectorAll(':scope > .reorderable-panel'))
+        .map(el => el.dataset.panelId);
+    }
+
+    function savePanelOrder() {
+      localStorage.setItem(PANEL_ORDER_KEY, JSON.stringify(getCurrentPanelOrder()));
+    }
+
+    function refreshMoveButtonsState() {
+      const panels = Array.from(panelsContainer.querySelectorAll(':scope > .reorderable-panel'));
+      panels.forEach((panel, idx) => {
+        const upBtn = panel.querySelector('.move-up');
+        const downBtn = panel.querySelector('.move-down');
+        if (upBtn) upBtn.disabled = (idx === 0);
+        if (downBtn) downBtn.disabled = (idx === panels.length - 1);
+      });
+    }
+
+    function applySavedPanelOrder(orderList) {
+      if (!Array.isArray(orderList) || !orderList.length) return;
+      const map = {};
+      Array.from(panelsContainer.querySelectorAll(':scope > .reorderable-panel')).forEach(el => {
+        map[el.dataset.panelId] = el;
+      });
+      orderList.forEach(id => {
+        if (map[id]) panelsContainer.appendChild(map[id]);
+      });
+      refreshMoveButtonsState();
+    }
+
+    function initPanelReordering() {
+      try {
+        const saved = JSON.parse(localStorage.getItem(PANEL_ORDER_KEY) || 'null');
+        if (Array.isArray(saved) && saved.length) {
+          applySavedPanelOrder(saved);
+        } else {
+          refreshMoveButtonsState();
+        }
+      } catch (e) {
+        refreshMoveButtonsState();
+      }
+
+      let draggedPanel = null;
+
+      panelsContainer.querySelectorAll(':scope > .reorderable-panel').forEach(panel => {
+        const upBtn = panel.querySelector('.move-up');
+        const downBtn = panel.querySelector('.move-down');
+        const handle = panel.querySelector('.drag-handle');
+
+        if (upBtn) {
+          upBtn.addEventListener('click', (e) => {
+            e.stopPropagation();
+            const prev = panel.previousElementSibling;
+            if (prev) {
+              panelsContainer.insertBefore(panel, prev);
+              savePanelOrder();
+              refreshMoveButtonsState();
+            }
+          });
+        }
+
+        if (downBtn) {
+          downBtn.addEventListener('click', (e) => {
+            e.stopPropagation();
+            const next = panel.nextElementSibling;
+            if (next) {
+              panelsContainer.insertBefore(next, panel);
+              savePanelOrder();
+              refreshMoveButtonsState();
+            }
+          });
+        }
+
+        if (handle) {
+          handle.addEventListener('mousedown', () => { panel.setAttribute('draggable', 'true'); });
+          handle.addEventListener('mouseup', () => { panel.removeAttribute('draggable'); });
+        }
+
+        panel.addEventListener('dragstart', (e) => {
+          draggedPanel = panel;
+          panel.classList.add('dragging');
+          if (e.dataTransfer) {
+            e.dataTransfer.effectAllowed = 'move';
+            e.dataTransfer.setData('text/plain', panel.dataset.panelId);
+          }
+        });
+
+        panel.addEventListener('dragend', () => {
+          panel.classList.remove('dragging');
+          panel.removeAttribute('draggable');
+          panelsContainer.querySelectorAll('.drag-over').forEach(el => el.classList.remove('drag-over'));
+          draggedPanel = null;
+          savePanelOrder();
+          refreshMoveButtonsState();
+        });
+
+        panel.addEventListener('dragover', (e) => {
+          e.preventDefault();
+          if (!draggedPanel || draggedPanel === panel) return;
+          panel.classList.add('drag-over');
+        });
+
+        panel.addEventListener('dragleave', () => {
+          panel.classList.remove('drag-over');
+        });
+
+        panel.addEventListener('drop', (e) => {
+          e.preventDefault();
+          panel.classList.remove('drag-over');
+          if (!draggedPanel || draggedPanel === panel) return;
+          const panels = Array.from(panelsContainer.querySelectorAll(':scope > .reorderable-panel'));
+          const fromIdx = panels.indexOf(draggedPanel);
+          const toIdx = panels.indexOf(panel);
+          if (fromIdx < toIdx) {
+            panelsContainer.insertBefore(draggedPanel, panel.nextSibling);
+          } else {
+            panelsContainer.insertBefore(draggedPanel, panel);
+          }
+          savePanelOrder();
+          refreshMoveButtonsState();
+        });
+      });
+
+      document.getElementById('resetOrderBtn').addEventListener('click', () => {
+        localStorage.removeItem(PANEL_ORDER_KEY);
+        applySavedPanelOrder(DEFAULT_PANEL_ORDER);
+      });
+    }
+
+    // =========================================================================
+    // CATÁLOGO Y CONFIGURACIÓN GENERAL
+    // =========================================================================
     const DEFAULT_FRIEND_LINKS = [
       { id: 'btc_net',   name: 'Bitcoin (Mempool)', badge: 'Red BTC', url: 'https://mempool.space/es/',       custom: false },
       { id: 'buda',      name: 'Buda.com',          badge: 'CLP',     url: 'https://www.buda.com/chile',      custom: false },
@@ -1892,7 +1144,6 @@
       { symbol: 'DOT',  name: 'Polkadot',     binance: 'DOTUSDT',  coingecko: 'polkadot' }
     ];
 
-    // MONEDAS VIGILADAS PARA NOTIFICACIONES DE ENTRADA
     const PRIORITY_ENTRY_COINS = ['BTC', 'BCH', 'LTC', 'ETH', 'SOL'];
     const ALERT_STATE_KEY = 'radar_entry_alerts_state_v1';
 
@@ -1937,20 +1188,18 @@
     let sortAsc = false;
     let lastSuccessTimestamp = null;
 
-    // ESTADO DEL CARRUSEL ROTATORIO DE GRÁFICOS
     let featuredChartItems = [];
     let activeChartIndex = 0;
     let chartAutoRotate = true;
     let chartHoverPause = false;
 
-    // ESTADO DE NOTIFICACIONES DE ENTRADA
     let alertState = {
       enabled: true,
       sound: true,
       cooldownMin: 60,
       watched: [...PRIORITY_ENTRY_COINS],
-      lastSent: {},   // { BTC: { ts, price } }
-      history: []     // [{ ts, symbol, reason, clp, usd, var24 }]
+      lastSent: {},
+      history: []
     };
 
     try {
@@ -3453,6 +2702,7 @@
       });
     });
 
+    initPanelReordering();
     updateNotifUi();
     renderFriendLinks();
     renderEconTicker();
