@@ -588,6 +588,16 @@
           <div class="pill" style="padding:3px 8px;" title="Minutos mínimos entre alertas de la misma moneda">
             <label for="cooldownInput">Pausa (min):</label>
             <input id="cooldownInput" type="number" min="5" max="720" step="5" value="60" style="width:46px;" />
+            <div class="guide-wrap">
+              <button type="button" class="guide-btn" aria-label="¿Cómo funciona la Pausa en minutos?">?</button>
+              <div class="guide-bubble right-align">
+                <strong>¿Cómo funciona la Pausa (min)?</strong><br/>
+                Es el tiempo mínimo que espera la app antes de volver a avisarte de una misma moneda (por ejemplo, 60 min por defecto), para no llenarte de notificaciones repetidas si el precio se queda en la misma zona.<br/><br/>
+                <strong>Excepciones para avisar antes:</strong><br/>
+                • Si la moneda <strong>cae un 2% extra o más</strong> desde la última alerta.<br/>
+                • Si cambias tú los minutos o se cumple el tiempo de espera.
+              </div>
+            </div>
           </div>
           <div class="reorder-controls">
             <span class="drag-handle" title="Arrastrar para reordenar panel">⋮⋮</span>
