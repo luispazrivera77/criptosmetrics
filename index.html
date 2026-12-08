@@ -92,7 +92,7 @@
       font-size: 0.8rem;
     }
 
-    .master-toggle-btn, .ticker-btn, .collapse-btn, .move-btn, .news-filter-btn {
+    .master-toggle-btn, .ticker-btn, .collapse-btn, .move-btn, .news-filter-btn, .auc-win-btn {
       background: var(--surface-2);
       border: 1px solid var(--border);
       color: var(--text);
@@ -102,15 +102,16 @@
       cursor: pointer;
       transition: background 0.15s, border-color 0.15s, opacity 0.15s;
     }
-    .master-toggle-btn:hover, .ticker-btn:hover, .collapse-btn:hover, .move-btn:hover:not(:disabled), .news-filter-btn:hover {
+    .master-toggle-btn:hover, .ticker-btn:hover, .collapse-btn:hover, .move-btn:hover:not(:disabled), .news-filter-btn:hover, .auc-win-btn:hover {
       background: #222b3d;
       border-color: #3a4866;
     }
     .move-btn:disabled { opacity: 0.35; cursor: not-allowed; }
-    .ticker-btn.active-toggle, .news-filter-btn.active {
+    .ticker-btn.active-toggle, .news-filter-btn.active, .auc-win-btn.active {
       border-color: var(--accent);
       color: var(--accent);
       background: rgba(56, 189, 248, 0.12);
+      font-weight: 700;
     }
 
     .guide-wrap { position: relative; display: inline-flex; align-items: center; }
@@ -126,7 +127,7 @@
       position: absolute;
       top: 26px;
       left: 0;
-      width: 290px;
+      width: 305px;
       z-index: 50;
       background: #0f141e;
       border: 1px solid var(--accent);
@@ -232,7 +233,108 @@
     .ticker-box .ticker-collapsed-label { display: none; font-size: 0.82rem; font-weight: 600; color: var(--muted); }
     .ticker-box.is-collapsed .ticker-collapsed-label { display: inline; }
 
-    /* PANEL 1: ALERTAS */
+    /* PANEL ÍNDICE DE ÁREA BAJO LA CURVA (5 MIN) */
+    .auc-panel {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 14px;
+    }
+    .auc-header {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 12px;
+    }
+    .auc-window-group {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 9px;
+      padding: 3px;
+    }
+    .auc-win-btn {
+      border: none;
+      background: transparent;
+      padding: 4px 8px;
+      border-radius: 6px;
+      font-family: var(--font-mono);
+      font-size: 0.74rem;
+    }
+    .auc-cards-grid {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 10px;
+    }
+    @media (max-width: 1140px) { .auc-cards-grid { grid-template-columns: repeat(2, 1fr); } }
+    @media (max-width: 600px)  { .auc-cards-grid { grid-template-columns: 1fr; } }
+
+    .auc-card {
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+    .auc-card-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 6px;
+    }
+    .auc-symbol {
+      font-family: var(--font-mono);
+      font-weight: 800;
+      font-size: 0.96rem;
+    }
+    .auc-big-metric {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 6px;
+    }
+    .auc-pct-value {
+      font-family: var(--font-mono);
+      font-size: 1.32rem;
+      font-weight: 800;
+      color: var(--accent);
+    }
+    .auc-bar-track {
+      width: 100%;
+      height: 8px;
+      background: var(--surface-2);
+      border-radius: 999px;
+      position: relative;
+      overflow: hidden;
+      border: 1px solid var(--border);
+    }
+    .auc-bar-fill {
+      height: 100%;
+      border-radius: 999px;
+      transition: width 0.35s ease;
+    }
+    .auc-compare-row {
+      display: flex;
+      justify-content: space-between;
+      font-family: var(--font-mono);
+      font-size: 0.71rem;
+      color: var(--muted);
+      border-top: 1px solid rgba(37, 46, 66, 0.7);
+      padding-top: 6px;
+    }
+    .auc-mini-svg {
+      width: 100%;
+      height: 44px;
+      display: block;
+    }
+
+    /* PANEL ALERTAS */
     .alerts-panel {
       background: var(--surface);
       border: 1px solid var(--border);
@@ -269,7 +371,7 @@
     .alert-log-item:last-child { border-bottom: none; padding-bottom: 0; }
     .alert-log-time { font-family: var(--font-mono); font-size: 0.7rem; color: var(--muted); white-space: nowrap; }
 
-    /* PANEL 2: CARRUSEL DE GRÁFICOS */
+    /* PANEL CARRUSEL DE GRÁFICOS */
     .chart-rotator-panel {
       background: var(--surface);
       border: 1px solid var(--border);
@@ -315,7 +417,7 @@
     }
     .chart-dot-btn.active { border-color: var(--accent); color: var(--accent); background: rgba(56, 189, 248, 0.12); }
 
-    /* PANEL 3: SEÑALES */
+    /* PANEL SEÑALES */
     .signals-group-wrapper {
       background: var(--surface);
       border: 1px solid var(--border);
@@ -366,7 +468,7 @@
     .tag.amber { background: var(--amber-bg); color: var(--amber); }
     .tag.blue { background: rgba(56, 189, 248, 0.14); color: var(--accent); }
 
-    /* PANEL 4: RESUMEN MÓVIL */
+    /* PANEL RESUMEN MÓVIL */
     .mobile-monitor-panel {
       background: var(--surface); border: 1px solid var(--border); border-radius: 14px; padding: 14px;
     }
@@ -391,7 +493,7 @@
     }
     .m-card-range { font-size: 0.7rem; font-family: var(--font-mono); color: var(--muted); }
 
-    /* PANEL 5: TABLA COMPLETA */
+    /* PANEL TABLA COMPLETA */
     .monitor-section {
       background: var(--surface); border: 1px solid var(--border); border-radius: 14px; padding: 14px;
     }
@@ -426,7 +528,7 @@
     .flash-up { animation: flashUp 0.9s ease-out; }
     .flash-down { animation: flashDown 0.9s ease-out; }
 
-    /* PANEL 6: INDICADORES ECONÓMICOS */
+    /* PANEL INDICADORES ECONÓMICOS */
     .ticker-box {
       background: var(--surface); border: 1px solid var(--border); border-radius: 14px;
       padding: 10px 14px; display: flex; align-items: center; gap: 10px; overflow: hidden;
@@ -450,7 +552,7 @@
     }
     .econ-cat { font-size: 0.65rem; color: var(--accent); font-weight: 700; }
 
-    /* PANEL 7: PÁGINAS AMIGAS */
+    /* PANEL PÁGINAS AMIGAS */
     .links-panel { background: var(--surface); border: 1px solid var(--border); border-radius: 14px; padding: 14px; }
     .links-header { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 8px; margin-bottom: 10px; }
     .links-title, .links-actions { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
@@ -473,7 +575,7 @@
       padding: 6px 10px; border-radius: 8px; font-size: 0.8rem;
     }
 
-    /* PANEL 8: NOTICIAS */
+    /* PANEL NOTICIAS */
     .news-panel { background: var(--surface); border: 1px solid var(--border); border-radius: 14px; padding: 14px; }
     .news-header { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 10px; margin-bottom: 12px; }
     .news-title-group, .news-filters { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; }
@@ -489,7 +591,7 @@
     .news-headline { font-size: 0.84rem; font-weight: 600; line-height: 1.38; }
     .news-link-hint { font-size: 0.72rem; color: var(--muted); }
 
-    /* PANEL 9: GLOSARIO */
+    /* PANEL GLOSARIO */
     .glossary-panel { background: var(--surface); border: 1px solid var(--border); border-radius: 14px; padding: 14px; }
     .glossary-header { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 8px; margin-bottom: 12px; }
     .glossary-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; }
@@ -519,11 +621,11 @@
             <button type="button" class="guide-btn" aria-label="¿Qué es esta página?">?</button>
             <div class="guide-bubble">
               <strong>¿Qué estás viendo aquí?</strong><br/>
-              Tablero informativo que combina precios spot de 24 horas con una referencia semanal de 7 días (CoinGecko) para contextualizar las señales automáticas, manteniendo a Bitcoin (BTC) siempre visible en el panel principal. No es asesoría financiera.
+              Tablero informativo que combina precios spot de 24 horas, índice integral de área bajo la curva cada 5 minutos y referencia semanal de 7 días (CoinGecko), manteniendo a Bitcoin (BTC) siempre visible. No es asesoría financiera.
             </div>
           </div>
         </div>
-        <div id="lastUpdate" class="sub-status">Última actualización: pendiente • Ciclo 24h cada 20s / 7d cada 5m</div>
+        <div id="lastUpdate" class="sub-status">Última actualización: pendiente • Ciclo 24h cada 20s / 7d y AUC 5m cada 5m</div>
       </div>
     </div>
 
@@ -540,7 +642,7 @@
         <label for="feeInput">Comisión (%):</label>
         <input id="feeInput" type="number" step="0.05" min="0" max="5" value="0.80" />
       </div>
-      <button type="button" id="manualRefreshBtn" class="master-toggle-btn" title="Actualizar cotizaciones 24h y referencia 7d ahora">↻ Actualizar</button>
+      <button type="button" id="manualRefreshBtn" class="master-toggle-btn" title="Actualizar cotizaciones ahora">↻ Actualizar</button>
       <button type="button" id="toggleAllSectionsBtn" class="master-toggle-btn" title="Contraer o expandir todos los bloques">Contraer todo</button>
       <button type="button" id="resetOrderBtn" class="master-toggle-btn" title="Restaurar el orden original de los paneles">⇅ Restaurar orden</button>
     </div>
@@ -560,7 +662,7 @@
 
   <div class="disclaimer-banner" role="note">
     <div>
-      <strong>Aviso informativo (no es asesoría financiera):</strong> Las señales se calculan mediante <strong>reglas simples sobre datos de 24 horas y referencia semanal de 7 días</strong>, con seguimiento garantizado de <strong>Bitcoin (BTC)</strong> en el panel superior. Una caída o subida reciente puede continuar; evalúa siempre tu propio horizonte y tolerancia al riesgo.
+      <strong>Aviso informativo (no es asesoría financiera):</strong> Las señales se calculan mediante <strong>reglas simples sobre datos históricos (velas 5m, 24h y 7d)</strong>, con seguimiento garantizado de <strong>Bitcoin (BTC)</strong>. Evalúa siempre tu propio horizonte y tolerancia al riesgo.
     </div>
     <span id="activeSourceBadge" class="sub-status">Precios 24h: Binance • Ref. 7d: CoinGecko</span>
   </div>
@@ -573,7 +675,47 @@
   <!-- CONTENEDOR DE PANELES REORDENABLES -->
   <main id="dashboardPanels">
 
-    <!-- PANEL 1: NOTIFICACIONES DE ENTRADA -->
+    <!-- PANEL 1: ÍNDICE % ÁREA BAJO LA GRÁFICA (VELAS DE 5 MINUTOS) -->
+    <section id="sec-auc" class="auc-panel collapsible-section reorderable-panel" data-panel-id="sec-auc" aria-label="Índice % Área Bajo la Gráfica cada 5 minutos">
+      <div class="auc-header">
+        <div style="display:flex; align-items:center; gap:8px; flex-wrap:wrap;">
+          <h2>Índice % Área Bajo la Gráfica (Velas 5m)</h2>
+          <div class="guide-wrap">
+            <button type="button" class="guide-btn" aria-label="¿Cómo se calcula el Índice % de Área?">?</button>
+            <div class="guide-bubble">
+              <strong>Fórmula Integral (Regla del Trapecio):</strong><br/>
+              Divide el área real bajo la curva de cierres cada <strong>5 minutos</strong> (respecto al mínimo de la ventana) entre el área total del rectángulo <code>(Máx − Mín) × tiempo</code>.<br/><br/>
+              • <strong>Índice AUC % bajo (&lt;35%):</strong> El precio permaneció la mayor parte del período cerca del piso.<br/>
+              • <strong>Índice AUC % alto (&gt;65%):</strong> El precio sostuvo niveles altos la mayor parte del tiempo.<br/>
+              • <strong>Actual vs Área (Δ%):</strong> Si es positivo, el último cierre supera su base integral del período.
+            </div>
+          </div>
+          <span id="aucUpdateLabel" class="sub-status">Calculando integral 5m...</span>
+        </div>
+
+        <div style="display:flex; align-items:center; gap:6px; flex-wrap:wrap;">
+          <div class="auc-window-group" role="group" aria-label="Seleccionar ventana de tiempo en velas de 5 minutos">
+            <button type="button" class="auc-win-btn active" data-candles="288" data-win-label="24h (288 velas)">24h</button>
+            <button type="button" class="auc-win-btn" data-candles="1000" data-win-label="3,5d (1.000 velas)">3,5d</button>
+            <button type="button" class="auc-win-btn" data-candles="2016" data-win-label="7d (2.016 velas)">7d</button>
+            <button type="button" class="auc-win-btn" data-candles="8640" data-win-label="30d (8.640 velas)">30d</button>
+          </div>
+          <button type="button" id="refreshAucBtn" class="ticker-btn" title="Recalcular velas de 5 minutos ahora">↻ Recalcular</button>
+          <div class="reorder-controls">
+            <span class="drag-handle" title="Arrastrar para reordenar panel">⋮⋮</span>
+            <button type="button" class="move-btn move-up" title="Subir panel">↑</button>
+            <button type="button" class="move-btn move-down" title="Bajar panel">↓</button>
+          </div>
+          <button type="button" class="collapse-btn" data-target="sec-auc" title="Contraer / Expandir sección">−</button>
+        </div>
+      </div>
+
+      <div id="aucCardsGrid" class="auc-cards-grid collapsible-body">
+        <div class="auc-card"><span class="sub-status">Cargando velas de 5 minutos para BTC, BCH, LTC, ETH y SOL...</span></div>
+      </div>
+    </section>
+
+    <!-- PANEL 2: NOTIFICACIONES DE ENTRADA -->
     <section id="sec-alerts" class="alerts-panel collapsible-section reorderable-panel" data-panel-id="sec-alerts" aria-label="Notificaciones de señales de entrada para BTC, BCH, LTC, ETH y SOL">
       <div class="alerts-header">
         <div class="alerts-title">
@@ -630,7 +772,7 @@
       </div>
     </section>
 
-    <!-- PANEL 2: CARRUSEL ROTATORIO DE GRÁFICOS (SUBIDAS Y BAJADAS DEL DÍA) -->
+    <!-- PANEL 3: CARRUSEL ROTATORIO DE GRÁFICOS (SUBIDAS Y BAJADAS DEL DÍA) -->
     <section id="sec-charts" class="chart-rotator-panel collapsible-section reorderable-panel" data-panel-id="sec-charts" aria-label="Gráficos rotatorios de subidas y bajadas del día">
       <div class="chart-rotator-header">
         <div class="chart-rotator-title">
@@ -667,7 +809,7 @@
       </div>
     </section>
 
-    <!-- PANEL 3: SEÑALES POR REGLA 24H + CONTEXTO 7D (3 COLUMNAS) -->
+    <!-- PANEL 4: SEÑALES POR REGLA 24H + CONTEXTO 7D (3 COLUMNAS) -->
     <section id="sec-signals-group" class="signals-group-wrapper collapsible-section reorderable-panel" data-panel-id="sec-signals-group" aria-label="Señales automáticas basadas en reglas de 24 horas y contexto de 7 días">
       <div class="signals-group-header">
         <div style="display:flex; align-items:center; gap:8px; flex-wrap:wrap;">
@@ -762,7 +904,7 @@
       </div>
     </section>
 
-    <!-- PANEL 4: RESUMEN MÓVIL AUTO-DESLIZANTE -->
+    <!-- PANEL 5: RESUMEN MÓVIL AUTO-DESLIZANTE -->
     <section id="sec-mobile" class="mobile-monitor-panel collapsible-section reorderable-panel" data-panel-id="sec-mobile" aria-label="Resumen móvil auto-deslizante de criptomonedas">
       <div class="mobile-monitor-header">
         <div class="mobile-monitor-title">
@@ -781,7 +923,7 @@
       <div id="mobileCarousel" class="mobile-carousel collapsible-body"></div>
     </section>
 
-    <!-- PANEL 5: TABLA DE CONSULTA RÁPIDA -->
+    <!-- PANEL 6: TABLA DE CONSULTA RÁPIDA -->
     <section id="sec-monitor" class="monitor-section collapsible-section reorderable-panel" data-panel-id="sec-monitor" aria-label="Monitor completo de criptomonedas">
       <div class="section-bar">
         <div class="section-title">
@@ -831,7 +973,7 @@
       </div>
     </section>
 
-    <!-- PANEL 6: INDICADORES ECONÓMICOS -->
+    <!-- PANEL 7: INDICADORES ECONÓMICOS -->
     <div id="sec-ticker" class="ticker-box collapsible-section reorderable-panel" data-panel-id="sec-ticker" aria-label="Indicadores económicos en rotación">
       <div class="ticker-controls">
         <button id="togglePauseBtn" class="ticker-btn" title="Pausar / Reanudar rotación">II</button>
@@ -857,7 +999,7 @@
       </div>
     </div>
 
-    <!-- PANEL 7: PÁGINAS AMIGAS -->
+    <!-- PANEL 8: PÁGINAS AMIGAS -->
     <section id="sec-links" class="links-panel collapsible-section reorderable-panel" data-panel-id="sec-links" aria-label="Páginas amigas de criptomonedas">
       <div class="links-header">
         <div class="links-title">
@@ -891,7 +1033,7 @@
       </div>
     </section>
 
-    <!-- PANEL 8: NOTICIAS CRIPTO DIARIAS EN ESPAÑOL -->
+    <!-- PANEL 9: NOTICIAS CRIPTO DIARIAS EN ESPAÑOL -->
     <section id="sec-news" class="news-panel collapsible-section reorderable-panel" data-panel-id="sec-news" aria-label="Noticias cripto diarias en español">
       <div class="news-header">
         <div class="news-title-group">
@@ -923,12 +1065,12 @@
       </div>
     </section>
 
-    <!-- PANEL 9: GLOSARIO EN PALABRAS SIMPLES -->
+    <!-- PANEL 10: GLOSARIO EN PALABRAS SIMPLES -->
     <section id="sec-glossary" class="glossary-panel collapsible-section reorderable-panel" data-panel-id="sec-glossary" aria-label="Glosario de términos en palabras simples">
       <div class="glossary-header">
         <div style="display:flex; align-items:center; gap:8px; flex-wrap:wrap;">
           <h2 class="glossary-title">Glosario en Palabras Simples (Sin Tecnicismos)</h2>
-          <span class="sub-status">Guía rápida para entender las señales de 24h y 7d</span>
+          <span class="sub-status">Guía rápida para entender las señales de 5m, 24h y 7d</span>
         </div>
         <div style="display:flex; align-items:center; gap:6px;">
           <div class="reorder-controls">
@@ -941,8 +1083,12 @@
       </div>
       <div class="glossary-grid collapsible-body">
         <div class="gloss-item">
+          <div class="gloss-term">Índice % Área Bajo la Gráfica (5m)</div>
+          <div class="gloss-desc">Mide qué porcentaje del rectángulo <code>(Máximo − Mínimo) × tiempo</code> ocupa el área real de cierres cada 5 minutos. Un valor bajo indica que el precio pasó gran parte del período cerca del piso; uno alto indica que sostuvo niveles elevados.</div>
+        </div>
+        <div class="gloss-item">
           <div class="gloss-term">Var. 24h % vs Var. 7d %</div>
-          <div class="gloss-desc"><strong>Var. 24h</strong> muestra el cambio del último día; <strong>Var. 7d</strong> (CoinGecko) muestra el acumulado de los últimos 7 días. Revisar ambos ayuda a ver si una caída diaria ocurre dentro de una semana alcista o dentro de una tendencia semanal bajista.</div>
+          <div class="gloss-desc"><strong>Var. 24h</strong> muestra el cambio del último día; <strong>Var. 7d</strong> (CoinGecko) muestra el acumulado de los últimos 7 días. Revisar ambos ayuda a ver si una caída diaria ocurre dentro de una semana alcista o bajista.</div>
         </div>
         <div class="gloss-item">
           <div class="gloss-term">Posible rebote / Rezagada</div>
@@ -957,10 +1103,6 @@
           <div class="gloss-desc">Muestra dónde se ubica el precio actual entre el mínimo y el máximo de las últimas 24 horas. <strong>0%</strong> equivale al mínimo diario registrado y <strong>100%</strong> al máximo diario registrado.</div>
         </div>
         <div class="gloss-item">
-          <div class="gloss-term">Fuerza vs Mercado (24h)</div>
-          <div class="gloss-desc">Es la variación en 24 horas de la moneda menos el promedio de variación en 24 horas de las demás criptomonedas volátiles de la lista.</div>
-        </div>
-        <div class="gloss-item">
           <div class="gloss-term">Rotación y Doble Comisión</div>
           <div class="gloss-desc">Consiste en cambiar una moneda por otra. Como se realizan dos operaciones, el cálculo descuenta <strong>dos veces la comisión</strong> configurada arriba para mostrar la diferencia neta estimada en 24h.</div>
         </div>
@@ -970,16 +1112,17 @@
   </main>
 
   <footer>
-    Radar Cripto informativo • Precios 24h cada 20s • Referencia semanal 7d (CoinGecko) cada 5m con caché local.<br/>
-    Las señales se calculan con reglas simples sobre datos históricos de 24h/7d y no constituyen asesoría financiera ni de inversión.
+    Radar Cripto informativo • Precios 24h cada 20s • Índice de Área (5m) y Referencia semanal 7d cada 5m con caché local.<br/>
+    Las señales se calculan con reglas simples sobre datos históricos y no constituyen asesoría financiera ni de inversión.
   </footer>
 
   <script>
     // =========================================================================
     // REORDENAMIENTO PERSONALIZADO DE PANELES (FLECHAS ↑ ↓ + DRAG & DROP)
     // =========================================================================
-    const PANEL_ORDER_KEY = 'radar_panel_order_v1';
+    const PANEL_ORDER_KEY = 'radar_panel_order_v2';
     const DEFAULT_PANEL_ORDER = [
+      'sec-auc',
       'sec-alerts',
       'sec-charts',
       'sec-signals-group',
@@ -1122,6 +1265,291 @@
         applySavedPanelOrder(DEFAULT_PANEL_ORDER);
       });
     }
+
+    // =========================================================================
+    // CÁLCULO DE ÍNDICE % DE ÁREA BAJO LA GRÁFICA (VELAS DE 5 MINUTOS + PAGINACIÓN)
+    // =========================================================================
+    const AUC_TARGET_COINS = [
+      { symbol: 'BTC', name: 'Bitcoin',      pair: 'BTCUSDT' },
+      { symbol: 'BCH', name: 'Bitcoin Cash', pair: 'BCHUSDT' },
+      { symbol: 'LTC', name: 'Litecoin',     pair: 'LTCUSDT' },
+      { symbol: 'ETH', name: 'Ethereum',     pair: 'ETHUSDT' },
+      { symbol: 'SOL', name: 'Solana',       pair: 'SOLUSDT' }
+    ];
+
+    const BINANCE_KLINES_URL = 'https://api.binance.com/api/v3/klines';
+    const AUC_CACHE_PREFIX = 'radar_auc_5m_cache_v1_';
+    const AUC_WINDOW_KEY = 'radar_auc_selected_candles_v1';
+
+    let selectedAucCandles = parseInt(localStorage.getItem(AUC_WINDOW_KEY) || '288', 10);
+    if (![288, 1000, 2016, 8640].includes(selectedAucCandles)) {
+      selectedAucCandles = 288;
+    }
+
+    function updateAucWindowButtons() {
+      document.querySelectorAll('.auc-win-btn').forEach(btn => {
+        const c = parseInt(btn.dataset.candles, 10);
+        btn.classList.toggle('active', c === selectedAucCandles);
+      });
+    }
+
+    function calculateAreaIndex(closes) {
+      if (!Array.isArray(closes) || closes.length < 2) return null;
+
+      const minP = Math.min(...closes);
+      const maxP = Math.max(...closes);
+      const span = maxP - minP;
+
+      if (span <= 0) {
+        return {
+          aucPercent: 50,
+          currentPosPercent: 50,
+          deltaPercent: 0,
+          minP,
+          maxP,
+          lastP: closes[closes.length - 1],
+          points: closes.length
+        };
+      }
+
+      // Regla del trapecio sobre alturas normalizadas (P_i - Min)
+      let areaUnderCurve = 0;
+      for (let i = 0; i < closes.length - 1; i++) {
+        const h1 = closes[i] - minP;
+        const h2 = closes[i + 1] - minP;
+        areaUnderCurve += (h1 + h2) / 2;
+      }
+
+      // Área total del rectángulo envolvente: (Max - Min) * (N - 1)
+      const totalRectArea = span * (closes.length - 1);
+      const aucPercent = (areaUnderCurve / totalRectArea) * 100;
+
+      const lastP = closes[closes.length - 1];
+      const currentPosPercent = ((lastP - minP) / span) * 100;
+      const deltaPercent = currentPosPercent - aucPercent;
+
+      return {
+        aucPercent,
+        currentPosPercent,
+        deltaPercent,
+        minP,
+        maxP,
+        lastP,
+        points: closes.length
+      };
+    }
+
+    /**
+     * Obtiene N velas de 5 minutos paginando hacia atrás en bloques de 1000
+     */
+    async function fetchPaginated5mCloses(pair, totalCandles) {
+      let remaining = totalCandles;
+      let endTime = null;
+      const chunks = [];
+
+      while (remaining > 0) {
+        const batchLimit = Math.min(1000, remaining);
+        let url = `${BINANCE_KLINES_URL}?symbol=${pair}&interval=5m&limit=${batchLimit}`;
+        if (endTime !== null) {
+          url += `&endTime=${endTime}`;
+        }
+
+        const res = await fetch(url, { cache: 'no-store' });
+        if (!res.ok) throw new Error(`HTTP ${res.status} en ${pair}`);
+        const klines = await res.json();
+        if (!Array.isArray(klines) || !klines.length) break;
+
+        chunks.unshift(klines);
+        remaining -= klines.length;
+
+        if (klines.length < batchLimit) break;
+        // Retroceder 1 ms antes de la vela más antigua recibida para evitar duplicados
+        endTime = klines[0][0] - 1;
+      }
+
+      const merged = chunks.flat();
+      return merged.map(k => parseFloat(k[4])).filter(n => !isNaN(n));
+    }
+
+    function buildMiniAreaSvg(closes, minP, maxP, strokeColor, fillColor, gradId) {
+      const w = 220;
+      const h = 44;
+      const pad = 3;
+      const span = (maxP - minP) || 1;
+
+      const step = Math.max(1, Math.floor(closes.length / 80));
+      const sampled = closes.filter((_, idx) => idx % step === 0 || idx === closes.length - 1);
+
+      const pts = sampled.map((val, i) => {
+        const x = pad + (i / (sampled.length - 1)) * (w - pad * 2);
+        const y = pad + (1 - (val - minP) / span) * (h - pad * 2);
+        return `${x.toFixed(1)},${y.toFixed(1)}`;
+      });
+
+      const lineD = 'M ' + pts.join(' L ');
+      const firstX = pad;
+      const lastX = (w - pad).toFixed(1);
+      const areaD = `${lineD} L ${lastX} ${h - pad} L ${firstX} ${h - pad} Z`;
+
+      return `
+        <svg class="auc-mini-svg" viewBox="0 0 ${w} ${h}" preserveAspectRatio="none">
+          <defs>
+            <linearGradient id="${gradId}" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0%" stop-color="${fillColor}" stop-opacity="0.38" />
+              <stop offset="100%" stop-color="${fillColor}" stop-opacity="0.02" />
+            </linearGradient>
+          </defs>
+          <path d="${areaD}" fill="url(#${gradId})" />
+          <path d="${lineD}" fill="none" stroke="${strokeColor}" stroke-width="1.8" stroke-linecap="round" />
+        </svg>
+      `;
+    }
+
+    function renderAucCards(results, winLabel, ts, fromCache = false) {
+      const grid = document.getElementById('aucCardsGrid');
+      const statusLabel = document.getElementById('aucUpdateLabel');
+      if (!grid) return;
+
+      grid.innerHTML = results.map((item, idx) => {
+        const m = item.metrics;
+        if (!m) return `<div class="auc-card"><strong>${item.symbol}</strong><span class="sub-status">Sin datos</span></div>`;
+
+        let badgeText = 'Zona Media';
+        let badgeClass = 'blue';
+        let barColor = 'var(--accent)';
+
+        if (m.aucPercent <= 35) {
+          badgeText = 'Base Baja (<35%)';
+          badgeClass = 'green';
+          barColor = 'var(--green)';
+        } else if (m.aucPercent >= 65) {
+          badgeText = 'Base Alta (>65%)';
+          badgeClass = 'red';
+          barColor = 'var(--red)';
+        }
+
+        const deltaSign = m.deltaPercent >= 0 ? '+' : '';
+        const deltaClass = m.deltaPercent >= 0 ? 'pos' : 'neg';
+        const lineColor = m.aucPercent >= 50 ? '#38bdf8' : '#22c55e';
+        const svgHtml = buildMiniAreaSvg(
+          item.sampledCloses || item.closes || [],
+          m.minP,
+          m.maxP,
+          lineColor,
+          lineColor,
+          `aucGrad_${item.symbol}_${idx}`
+        );
+
+        return `
+          <div class="auc-card">
+            <div class="auc-card-top">
+              <div>
+                <span class="auc-symbol">${item.symbol}</span>
+                <span class="sub-status" style="margin-left:4px;">${item.name}</span>
+              </div>
+              <span class="tag ${badgeClass}">${badgeText}</span>
+            </div>
+
+            <div class="auc-big-metric">
+              <div>
+                <div style="font-size:0.68rem; color:var(--muted); text-transform:uppercase;">Índice Área %</div>
+                <div class="auc-pct-value">${m.aucPercent.toFixed(1)}%</div>
+              </div>
+              <div style="text-align:right;">
+                <div style="font-size:0.68rem; color:var(--muted);">Actual vs Área</div>
+                <div class="${deltaClass}" style="font-family:var(--font-mono); font-weight:700; font-size:0.84rem;">
+                  ${deltaSign}${m.deltaPercent.toFixed(1)}%
+                </div>
+              </div>
+            </div>
+
+            <div class="auc-bar-track" title="Área bajo la curva: ${m.aucPercent.toFixed(2)}% del área total">
+              <div class="auc-bar-fill" style="width:${Math.min(100, Math.max(0, m.aucPercent)).toFixed(1)}%; background:${barColor};"></div>
+            </div>
+
+            ${svgHtml}
+
+            <div class="auc-compare-row">
+              <span>Actual: <strong>${m.currentPosPercent.toFixed(0)}%</strong></span>
+              <span>${m.points.toLocaleString('es-CL')} velas 5m</span>
+            </div>
+          </div>
+        `;
+      }).join('');
+
+      const timeStr = new Date(ts).toLocaleTimeString('es-CL');
+      statusLabel.textContent = `Ventana ${winLabel} • Actualizado ${timeStr}${fromCache ? ' (caché)' : ''}`;
+    }
+
+    async function update5mAreaIndices(force = false) {
+      const statusLabel = document.getElementById('aucUpdateLabel');
+      const activeBtn = document.querySelector(`.auc-win-btn[data-candles="${selectedAucCandles}"]`);
+      const winLabel = activeBtn ? activeBtn.dataset.winLabel : `${selectedAucCandles} velas`;
+      const cacheKey = AUC_CACHE_PREFIX + selectedAucCandles;
+
+      // Revisar caché válido (< 4.5 minutos) si no es forzado
+      if (!force) {
+        try {
+          const cachedRaw = localStorage.getItem(cacheKey);
+          if (cachedRaw) {
+            const cached = JSON.parse(cachedRaw);
+            if (cached && Array.isArray(cached.results) && (Date.now() - cached.timestamp) < 270000) {
+              renderAucCards(cached.results, winLabel, cached.timestamp, true);
+              return;
+            }
+          }
+        } catch (e) {}
+      }
+
+      if (statusLabel) {
+        statusLabel.textContent = `Calculando ${winLabel} en velas de 5m...`;
+      }
+
+      try {
+        const results = await Promise.all(
+          AUC_TARGET_COINS.map(async (coin) => {
+            const closes = await fetchPaginated5mCloses(coin.pair, selectedAucCandles);
+            const metrics = calculateAreaIndex(closes);
+            // Guardar versión submuestreada para caché liviano
+            const step = Math.max(1, Math.floor(closes.length / 80));
+            const sampledCloses = closes.filter((_, idx) => idx % step === 0 || idx === closes.length - 1);
+            return {
+              symbol: coin.symbol,
+              name: coin.name,
+              metrics,
+              sampledCloses
+            };
+          })
+        );
+
+        const now = Date.now();
+        renderAucCards(results, winLabel, now, false);
+
+        try {
+          localStorage.setItem(cacheKey, JSON.stringify({
+            results,
+            timestamp: now
+          }));
+        } catch (e) {}
+      } catch (err) {
+        if (statusLabel) {
+          statusLabel.textContent = 'Error temporal al leer velas de 5m (reintentando en próximo ciclo)';
+        }
+      }
+    }
+
+    document.querySelectorAll('.auc-win-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const candles = parseInt(btn.dataset.candles, 10);
+        if (!candles || candles === selectedAucCandles) return;
+        selectedAucCandles = candles;
+        localStorage.setItem(AUC_WINDOW_KEY, String(selectedAucCandles));
+        updateAucWindowButtons();
+        update5mAreaIndices(false);
+      });
+    });
+
+    document.getElementById('refreshAucBtn')?.addEventListener('click', () => update5mAreaIndices(true));
 
     // =========================================================================
     // CATÁLOGO Y CONFIGURACIÓN GENERAL
@@ -1879,7 +2307,7 @@
       errorBanner.classList.remove('visible');
       lastSuccessTimestamp = Date.now();
       document.getElementById('lastUpdate').textContent =
-        `Actualizado ${new Date(lastSuccessTimestamp).toLocaleTimeString('es-CL')} • ${sourceLabel} • 24h cada 20s / 7d cada 5m`;
+        `Actualizado ${new Date(lastSuccessTimestamp).toLocaleTimeString('es-CL')} • ${sourceLabel} • 24h cada 20s / 7d y AUC 5m cada 5m`;
     }
 
     function loadCachedSnapshots() {
@@ -2682,11 +3110,13 @@
       updateFxAndIndicators();
       fetchAndEvaluate();
       update7dReference(true);
+      update5mAreaIndices(true);
     });
     document.getElementById('retryErrorBtn').addEventListener('click', () => {
       updateFxAndIndicators();
       fetchAndEvaluate();
       update7dReference(true);
+      update5mAreaIndices(true);
     });
 
     feeInput.addEventListener('input', () => {
@@ -2713,6 +3143,7 @@
     });
 
     initPanelReordering();
+    updateAucWindowButtons();
     updateNotifUi();
     renderFriendLinks();
     renderEconTicker();
@@ -2720,10 +3151,12 @@
     updateFxAndIndicators();
     fetchAndEvaluate();
     update7dReference();
+    update5mAreaIndices(false);
     loadCryptoNews();
 
     setInterval(fetchAndEvaluate, 20000);
     setInterval(() => update7dReference(false), 300000);
+    setInterval(() => update5mAreaIndices(false), 300000);
     setInterval(updateFxAndIndicators, 300000);
     setInterval(loadCryptoNews, 300000);
   </script>
