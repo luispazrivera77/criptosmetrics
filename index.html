@@ -29,7 +29,7 @@
       background: var(--bg);
       color: var(--text);
       font-family: var(--font-sans);
-      padding: 14px 16px 36px;
+      padding: 14px 16px 48px;
       max-width: 1440px;
       margin: 0 auto;
     }
@@ -231,7 +231,6 @@
     .ticker-box .ticker-collapsed-label { display: none; font-size: 0.82rem; font-weight: 600; color: var(--muted); }
     .ticker-box.is-collapsed .ticker-collapsed-label { display: inline; }
 
-    /* PANEL DE SÍNTESIS E INTERPRETACIÓN EN VIVO */
     .synthesis-panel {
       background: linear-gradient(180deg, rgba(25, 32, 46, 0.96), rgba(19, 24, 34, 0.98));
       border: 1px solid rgba(56, 189, 248, 0.35);
@@ -261,9 +260,7 @@
       line-height: 1.55;
       color: var(--text);
     }
-    .synthesis-lead-box p + p {
-      margin-top: 8px;
-    }
+    .synthesis-lead-box p + p { margin-top: 8px; }
     .synthesis-coins-grid {
       display: grid;
       grid-template-columns: repeat(5, 1fr);
@@ -299,10 +296,7 @@
       line-height: 1.48;
       color: #cbd5e1;
     }
-    .syn-term {
-      color: var(--accent);
-      font-weight: 600;
-    }
+    .syn-term { color: var(--accent); font-weight: 600; }
     .syn-concepts-strip {
       background: rgba(56, 189, 248, 0.06);
       border: 1px dashed rgba(56, 189, 248, 0.28);
@@ -312,11 +306,8 @@
       color: var(--muted);
       line-height: 1.48;
     }
-    .syn-concepts-strip strong {
-      color: var(--text);
-    }
+    .syn-concepts-strip strong { color: var(--text); }
 
-    /* PANEL ÍNDICE DE ÁREAS BAJO Y SOBRE LA CURVA (5 MIN) */
     .auc-panel {
       background: var(--surface);
       border: 1px solid var(--border);
@@ -424,7 +415,6 @@
       display: block;
     }
 
-    /* PANEL ALERTAS */
     .alerts-panel {
       background: var(--surface);
       border: 1px solid var(--border);
@@ -461,7 +451,6 @@
     .alert-log-item:last-child { border-bottom: none; padding-bottom: 0; }
     .alert-log-time { font-family: var(--font-mono); font-size: 0.7rem; color: var(--muted); white-space: nowrap; }
 
-    /* PANEL CARRUSEL DE GRÁFICOS */
     .chart-rotator-panel {
       background: var(--surface);
       border: 1px solid var(--border);
@@ -507,7 +496,6 @@
     }
     .chart-dot-btn.active { border-color: var(--accent); color: var(--accent); background: rgba(56, 189, 248, 0.12); }
 
-    /* PANEL SEÑALES */
     .signals-group-wrapper {
       background: var(--surface);
       border: 1px solid var(--border);
@@ -558,7 +546,6 @@
     .tag.amber { background: var(--amber-bg); color: var(--amber); }
     .tag.blue { background: rgba(56, 189, 248, 0.14); color: var(--accent); }
 
-    /* PANEL RESUMEN MÓVIL */
     .mobile-monitor-panel {
       background: var(--surface); border: 1px solid var(--border); border-radius: 14px; padding: 14px;
     }
@@ -583,7 +570,6 @@
     }
     .m-card-range { font-size: 0.7rem; font-family: var(--font-mono); color: var(--muted); }
 
-    /* PANEL TABLA COMPLETA */
     .monitor-section {
       background: var(--surface); border: 1px solid var(--border); border-radius: 14px; padding: 14px;
     }
@@ -618,7 +604,6 @@
     .flash-up { animation: flashUp 0.9s ease-out; }
     .flash-down { animation: flashDown 0.9s ease-out; }
 
-    /* PANEL INDICADORES ECONÓMICOS */
     .ticker-box {
       background: var(--surface); border: 1px solid var(--border); border-radius: 14px;
       padding: 10px 14px; display: flex; align-items: center; gap: 10px; overflow: hidden;
@@ -642,7 +627,6 @@
     }
     .econ-cat { font-size: 0.65rem; color: var(--accent); font-weight: 700; }
 
-    /* PANEL PÁGINAS AMIGAS */
     .links-panel { background: var(--surface); border: 1px solid var(--border); border-radius: 14px; padding: 14px; }
     .links-header { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 8px; margin-bottom: 10px; }
     .links-title, .links-actions { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
@@ -665,7 +649,6 @@
       padding: 6px 10px; border-radius: 8px; font-size: 0.8rem;
     }
 
-    /* PANEL NOTICIAS */
     .news-panel { background: var(--surface); border: 1px solid var(--border); border-radius: 14px; padding: 14px; }
     .news-header { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 10px; margin-bottom: 12px; }
     .news-title-group, .news-filters { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; }
@@ -681,7 +664,6 @@
     .news-headline { font-size: 0.84rem; font-weight: 600; line-height: 1.38; }
     .news-link-hint { font-size: 0.72rem; color: var(--muted); }
 
-    /* PANEL GLOSARIO */
     .glossary-panel { background: var(--surface); border: 1px solid var(--border); border-radius: 14px; padding: 14px; }
     .glossary-header { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 8px; margin-bottom: 12px; }
     .glossary-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; }
@@ -689,6 +671,143 @@
     .gloss-item { background: var(--bg); border: 1px solid var(--border); border-radius: 10px; padding: 10px 12px; }
     .gloss-term { font-size: 0.82rem; font-weight: 700; color: var(--accent); margin-bottom: 4px; }
     .gloss-desc { font-size: 0.76rem; color: var(--muted); line-height: 1.42; }
+
+    /* WIDGET FLOTANTE DEL BOT */
+    .bot-fab {
+      position: fixed;
+      right: 18px;
+      bottom: 18px;
+      z-index: 90;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: linear-gradient(135deg, #0284c7, #2563eb);
+      color: #ffffff;
+      border: 1px solid rgba(125, 211, 252, 0.45);
+      border-radius: 999px;
+      padding: 10px 15px;
+      font-size: 0.82rem;
+      font-weight: 700;
+      cursor: pointer;
+      box-shadow: 0 10px 26px rgba(2, 132, 199, 0.35);
+    }
+    .bot-fab:hover { filter: brightness(1.08); }
+
+    .bot-drawer {
+      display: none;
+      position: fixed;
+      right: 18px;
+      bottom: 68px;
+      width: 375px;
+      max-width: calc(100vw - 24px);
+      height: 500px;
+      max-height: calc(100vh - 96px);
+      z-index: 95;
+      background: var(--surface);
+      border: 1px solid var(--accent);
+      border-radius: 16px;
+      box-shadow: 0 18px 44px rgba(0, 0, 0, 0.65);
+      flex-direction: column;
+      overflow: hidden;
+    }
+    .bot-drawer.open { display: flex; }
+
+    .bot-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 11px 14px;
+      background: var(--surface-2);
+      border-bottom: 1px solid var(--border);
+    }
+    .bot-head-title { font-size: 0.88rem; font-weight: 700; }
+    .bot-head-sub { font-size: 0.69rem; color: var(--muted); }
+    .bot-close-btn {
+      background: transparent;
+      border: none;
+      color: var(--muted);
+      font-size: 1.2rem;
+      cursor: pointer;
+      padding: 0 4px;
+    }
+    .bot-close-btn:hover { color: var(--text); }
+
+    .bot-quick-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      padding: 8px 12px;
+      background: rgba(11, 14, 20, 0.75);
+      border-bottom: 1px solid var(--border);
+    }
+    .bot-quick-chip {
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      color: var(--accent);
+      font-size: 0.71rem;
+      font-weight: 600;
+      padding: 4px 8px;
+      border-radius: 999px;
+      cursor: pointer;
+    }
+    .bot-quick-chip:hover { border-color: var(--accent); background: rgba(56, 189, 248, 0.12); }
+
+    .bot-messages {
+      flex: 1;
+      overflow-y: auto;
+      padding: 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      background: var(--bg);
+    }
+    .bot-msg {
+      max-width: 90%;
+      padding: 8px 11px;
+      border-radius: 11px;
+      font-size: 0.78rem;
+      line-height: 1.45;
+      white-space: pre-line;
+    }
+    .bot-msg.user {
+      align-self: flex-end;
+      background: rgba(56, 189, 248, 0.18);
+      border: 1px solid rgba(56, 189, 248, 0.4);
+      color: var(--text);
+    }
+    .bot-msg.bot {
+      align-self: flex-start;
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      color: var(--text);
+    }
+
+    .bot-form {
+      display: flex;
+      gap: 6px;
+      padding: 9px 10px;
+      background: var(--surface-2);
+      border-top: 1px solid var(--border);
+    }
+    .bot-input {
+      flex: 1;
+      background: var(--bg);
+      border: 1px solid var(--border);
+      color: var(--text);
+      border-radius: 8px;
+      padding: 7px 10px;
+      font-size: 0.8rem;
+    }
+    .bot-send-btn {
+      background: var(--accent);
+      color: #061018;
+      border: none;
+      border-radius: 8px;
+      padding: 0 12px;
+      font-weight: 700;
+      font-size: 0.78rem;
+      cursor: pointer;
+    }
 
     footer {
       margin-top: 18px;
@@ -762,10 +881,8 @@
     <button type="button" id="retryErrorBtn" class="ticker-btn">Reintentar ahora</button>
   </div>
 
-  <!-- CONTENEDOR DE PANELES REORDENABLES -->
   <main id="dashboardPanels">
 
-    <!-- PANEL 0: CUADRO DE TEXTO DE INTERPRETACIÓN Y RESUMEN EN VIVO -->
     <section id="sec-synthesis" class="synthesis-panel collapsible-section reorderable-panel" data-panel-id="sec-synthesis" aria-label="Resumen e interpretación en vivo de BTC, BCH, LTC, ETH y SOL">
       <div class="synthesis-header">
         <div style="display:flex; align-items:center; gap:8px; flex-wrap:wrap;">
@@ -798,7 +915,6 @@
       </div>
     </section>
 
-    <!-- PANEL 1: ÍNDICE % ÁREA BAJO / SOBRE EL VALOR (VELAS DE 5 MINUTOS) -->
     <section id="sec-auc" class="auc-panel collapsible-section reorderable-panel" data-panel-id="sec-auc" aria-label="Índice % Área Bajo el Valor dividido por Área Sobre el Valor cada 5 minutos">
       <div class="auc-header">
         <div style="display:flex; align-items:center; gap:8px; flex-wrap:wrap;">
@@ -807,8 +923,8 @@
             <button type="button" class="guide-btn" aria-label="¿Cómo se calcula el Índice % Área Bajo / Sobre?">?</button>
             <div class="guide-bubble">
               <strong>Fórmula Integral (Regla del Trapecio sobre velas 5m):</strong><br/>
-              • <strong>Área Bajo el valor ($A_{\text{bajo}}$):</strong> integral del cierre menos el mínimo de la ventana.<br/>
-              • <strong>Área Sobre el valor ($A_{\text{sobre}}$):</strong> integral del máximo de la ventana menos el cierre.<br/>
+              • <strong>Área Bajo el valor (A_bajo):</strong> integral del cierre menos el mínimo de la ventana.<br/>
+              • <strong>Área Sobre el valor (A_sobre):</strong> integral del máximo de la ventana menos el cierre.<br/>
               • <strong>Índice % (Bajo ÷ Sobre):</strong> <code>(A_bajo / A_sobre) × 100%</code>.<br/>
               Si supera <strong>100%</strong>, el precio ocupó mayor área hacia la zona alta del rango; si es menor a <strong>100%</strong>, pasó más área cerca del piso.
             </div>
@@ -838,7 +954,6 @@
       </div>
     </section>
 
-    <!-- PANEL 2: NOTIFICACIONES DE ENTRADA -->
     <section id="sec-alerts" class="alerts-panel collapsible-section reorderable-panel" data-panel-id="sec-alerts" aria-label="Notificaciones de señales de entrada para BTC, BCH, LTC, ETH y SOL">
       <div class="alerts-header">
         <div class="alerts-title">
@@ -895,7 +1010,6 @@
       </div>
     </section>
 
-    <!-- PANEL 3: CARRUSEL ROTATORIO DE GRÁFICOS (SUBIDAS Y BAJADAS DEL DÍA) -->
     <section id="sec-charts" class="chart-rotator-panel collapsible-section reorderable-panel" data-panel-id="sec-charts" aria-label="Gráficos rotatorios de subidas y bajadas del día">
       <div class="chart-rotator-header">
         <div class="chart-rotator-title">
@@ -932,7 +1046,6 @@
       </div>
     </section>
 
-    <!-- PANEL 4: SEÑALES POR REGLA 24H + CONTEXTO 7D (3 COLUMNAS) -->
     <section id="sec-signals-group" class="signals-group-wrapper collapsible-section reorderable-panel" data-panel-id="sec-signals-group" aria-label="Señales automáticas basadas en reglas de 24 horas y contexto de 7 días">
       <div class="signals-group-header">
         <div style="display:flex; align-items:center; gap:8px; flex-wrap:wrap;">
@@ -1024,7 +1137,6 @@
       </div>
     </section>
 
-    <!-- PANEL 5: RESUMEN MÓVIL AUTO-DESLIZANTE -->
     <section id="sec-mobile" class="mobile-monitor-panel collapsible-section reorderable-panel" data-panel-id="sec-mobile" aria-label="Resumen móvil auto-deslizante de criptomonedas">
       <div class="mobile-monitor-header">
         <div class="mobile-monitor-title">
@@ -1043,7 +1155,6 @@
       <div id="mobileCarousel" class="mobile-carousel collapsible-body"></div>
     </section>
 
-    <!-- PANEL 6: TABLA DE CONSULTA RÁPIDA -->
     <section id="sec-monitor" class="monitor-section collapsible-section reorderable-panel" data-panel-id="sec-monitor" aria-label="Monitor completo de criptomonedas">
       <div class="section-bar">
         <div class="section-title">
@@ -1093,7 +1204,6 @@
       </div>
     </section>
 
-    <!-- PANEL 7: INDICADORES ECONÓMICOS -->
     <div id="sec-ticker" class="ticker-box collapsible-section reorderable-panel" data-panel-id="sec-ticker" aria-label="Indicadores económicos en rotación">
       <div class="ticker-controls">
         <button id="togglePauseBtn" class="ticker-btn" title="Pausar / Reanudar rotación">II</button>
@@ -1119,7 +1229,6 @@
       </div>
     </div>
 
-    <!-- PANEL 8: PÁGINAS AMIGAS -->
     <section id="sec-links" class="links-panel collapsible-section reorderable-panel" data-panel-id="sec-links" aria-label="Páginas amigas de criptomonedas">
       <div class="links-header">
         <div class="links-title">
@@ -1153,7 +1262,6 @@
       </div>
     </section>
 
-    <!-- PANEL 9: NOTICIAS CRIPTO DIARIAS EN ESPAÑOL -->
     <section id="sec-news" class="news-panel collapsible-section reorderable-panel" data-panel-id="sec-news" aria-label="Noticias cripto diarias en español">
       <div class="news-header">
         <div class="news-title-group">
@@ -1185,7 +1293,6 @@
       </div>
     </section>
 
-    <!-- PANEL 10: GLOSARIO EN PALABRAS SIMPLES -->
     <section id="sec-glossary" class="glossary-panel collapsible-section reorderable-panel" data-panel-id="sec-glossary" aria-label="Glosario de términos en palabras simples">
       <div class="glossary-header">
         <div style="display:flex; align-items:center; gap:8px; flex-wrap:wrap;">
@@ -1230,6 +1337,38 @@
     </section>
 
   </main>
+
+  <!-- BOT FLOTANTE HÍBRIDO (LOCAL + ENDPOINT IA OPCIONAL) -->
+  <button type="button" id="botFabBtn" class="bot-fab" aria-label="Abrir asistente del radar">
+    <span>🤖</span>
+    <span>Asistente Radar</span>
+  </button>
+
+  <aside id="botDrawer" class="bot-drawer" aria-label="Chat del asistente del radar">
+    <div class="bot-head">
+      <div>
+        <div class="bot-head-title">Asistente del Radar</div>
+        <div id="botModeSubtitle" class="bot-head-sub">Modo local en vivo (BTC, BCH, LTC, ETH, SOL)</div>
+      </div>
+      <button type="button" id="botCloseBtn" class="bot-close-btn" aria-label="Cerrar asistente">×</button>
+    </div>
+
+    <div class="bot-quick-row">
+      <button type="button" class="bot-quick-chip" data-q="Resumen BTC, BCH, LTC, ETH y SOL">5 Criptos</button>
+      <button type="button" class="bot-quick-chip" data-q="Índice área bajo y sobre 5m">Áreas 5m</button>
+      <button type="button" class="bot-quick-chip" data-q="Mayor brecha de rotación 24h">Brecha 24h</button>
+      <button type="button" class="bot-quick-chip" data-q="¿Qué significa escalonar y sobreventa?">Glosario</button>
+    </div>
+
+    <div id="botMessages" class="bot-messages">
+      <div class="bot-msg bot">Hola. Puedo responder consultas rápidas con los datos en vivo del radar o conversar libremente si configuras tu endpoint intermediario (AI_PROXY_URL).</div>
+    </div>
+
+    <form id="botForm" class="bot-form" autocomplete="off">
+      <input id="botInput" class="bot-input" type="text" placeholder="Pregunta por BTC, SOL, áreas 5m, rotación..." required />
+      <button type="submit" class="bot-send-btn">Enviar</button>
+    </form>
+  </aside>
 
   <footer>
     Radar Cripto informativo • Precios 24h cada 20s • Áreas Bajo y Sobre la Curva (5m) y Referencia semanal 7d cada 5m con caché local.<br/>
@@ -1442,9 +1581,6 @@
         };
       }
 
-      // Regla del trapecio:
-      // Área bajo el valor (sobre P_min): sum(( (P_i - P_min) + (P_{i+1} - P_min) ) / 2)
-      // Área sobre el valor (bajo P_max): sum(( (P_max - P_i) + (P_max - P_{i+1}) ) / 2)
       let areaUnder = 0;
       let areaAbove = 0;
       for (let i = 0; i < closes.length - 1; i++) {
@@ -1461,7 +1597,6 @@
       const areaUnderSharePct = totalRectArea > 0 ? (areaUnder / totalRectArea) * 100 : 50;
       const areaAboveSharePct = totalRectArea > 0 ? (areaAbove / totalRectArea) * 100 : 50;
 
-      // Índice % pedido: área bajo el valor dividido por el área sobre el valor (en %)
       const ratioBajoSobre = areaAbove > 0 ? (areaUnder / areaAbove) : 9.99;
       const ratioBajoSobrePct = ratioBajoSobre * 100;
 
@@ -3342,6 +3477,191 @@
         `;
       }).join('');
     }
+
+    // =========================================================================
+    // ASISTENTE HÍBRIDO DEL RADAR (CONSULTAS LOCALES + ENDPOINT IA OPCIONAL)
+    // =========================================================================
+    // Si configuras una URL HTTPS en AI_PROXY_URL, las preguntas abiertas se enviarán
+    // a tu Worker/Edge Function junto con el snapshot del radar. Si se deja vacía,
+    // responde en local con los datos en vivo del tablero.
+    const AI_PROXY_URL = '';
+    const botHistory = [];
+
+    function buildRadarContextSnapshot() {
+      const summaryCoins = (assetsData || [])
+        .filter(a => PRIORITY_ENTRY_COINS.includes(a.symbol))
+        .map(a => {
+          const auc = latestAucMap[a.symbol];
+          return {
+            symbol: a.symbol,
+            usd: Number((a.usd || 0).toFixed(4)),
+            clp: Math.round(a.clp || 0),
+            var24: Number((a.var24 || 0).toFixed(2)),
+            var7d: typeof a.var7d === 'number' ? Number(a.var7d.toFixed(2)) : null,
+            posRange: Number((a.posRange || 0).toFixed(0)),
+            aucBajoSobrePct: auc ? Number((auc.ratioBajoSobrePct || 0).toFixed(1)) : null
+          };
+        });
+
+      return {
+        updatedAt: new Date().toISOString(),
+        usdToClp: Math.round(usdToClp),
+        feePct: parseFloat(feeInput.value) || 0.8,
+        aucWindow: latestAucWinLabel,
+        coins: summaryCoins
+      };
+    }
+
+    function buildLocalBotReply(rawQuery) {
+      const q = rawQuery.toLowerCase().trim();
+      const targets = PRIORITY_ENTRY_COINS
+        .map(sym => assetsData.find(a => a.symbol === sym))
+        .filter(Boolean);
+
+      if (!targets.length) {
+        return 'Todavía estoy cargando los precios en vivo. Espera un par de segundos y vuelve a consultar.';
+      }
+
+      const mentionedCoin = PRIORITY_ENTRY_COINS.find(sym =>
+        new RegExp(`\\b${sym.toLowerCase()}\\b`).test(q)
+      );
+
+      if (mentionedCoin) {
+        const a = targets.find(x => x.symbol === mentionedCoin);
+        const auc = latestAucMap[mentionedCoin];
+        const aucLine = auc
+          ? `• Índice % Área Bajo/Sobre (${latestAucWinLabel}): ${formatRatioPctDisplay(auc.ratioBajoSobrePct)} (Bajo ${auc.areaUnderSharePct.toFixed(1)}% vs Sobre ${auc.areaAboveSharePct.toFixed(1)}%)`
+          : '• Índice % Área Bajo/Sobre: calculando...';
+        return [
+          `${a.name} (${a.symbol}) en vivo:`,
+          `• Precio: ${formatCLP(a.clp)} (${formatUSD(a.usd)})`,
+          `• Var. 24h: ${formatPct(a.var24)} | Var. 7d: ${format7dInline(a.var7d)}`,
+          `• Posición en rango 24h: ${a.posRange.toFixed(0)}%`,
+          aucLine,
+          `(Dato informativo, no es asesoría financiera.)`
+        ].join('\n');
+      }
+
+      if (q.includes('área') || q.includes('area') || q.includes('5m') || q.includes('curva')) {
+        const lines = targets.map(a => {
+          const auc = latestAucMap[a.symbol];
+          return `• ${a.symbol}: ${auc ? formatRatioPctDisplay(auc.ratioBajoSobrePct) : '—'} (Bajo ${auc ? auc.areaUnderSharePct.toFixed(1) + '%' : '—'} / Sobre ${auc ? auc.areaAboveSharePct.toFixed(1) + '%' : '—'})`;
+        });
+        return `Índice % Área Bajo ÷ Sobre (${latestAucWinLabel}):\n` + lines.join('\n');
+      }
+
+      if (q.includes('brecha') || q.includes('rotación') || q.includes('rotacion') || q.includes('comisión') || q.includes('comision')) {
+        const feePct = parseFloat(feeInput.value) || 0.80;
+        const doubleFee = feePct * 2;
+        const sorted = [...targets].sort((a, b) => b.var24 - a.var24);
+        const top = sorted[0];
+        const bot = sorted[sorted.length - 1];
+        const net = (top.var24 - bot.var24) - doubleFee;
+        return [
+          `Brecha 24h entre ${top.symbol} (${formatPct(top.var24)}) y ${bot.symbol} (${formatPct(bot.var24)}):`,
+          `• Diferencia bruta: ${(top.var24 - bot.var24).toFixed(2)}%`,
+          `• Doble comisión (${doubleFee.toFixed(2)}%): estimación neta de ${formatPct(net)}.`
+        ].join('\n');
+      }
+
+      if (q.includes('escalonar') || q.includes('sobreventa') || q.includes('glosario') || q.includes('rezagad')) {
+        return [
+          `• Escalonar: dividir un eventual aporte en partes en vez de entrar de golpe ante la posibilidad de nuevas caídas.`,
+          `• Sobreventa (regla 24h): caída diaria marcada respecto al promedio o zona baja del rango diario.`,
+          `• Área Bajo / Sobre (5m): razón porcentual entre el área acumulada sobre el piso y el espacio bajo el techo del rango.`
+        ].join('\n');
+      }
+
+      const overview = targets.map(a => {
+        const auc = latestAucMap[a.symbol];
+        const aucTxt = auc ? ` | Ár 5m: ${formatRatioPctDisplay(auc.ratioBajoSobrePct)}` : '';
+        return `• ${a.symbol}: ${formatCLP(a.clp)} (${formatPct(a.var24)} 24h${aucTxt})`;
+      });
+      return `Resumen actual (USD/CLP $${Math.round(usdToClp).toLocaleString('es-CL')}):\n` + overview.join('\n');
+    }
+
+    function appendBotMessage(role, text) {
+      const box = document.getElementById('botMessages');
+      if (!box) return;
+      const div = document.createElement('div');
+      div.className = `bot-msg ${role}`;
+      div.textContent = text;
+      box.appendChild(div);
+      box.scrollTop = box.scrollHeight;
+    }
+
+    async function handleBotQuestion(questionText) {
+      const cleanQ = questionText.trim();
+      if (!cleanQ) return;
+
+      appendBotMessage('user', cleanQ);
+      botHistory.push({ role: 'user', content: cleanQ });
+
+      const localReply = buildLocalBotReply(cleanQ);
+      const isDirectCommand = /^(resumen|5 criptos|índice área|area 5m|áreas 5m|mayor brecha|brecha 24h|¿qué significa escalonar|glosario)/i.test(cleanQ);
+
+      if (!AI_PROXY_URL || isDirectCommand) {
+        appendBotMessage('bot', localReply);
+        botHistory.push({ role: 'assistant', content: localReply });
+        return;
+      }
+
+      try {
+        const res = await fetch(AI_PROXY_URL, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({
+            message: cleanQ,
+            history: botHistory.slice(-6),
+            context: buildRadarContextSnapshot()
+          })
+        });
+        if (!res.ok) throw new Error('HTTP ' + res.status);
+        const data = await res.json();
+        const aiReply = data.reply || localReply;
+        appendBotMessage('bot', aiReply);
+        botHistory.push({ role: 'assistant', content: aiReply });
+      } catch (err) {
+        appendBotMessage('bot', localReply);
+        botHistory.push({ role: 'assistant', content: localReply });
+      }
+    }
+
+    document.getElementById('botFabBtn').addEventListener('click', () => {
+      const drawer = document.getElementById('botDrawer');
+      drawer.classList.toggle('open');
+      if (drawer.classList.contains('open')) {
+        document.getElementById('botInput').focus();
+      }
+    });
+
+    document.getElementById('botCloseBtn').addEventListener('click', () => {
+      document.getElementById('botDrawer').classList.remove('open');
+    });
+
+    document.querySelectorAll('.bot-quick-chip').forEach(chip => {
+      chip.addEventListener('click', () => {
+        document.getElementById('botDrawer').classList.add('open');
+        handleBotQuestion(chip.dataset.q);
+      });
+    });
+
+    document.getElementById('botForm').addEventListener('submit', (e) => {
+      e.preventDefault();
+      const input = document.getElementById('botInput');
+      const val = input.value;
+      input.value = '';
+      handleBotQuestion(val);
+    });
+
+    (function syncBotModeSubtitle() {
+      const sub = document.getElementById('botModeSubtitle');
+      if (sub) {
+        sub.textContent = AI_PROXY_URL
+          ? 'Modo híbrido: Local + Endpoint IA conectado'
+          : 'Modo local en vivo (BTC, BCH, LTC, ETH, SOL)';
+      }
+    })();
 
     let mobileAutoSlide = true;
     let mobileTouchPauseTimer = null;
