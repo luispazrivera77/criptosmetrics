@@ -683,7 +683,123 @@
     .gloss-term { font-size: 0.82rem; font-weight: 700; color: var(--accent); margin-bottom: 4px; }
     .gloss-desc { font-size: 0.76rem; color: var(--muted); line-height: 1.42; }
 
-    /* WIDGET FLOTANTE DEL BOT */
+    /* NOTA ADHESIVA FLOTANTE FIJA ARRIBA A LA DERECHA */
+    .sticky-note-widget {
+      --note-alpha: 0.82;
+      position: fixed;
+      top: 14px;
+      right: 16px;
+      z-index: 85;
+      width: 288px;
+      max-width: calc(100vw - 24px);
+      background: rgba(24, 31, 45, var(--note-alpha));
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
+      border: 1px solid rgba(245, 158, 11, 0.5);
+      border-top: 3px solid var(--amber);
+      border-radius: 12px;
+      box-shadow: 0 12px 28px rgba(0, 0, 0, 0.45);
+      overflow: hidden;
+      transition: border-color 0.15s, box-shadow 0.15s;
+    }
+    .sticky-note-widget:hover {
+      border-color: rgba(245, 158, 11, 0.8);
+    }
+    .sticky-note-chip {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      width: 100%;
+      background: transparent;
+      border: none;
+      color: var(--text);
+      padding: 8px 11px;
+      font-size: 0.78rem;
+      font-weight: 700;
+      cursor: pointer;
+      text-align: left;
+    }
+    .sticky-note-chip-badge {
+      font-family: var(--font-mono);
+      font-size: 0.68rem;
+      color: var(--amber);
+      background: rgba(245, 158, 11, 0.14);
+      padding: 2px 6px;
+      border-radius: 999px;
+    }
+    .sticky-note-body {
+      display: none;
+      flex-direction: column;
+      gap: 8px;
+      padding: 0 10px 10px;
+    }
+    .sticky-note-widget.open .sticky-note-body {
+      display: flex;
+    }
+    .sticky-note-toolbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding-top: 4px;
+      border-top: 1px solid rgba(139, 155, 180, 0.16);
+      font-size: 0.7rem;
+      color: var(--muted);
+    }
+    .sticky-alpha-wrap {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      flex: 1;
+    }
+    .sticky-alpha-wrap input[type="range"] {
+      width: 76px;
+      accent-color: var(--amber);
+      cursor: pointer;
+    }
+    .sticky-note-textarea {
+      width: 100%;
+      min-height: 210px;
+      max-height: 55vh;
+      resize: vertical;
+      background: rgba(11, 14, 20, 0.72);
+      color: var(--text);
+      border: 1px solid rgba(139, 155, 180, 0.25);
+      border-radius: 8px;
+      padding: 8px 10px;
+      font-family: var(--font-sans);
+      font-size: 0.8rem;
+      line-height: 1.48;
+    }
+    .sticky-note-textarea:focus {
+      outline: none;
+      border-color: var(--amber);
+    }
+    .sticky-note-footer {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+      font-family: var(--font-mono);
+      font-size: 0.68rem;
+      color: var(--muted);
+    }
+    .sticky-clear-btn {
+      background: transparent;
+      border: 1px solid rgba(139, 155, 180, 0.28);
+      color: var(--muted);
+      border-radius: 6px;
+      padding: 2px 7px;
+      font-size: 0.69rem;
+      cursor: pointer;
+    }
+    .sticky-clear-btn:hover {
+      color: var(--red);
+      border-color: rgba(239, 68, 68, 0.45);
+    }
+
+    /* WIDGET FLOTANTE DEL ASISTENTE */
     .bot-fab {
       position: fixed;
       right: 18px;
@@ -830,6 +946,33 @@
   </style>
 </head>
 <body>
+
+  <!-- NOTA ADHESIVA FLOTANTE FIJA EN ESQUINA SUPERIOR DERECHA -->
+  <aside id="stickyNoteWidget" class="sticky-note-widget" aria-label="Bloc de notas rápido flotante">
+    <button type="button" id="stickyNoteToggleBtn" class="sticky-note-chip" aria-expanded="false" title="Desplegar o contraer nota rápida">
+      <span>📌 Nota rápida</span>
+      <span id="stickyNoteStateBadge" class="sticky-note-chip-badge">Desplegar</span>
+    </button>
+    <div id="stickyNoteBody" class="sticky-note-body">
+      <div class="sticky-note-toolbar">
+        <label class="sticky-alpha-wrap" title="Ajustar transparencia de la nota">
+          <span>Opacidad:</span>
+          <input id="stickyAlphaRange" type="range" min="45" max="100" step="5" value="82" />
+          <span id="stickyAlphaVal">82%</span>
+        </label>
+        <button type="button" id="stickyCollapseBtn" class="sticky-clear-btn" title="Contraer nota">Contraer −</button>
+      </div>
+      <textarea
+        id="stickyNoteTextarea"
+        class="sticky-note-textarea"
+        placeholder="Escribe aquí tus observaciones, niveles o ideas sin límite largo..."
+      ></textarea>
+      <div class="sticky-note-footer">
+        <span id="stickyNoteStats">0 car.</span>
+        <button type="button" id="stickyClearBtn" class="sticky-clear-btn">Borrar</button>
+      </div>
+    </div>
+  </aside>
 
   <header>
     <div class="brand">
@@ -1393,6 +1536,89 @@
 
   <script>
     // =========================================================================
+    // NOTA ADHESIVA FLOTANTE FIJA (DESPLEGABLE, CONTRAIBLE Y SEMITRANSPARENTE)
+    // =========================================================================
+    (function initStickyNote() {
+      const NOTE_TEXT_KEY = 'radar_floating_note_text_v1';
+      const NOTE_OPEN_KEY = 'radar_floating_note_open_v1';
+      const NOTE_ALPHA_KEY = 'radar_floating_note_alpha_v1';
+
+      const widget = document.getElementById('stickyNoteWidget');
+      const toggleBtn = document.getElementById('stickyNoteToggleBtn');
+      const collapseBtn = document.getElementById('stickyCollapseBtn');
+      const badge = document.getElementById('stickyNoteStateBadge');
+      const textarea = document.getElementById('stickyNoteTextarea');
+      const alphaRange = document.getElementById('stickyAlphaRange');
+      const alphaVal = document.getElementById('stickyAlphaVal');
+      const statsEl = document.getElementById('stickyNoteStats');
+      const clearBtn = document.getElementById('stickyClearBtn');
+
+      if (!widget || !toggleBtn || !textarea) return;
+
+      function setOpen(open) {
+        widget.classList.toggle('open', open);
+        toggleBtn.setAttribute('aria-expanded', String(open));
+        badge.textContent = open ? 'Contraer' : 'Desplegar';
+        localStorage.setItem(NOTE_OPEN_KEY, open ? '1' : '0');
+        if (open) {
+          setTimeout(() => textarea.focus(), 40);
+        }
+      }
+
+      function setAlpha(pct) {
+        const clamped = Math.max(45, Math.min(100, parseInt(pct, 10) || 82));
+        widget.style.setProperty('--note-alpha', (clamped / 100).toFixed(2));
+        alphaRange.value = String(clamped);
+        alphaVal.textContent = `${clamped}%`;
+        localStorage.setItem(NOTE_ALPHA_KEY, String(clamped));
+      }
+
+      function updateStats() {
+        const txt = textarea.value || '';
+        const lines = txt ? txt.split('\n').length : 0;
+        statsEl.textContent = `${txt.length.toLocaleString('es-CL')} car. · ${lines} lín.`;
+      }
+
+      const savedText = localStorage.getItem(NOTE_TEXT_KEY);
+      if (typeof savedText === 'string') {
+        textarea.value = savedText;
+      }
+      updateStats();
+
+      const savedAlpha = localStorage.getItem(NOTE_ALPHA_KEY);
+      setAlpha(savedAlpha ? parseInt(savedAlpha, 10) : 82);
+
+      const savedOpen = localStorage.getItem(NOTE_OPEN_KEY);
+      setOpen(savedOpen === '1');
+
+      toggleBtn.addEventListener('click', () => {
+        setOpen(!widget.classList.contains('open'));
+      });
+
+      collapseBtn.addEventListener('click', (e) => {
+        e.stopPropagation();
+        setOpen(false);
+      });
+
+      alphaRange.addEventListener('input', (e) => {
+        setAlpha(e.target.value);
+      });
+
+      textarea.addEventListener('input', () => {
+        localStorage.setItem(NOTE_TEXT_KEY, textarea.value);
+        updateStats();
+      });
+
+      clearBtn.addEventListener('click', () => {
+        if (!textarea.value) return;
+        textarea.value = '';
+        localStorage.removeItem(NOTE_TEXT_KEY);
+        updateStats();
+        textarea.focus();
+      });
+    })();
+
+    // =========================================================================
     // REORDENAMIENTO PERSONALIZADO DE PANELES (FLECHAS ↑ ↓ + DRAG & DROP)
     // =========================================================================
     const PANEL_ORDER_KEY = 'radar_panel_order_v3';
@@ -1410,7 +1636,6 @@
       'sec-glossary'
     ];
 
-    // Paneles abiertos por defecto en una vista nueva (manteniendo densidad ligera)
     const DEFAULT_OPEN_PANELS = new Set([
       'sec-synthesis',
       'sec-signals-group',
@@ -1918,7 +2143,7 @@
     const CACHE_KEY_FX = 'radar_crypto_fx_cache_v2';
     const CACHE_KEY_7D = 'radar_crypto_7d_cache_v1';
 
-    let usdToClp = null; // Sin valor ficticio: se llena solo desde FX en vivo o caché válida
+    let usdToClp = null;
     let fxAvailable = false;
     let ufClp = 41474.35;
     let eurClp = null;
@@ -2412,7 +2637,6 @@
       if (savedCollapsed) {
         collapsedState = JSON.parse(savedCollapsed);
       } else {
-        // Estado inicial ligero: solo los paneles principales abiertos
         Array.from(document.querySelectorAll('.collapse-btn')).forEach(btn => {
           const id = btn.dataset.target;
           collapsedState[id] = !DEFAULT_OPEN_PANELS.has(id);
@@ -3212,7 +3436,6 @@
 
         assetsData.forEach(a => { prevPrices[a.symbol] = a.usd; });
       } catch (err) {
-        // Solo mostrar banner rojo si no tenemos ni datos en memoria ni en caché
         if (!assetsData.length) {
           showErrorState('No fue posible obtener cotizaciones desde las fuentes públicas en este momento. Revisa tu conexión o reintenta.');
         } else {
@@ -3829,7 +4052,6 @@
     renderEconTicker();
     loadCachedSnapshots();
 
-    // Escalonamiento suave al cargar para evitar ráfagas simultáneas en redes o límites de API
     updateFxAndIndicators().then(() => fetchAndEvaluate());
     setTimeout(() => {
       update7dReference(false);
