@@ -233,6 +233,91 @@
     .ticker-box .ticker-collapsed-label { display: none; font-size: 0.82rem; font-weight: 600; color: var(--muted); }
     .ticker-box.is-collapsed .ticker-collapsed-label { display: inline; }
 
+    /* PANEL DE SÍNTESIS E INTERPRETACIÓN EN VIVO */
+    .synthesis-panel {
+      background: linear-gradient(180deg, rgba(25, 32, 46, 0.96), rgba(19, 24, 34, 0.98));
+      border: 1px solid rgba(56, 189, 248, 0.35);
+      border-radius: 14px;
+      padding: 14px 16px;
+    }
+    .synthesis-header {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 12px;
+    }
+    .synthesis-body {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+    .synthesis-lead-box {
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-left: 3px solid var(--accent);
+      border-radius: 10px;
+      padding: 12px 14px;
+      font-size: 0.84rem;
+      line-height: 1.55;
+      color: var(--text);
+    }
+    .synthesis-lead-box p + p {
+      margin-top: 8px;
+    }
+    .synthesis-coins-grid {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 10px;
+    }
+    @media (max-width: 1180px) { .synthesis-coins-grid { grid-template-columns: repeat(2, 1fr); } }
+    @media (max-width: 640px)  { .synthesis-coins-grid { grid-template-columns: 1fr; } }
+
+    .syn-coin-card {
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 11px 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+    .syn-coin-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 6px;
+      border-bottom: 1px solid rgba(37, 46, 66, 0.65);
+      padding-bottom: 6px;
+    }
+    .syn-coin-title {
+      font-family: var(--font-mono);
+      font-weight: 800;
+      font-size: 0.9rem;
+    }
+    .syn-coin-text {
+      font-size: 0.78rem;
+      line-height: 1.48;
+      color: #cbd5e1;
+    }
+    .syn-term {
+      color: var(--accent);
+      font-weight: 600;
+    }
+    .syn-concepts-strip {
+      background: rgba(56, 189, 248, 0.06);
+      border: 1px dashed rgba(56, 189, 248, 0.28);
+      border-radius: 9px;
+      padding: 9px 12px;
+      font-size: 0.76rem;
+      color: var(--muted);
+      line-height: 1.48;
+    }
+    .syn-concepts-strip strong {
+      color: var(--text);
+    }
+
     /* PANEL ÍNDICE DE ÁREA BAJO LA CURVA (5 MIN) */
     .auc-panel {
       background: var(--surface);
@@ -674,6 +759,39 @@
 
   <!-- CONTENEDOR DE PANELES REORDENABLES -->
   <main id="dashboardPanels">
+
+    <!-- PANEL 0: CUADRO DE TEXTO DE INTERPRETACIÓN Y RESUMEN EN VIVO -->
+    <section id="sec-synthesis" class="synthesis-panel collapsible-section reorderable-panel" data-panel-id="sec-synthesis" aria-label="Resumen e interpretación en vivo de BTC, BCH, LTC, ETH y SOL">
+      <div class="synthesis-header">
+        <div style="display:flex; align-items:center; gap:8px; flex-wrap:wrap;">
+          <h2>Resumen e Interpretación en Vivo — BTC · BCH · LTC · ETH · SOL</h2>
+          <div class="guide-wrap">
+            <button type="button" class="guide-btn" aria-label="¿Qué resume este cuadro?">?</button>
+            <div class="guide-bubble">
+              <strong>Lectura unificada en tiempo real:</strong><br/>
+              Cruza automáticamente el movimiento diario (24h), la tendencia semanal (7d) y el <strong>Índice de Área (5m)</strong> para traducir los números del radar en un diagnóstico claro, definiendo cada término técnico entre paréntesis.
+            </div>
+          </div>
+          <span id="synthesisTimestamp" class="sub-status">Generando lectura en vivo...</span>
+        </div>
+
+        <div style="display:flex; align-items:center; gap:6px; flex-wrap:wrap;">
+          <button type="button" id="copySynthesisBtn" class="ticker-btn" title="Copiar resumen completo al portapapeles">📋 Copiar resumen</button>
+          <div class="reorder-controls">
+            <span class="drag-handle" title="Arrastrar para reordenar panel">⋮⋮</span>
+            <button type="button" class="move-btn move-up" title="Subir panel">↑</button>
+            <button type="button" class="move-btn move-down" title="Bajar panel">↓</button>
+          </div>
+          <button type="button" class="collapse-btn" data-target="sec-synthesis" title="Contraer / Expandir sección">−</button>
+        </div>
+      </div>
+
+      <div id="synthesisBody" class="synthesis-body collapsible-body">
+        <div class="synthesis-lead-box">
+          <p>Sincronizando cotizaciones 24h, referencia semanal 7d y velas de 5 minutos para redactar el diagnóstico completo...</p>
+        </div>
+      </div>
+    </section>
 
     <!-- PANEL 1: ÍNDICE % ÁREA BAJO LA GRÁFICA (VELAS DE 5 MINUTOS) -->
     <section id="sec-auc" class="auc-panel collapsible-section reorderable-panel" data-panel-id="sec-auc" aria-label="Índice % Área Bajo la Gráfica cada 5 minutos">
@@ -1120,8 +1238,9 @@
     // =========================================================================
     // REORDENAMIENTO PERSONALIZADO DE PANELES (FLECHAS ↑ ↓ + DRAG & DROP)
     // =========================================================================
-    const PANEL_ORDER_KEY = 'radar_panel_order_v2';
+    const PANEL_ORDER_KEY = 'radar_panel_order_v3';
     const DEFAULT_PANEL_ORDER = [
+      'sec-synthesis',
       'sec-auc',
       'sec-alerts',
       'sec-charts',
@@ -1286,6 +1405,9 @@
       selectedAucCandles = 288;
     }
 
+    let latestAucMap = {};
+    let latestAucWinLabel = '24h (288 velas)';
+
     function updateAucWindowButtons() {
       document.querySelectorAll('.auc-win-btn').forEach(btn => {
         const c = parseInt(btn.dataset.candles, 10);
@@ -1339,9 +1461,6 @@
       };
     }
 
-    /**
-     * Obtiene N velas de 5 minutos paginando hacia atrás en bloques de 1000
-     */
     async function fetchPaginated5mCloses(pair, totalCandles) {
       let remaining = totalCandles;
       let endTime = null;
@@ -1363,7 +1482,6 @@
         remaining -= klines.length;
 
         if (klines.length < batchLimit) break;
-        // Retroceder 1 ms antes de la vela más antigua recibida para evitar duplicados
         endTime = klines[0][0] - 1;
       }
 
@@ -1409,6 +1527,12 @@
       const grid = document.getElementById('aucCardsGrid');
       const statusLabel = document.getElementById('aucUpdateLabel');
       if (!grid) return;
+
+      latestAucMap = {};
+      latestAucWinLabel = winLabel;
+      results.forEach(item => {
+        if (item.metrics) latestAucMap[item.symbol] = item.metrics;
+      });
 
       grid.innerHTML = results.map((item, idx) => {
         const m = item.metrics;
@@ -1479,6 +1603,8 @@
 
       const timeStr = new Date(ts).toLocaleTimeString('es-CL');
       statusLabel.textContent = `Ventana ${winLabel} • Actualizado ${timeStr}${fromCache ? ' (caché)' : ''}`;
+
+      renderLiveSynthesis();
     }
 
     async function update5mAreaIndices(force = false) {
@@ -1487,7 +1613,6 @@
       const winLabel = activeBtn ? activeBtn.dataset.winLabel : `${selectedAucCandles} velas`;
       const cacheKey = AUC_CACHE_PREFIX + selectedAucCandles;
 
-      // Revisar caché válido (< 4.5 minutos) si no es forzado
       if (!force) {
         try {
           const cachedRaw = localStorage.getItem(cacheKey);
@@ -1510,7 +1635,6 @@
           AUC_TARGET_COINS.map(async (coin) => {
             const closes = await fetchPaginated5mCloses(coin.pair, selectedAucCandles);
             const metrics = calculateAreaIndex(closes);
-            // Guardar versión submuestreada para caché liviano
             const step = Math.max(1, Math.floor(closes.length / 80));
             const sampledCloses = closes.filter((_, idx) => idx % step === 0 || idx === closes.length - 1);
             return {
@@ -1668,6 +1792,143 @@
     const chartRotatorPanel = document.getElementById('sec-charts');
     feeInput.value = localStorage.getItem('crypto_fee') || '0.80';
     cooldownInput.value = String(alertState.cooldownMin || 60);
+
+    // =========================================================================
+    // MOTOR DE INTERPRETACIÓN Y RESUMEN EN VIVO (BTC, BCH, LTC, ETH, SOL)
+    // =========================================================================
+    function renderLiveSynthesis() {
+      const bodyEl = document.getElementById('synthesisBody');
+      const tsEl = document.getElementById('synthesisTimestamp');
+      if (!bodyEl || !assetsData.length) return;
+
+      const feePct = parseFloat(feeInput.value) || 0.80;
+      const doubleFee = feePct * 2;
+      const nonStables = assetsData.filter(a => !a.isStable);
+      const marketAvgVar = nonStables.reduce((acc, item) => acc + item.var24, 0) / (nonStables.length || 1);
+
+      const targetAssets = PRIORITY_ENTRY_COINS
+        .map(sym => assetsData.find(a => a.symbol === sym))
+        .filter(Boolean);
+
+      if (!targetAssets.length) return;
+
+      const sorted24 = [...targetAssets].sort((a, b) => b.var24 - a.var24);
+      const leader24 = sorted24[0];
+      const laggard24 = sorted24[sorted24.length - 1];
+
+      const spread24 = leader24.var24 - laggard24.var24;
+      const netSpread = spread24 - doubleFee;
+
+      let macroTone = '';
+      if (marketAvgVar > 1.5) {
+        macroTone = `El conjunto del mercado muestra un <strong>sesgo alcista</strong> (promedio diario de <strong>${formatPct(marketAvgVar)}</strong> en 24h), con impulso comprador generalizado.`;
+      } else if (marketAvgVar < -1.5) {
+        macroTone = `El conjunto del mercado atraviesa un <strong>retroceso o toma de ganancias</strong> (promedio diario de <strong>${formatPct(marketAvgVar)}</strong> en 24h), donde predominan las correcciones.`;
+      } else {
+        macroTone = `El mercado se mueve en un <strong>escenario mixto o de consolidación lateral</strong> (promedio diario de <strong>${formatPct(marketAvgVar)}</strong> en 24h), sin una dirección única dominante.`;
+      }
+
+      const spreadSentence = netSpread > 0.4
+        ? `Entre las 5 monedas vigiladas, <strong>${leader24.symbol}</strong> lidera el día (${formatPct(leader24.var24)}) mientras <strong>${laggard24.symbol}</strong> queda rezagada (${formatPct(laggard24.var24)}), generando una <strong>brecha de rotación</strong> (diferencia de rendimiento diario entre dos activos) de <strong>${spread24.toFixed(2)}%</strong> bruto (<strong>${netSpread.toFixed(2)}% neto</strong> tras descontar doble comisión de ${doubleFee.toFixed(2)}%).`
+        : `La dispersión entre la moneda más fuerte del grupo (<strong>${leader24.symbol}</strong>, ${formatPct(leader24.var24)}) y la más rezagada (<strong>${laggard24.symbol}</strong>, ${formatPct(laggard24.var24)}) es de <strong>${spread24.toFixed(2)}%</strong>, insuficiente para cubrir la doble comisión (${doubleFee.toFixed(2)}%) de una rotación directa.`;
+
+      const cardsHtml = targetAssets.map(a => {
+        const auc = latestAucMap[a.symbol];
+        const has7d = typeof a.var7d === 'number' && !isNaN(a.var7d);
+
+        let statusTag = 'Equilibrio';
+        let statusClass = 'blue';
+        if (a.relMarket <= -(doubleFee + 1.0) && a.posRange < 35) {
+          statusTag = 'Zona Entrada 24h';
+          statusClass = 'green';
+        } else if (a.relMarket >= (doubleFee + 1.0) && a.posRange > 75) {
+          statusTag = 'Techo Diario 24h';
+          statusClass = 'red';
+        } else if (a.var24 > 0) {
+          statusTag = 'Sesgo Positivo';
+          statusClass = 'blue';
+        } else {
+          statusTag = 'Observar';
+          statusClass = 'amber';
+        }
+
+        const rangeDesc = a.posRange < 30
+          ? `cerca de su piso diario (${a.posRange.toFixed(0)}% de su rango 24h)`
+          : (a.posRange > 75
+              ? `pegada a su techo diario (${a.posRange.toFixed(0)}% de su rango 24h)`
+              : `en zona media de su rango diario (${a.posRange.toFixed(0)}%)`);
+
+        const weekDesc = has7d
+          ? (a.var7d >= 1.5
+              ? `en 7 días conserva impulso semanal positivo (${formatPct(a.var7d)})`
+              : (a.var7d <= -1.5
+                  ? `en 7 días arrastra debilidad semanal (${formatPct(a.var7d)})`
+                  : `en 7 días se mantiene estable (${formatPct(a.var7d)})`))
+          : `sin lectura semanal 7d cargada aún`;
+
+        let aucDesc = '';
+        if (auc) {
+          const massWord = auc.aucPercent <= 35
+            ? `base comprimida cerca del mínimo`
+            : (auc.aucPercent >= 65 ? `base sostenida en niveles altos` : `distribución equilibrada`);
+          const impulseWord = auc.deltaPercent >= 3
+            ? `el precio actual (${auc.currentPosPercent.toFixed(0)}%) acelera por encima de su promedio integral`
+            : (auc.deltaPercent <= -3
+                ? `el precio actual (${auc.currentPosPercent.toFixed(0)}%) cede por debajo de su promedio integral`
+                : `el precio actual acompaña su masa integral`);
+          aucDesc = ` Su <span class="syn-term">Índice de Área 5m (AUC)</span> marca <strong>${auc.aucPercent.toFixed(1)}%</strong> (${massWord}) y ${impulseWord}.`;
+        }
+
+        return `
+          <div class="syn-coin-card">
+            <div class="syn-coin-head">
+              <div>
+                <span class="syn-coin-title">${a.symbol}</span>
+                <span class="sub-status" style="margin-left:4px;">${formatCLP(a.clp)}</span>
+              </div>
+              <span class="tag ${statusClass}">${statusTag}</span>
+            </div>
+            <div class="syn-coin-text">
+              Cotiza en <strong>${formatUSD(a.usd)}</strong> (${formatPct(a.var24)} en 24h), ubicándose ${rangeDesc}; ${weekDesc}.${aucDesc}
+            </div>
+          </div>
+        `;
+      }).join('');
+
+      bodyEl.innerHTML = `
+        <div class="synthesis-lead-box">
+          <p><strong>Panorama general:</strong> ${macroTone} ${spreadSentence}</p>
+          <p><strong>Lectura combinada (5m + 24h + 7d):</strong> A continuación se resume la situación individual de las 5 criptomonedas principales cruzando su variación diaria, su estructura semanal y el peso temporal de sus cierres cada 5 minutos (ventana <em>${latestAucWinLabel}</em>).</p>
+        </div>
+
+        <div class="synthesis-coins-grid">
+          ${cardsHtml}
+        </div>
+
+        <div class="syn-concepts-strip">
+          <strong>Claves técnicas en simple:</strong>
+          • <strong>Índice de Área 5m (AUC %):</strong> Porcentaje del área total <code>(Máx − Mín) × tiempo</code> que ocupa la curva de precios cada 5 minutos; bajo 35% indica permanencia cerca del piso y sobre 65% cerca del techo.
+          • <strong>Posición Rango 24h (%):</strong> Ubicación puntual entre el mínimo (0%) y máximo (100%) del día.
+          • <strong>Fuerza Relativa:</strong> Rendimiento de cada moneda descontando el promedio del mercado para distinguir movimientos propios del arrastre general.
+        </div>
+      `;
+
+      if (tsEl) {
+        tsEl.textContent = `Actualizado ${new Date().toLocaleTimeString('es-CL')} • Ventana AUC: ${latestAucWinLabel}`;
+      }
+    }
+
+    document.getElementById('copySynthesisBtn')?.addEventListener('click', async (e) => {
+      const bodyEl = document.getElementById('synthesisBody');
+      if (!bodyEl) return;
+      const plainText = `RESUMEN RADAR CRIPTO (${new Date().toLocaleString('es-CL')})\n\n` + bodyEl.innerText.trim();
+      try {
+        await navigator.clipboard.writeText(plainText);
+        const orig = e.target.textContent;
+        e.target.textContent = '✓ Copiado';
+        setTimeout(() => { e.target.textContent = orig; }, 1800);
+      } catch (err) {}
+    });
 
     function saveAlertState() {
       localStorage.setItem(ALERT_STATE_KEY, JSON.stringify(alertState));
@@ -2348,6 +2609,7 @@
             renderActiveChart();
             generateAutomaticSignals(avg);
             renderTable();
+            renderLiveSynthesis();
             document.getElementById('lastUpdate').textContent =
               `Caché local (${mktCache.timestamp ? new Date(mktCache.timestamp).toLocaleTimeString('es-CL') : 'previa'}) • Sincronizando...`;
           }
@@ -2565,6 +2827,7 @@
           renderActiveChart();
           generateAutomaticSignals(avg);
           renderTable();
+          renderLiveSynthesis();
         }
         updateSourceFormulaLabel();
       } catch (e) {
@@ -2708,6 +2971,7 @@
         renderActiveChart();
         generateAutomaticSignals(payload.marketAvgVar);
         renderTable();
+        renderLiveSynthesis();
 
         localStorage.setItem(CACHE_KEY_MARKET, JSON.stringify({
           assets: assetsData,
@@ -3126,6 +3390,7 @@
         const avg = nonStables.reduce((acc, item) => acc + item.var24, 0) / (nonStables.length || 1);
         generateAutomaticSignals(avg);
         renderTable();
+        renderLiveSynthesis();
       } else {
         fetchAndEvaluate();
       }
